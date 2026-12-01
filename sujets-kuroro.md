@@ -15,3 +15,4 @@
 - 2026-11-30 actu : une orque mâle échouée en Écosse en 2015 avait environ 65 ans, âge révélé par le carbone 14 des essais nucléaires (étude Frontiers, relayée le 29/11/2026)
 - 2026-11-30 actu : planimales, des cellules de hamster gardent 20 chromosomes d'une algue rouge sur 155 générations (Université de Tokyo, Nature Communications 12/11/2026)
 - 2026-12-01 histoire : Charles et Robert, premier vol habité en ballon à hydrogène depuis les Tuileries, environ 2 h de vol (1er décembre 1783)
+- 2026-12-01 actu : fin des observations du satellite Terra de la Nasa le 1er décembre 2026, prévu pour 6 ans, il a tenu 27 ans (lancé le 18/12/1999)
