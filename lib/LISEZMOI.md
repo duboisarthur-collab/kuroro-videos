@@ -1,0 +1,45 @@
+# Code réutilisable des vidéos Kuroro
+
+Copier ce dossier hors du dépôt, puis dans le script du jour :
+`sys.path.insert(0, "<dossier>/lib")` et lancer avec `python3 -I`.
+Ne rien mettre ici de propre au jour (texte, vidéo, son, image, clé).
+
+## voix.py (étapes 5A, 5C, 5D)
+- `budget(limit, count, reset_unix)` : dict R, T, N, B, C, ok (créneaux 7h20, 9h20, 15h20, 17h20 Paris, réserve 1 500).
+- `mots_affiches(texte)` : mots affichés, signes isolés collés en espace insécable.
+- `associer_voix(mots_aff, texte_voix)` : version voix de chaque mot affiché (« 200 » prend « deux cents »).
+- `poids_mot(mot_voix)` : poids phonétique (kokoro-onnx Tokenizer, fr-fr).
+- `lire_wav`, `decouper_phrases(x, sr, poids_phrases)` : bornes de phrases (silences 150 ms).
+- `timing_mots(seg, sr, aff, voix_par_mot)` : [mot, début, fin] dans la phrase.
+- `couper_normaliser(seg, sr)` : coupe les bords (garde 40 ms), ~-18 dBFS. Renvoie (seg, décalage).
+- `montage_auto(phrases, parties, sr)` : pauses 0,3/0,6 puis allongement jusqu'à 61 s. Si la voix est trop courte même au maximum permis, dépasse un peu (0,55/1,0 + fin) et renvoie "HORS_REGLE" à signaler à Arthur.
+- `bouche(piste, sr, fps, nb_images)` : niveaux 0..3 par image.
+
+## musique.py (étape 6)
+- `generer(duree, changements=[t_pourquoi, t_change])` : musique « conte » ~-31 dB, pic -20 dB, fondus.
+- `mixer(voix_wav, musique_wav, sortie_wav)` : voix +3 dB, sidechain, +5 dB, limiteur 0,95.
+- `volumedetect(path)`.
+
+## personnage.py
+- `pose(bouche, cligne, bras, oreille)` : Kuroro (dessiné à 2x, en cache).
+- `composer_bande(edition, date, t, niveau_bouche)` : bande du bas 1080x420 animée (bureau KURORO, halo, bambous).
+- `fond_apercu()`, `kuroro_grand(560)` : pour l'image d'aperçu.
+
+## symboles.py
+- `symbole(nom, taille, **options)` : RGBA carré. `NOMS` donne la liste (parchemin, livre, calendrier(jour, mois), journal(titre), cerveau, calmar, cellule, fontaine, oeil, chercheur, silhouette(couleur), fiole, loupe, etc.).
+
+## mise_en_page.py
+- `PARTIES` : couleur et étiquette par partie (ACCROCHE, CONTEXTE, MOMENT, POURQUOI, CHANGE, SAVAIS, RETENIR, SOURCES).
+- `fond_scene(partie, gauche, filigrane, mot_cle, mot_orange)` : zone 1080x1500 statique (bandeau, mot-clé, filigrane).
+- `Element(img, x, y, label, t0, effet)`, `Fleche(x0,y0,x1,y1,t0)`, `Texte(...)` : objets animés, `.dessiner(im, t)`.
+- `etiquette(texte)`, `zoom(im, p)` (3 %), `dessiner_sous_titres(img, mots, t)` (2 lignes équilibrées, mot courant orange).
+- `image_complete(illu, edition, date, t_global, bouche, mots_seq, t_seq)` : image 1080x1920.
+- Grille conseillée : centres x=280/800, y=545/965. Contenu important au-dessus de y=1150.
+
+## rendu.py (étape 7)
+- `bornes_images(starts, duree)` : images de chaque séquence.
+- `rendre_tout([(f(j)->image, n, sortie.mp4)], 2)` : rawvideo vers ffmpeg, 2 processus, nom temporaire puis renommage.
+- `manim(script, scene, dossier)` : rend une scène Manim (1080x1500, 30 fps à régler dans le script).
+- `lire_video(path, w, h)`, `concat(fichiers, sortie)`, `ajouter_son(video, wav, sortie)`, `duree(path)`, `extraire_image(video, png, t)`.
+
+Pour la séquence Manim : fond de la même couleur que la partie, puis coller par-dessus le haut (0 à 265 px) de `fond_scene(...)` pour avoir le même bandeau et mot-clé.

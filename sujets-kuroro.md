@@ -18,3 +18,4 @@
 - 2026-12-01 actu : fin des observations du satellite Terra de la Nasa le 1er décembre 2026, prévu pour 6 ans, il a tenu 27 ans (lancé le 18/12/1999)
 - 2026-12-03 actu : la sonde Europa Clipper frôle la Terre à un peu plus de 3 000 km pour prendre de l'élan vers Jupiter (assistance gravitationnelle, 3/12/2026, arrivée avril 2030)
 - 2026-12-04 histoire : lancement de Mars Pathfinder et du robot Sojourner, premier robot roulant sur Mars, prévu 7 jours, tenu 83 (4 décembre 1996)
+- 2026-12-04 actu : le calmar fabrique les neurones de son cerveau hors du cerveau, dans deux « fontaines neurales », cerveau x200 après l'éclosion (revue Science, 3/12/2026)
