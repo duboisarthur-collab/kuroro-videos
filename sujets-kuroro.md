@@ -17,3 +17,4 @@
 - 2026-12-01 histoire : Charles et Robert, premier vol habité en ballon à hydrogène depuis les Tuileries, environ 2 h de vol (1er décembre 1783)
 - 2026-12-01 actu : fin des observations du satellite Terra de la Nasa le 1er décembre 2026, prévu pour 6 ans, il a tenu 27 ans (lancé le 18/12/1999)
 - 2026-12-03 actu : la sonde Europa Clipper frôle la Terre à un peu plus de 3 000 km pour prendre de l'élan vers Jupiter (assistance gravitationnelle, 3/12/2026, arrivée avril 2030)
+- 2026-12-04 histoire : lancement de Mars Pathfinder et du robot Sojourner, premier robot roulant sur Mars, prévu 7 jours, tenu 83 (4 décembre 1996)
