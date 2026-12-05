@@ -504,6 +504,77 @@ DESSINS = dict(parchemin=_parchemin, livre=_livre, plume=_plume, calendrier=_cal
 NOMS = sorted(DESSINS)
 
 
+# ---------- ajoutés le 2026-12-05 après-midi (Rome antique, archéologie) ----------
+def _colisee(D, o):
+    pierre = o.get("couleur", (232, 205, 160))
+    fonce = (190, 160, 115)
+    D.poly([(4, 90), (4, 34), (14, 24), (86, 14), (96, 20), (96, 90)], pierre)
+    D.poly([(60, 18), (86, 14), (96, 20), (96, 90), (60, 90)], fonce)
+    for y0, y1 in ((32, 48), (54, 70), (74, 88)):
+        D.line([(4, y0 - 4), (96, y0 - 4)], N, 2.4)
+        for i, x in enumerate(range(8, 92, 12)):
+            D.rect(x, y0, x + 8, y1, (120, 95, 70), 4)
+    D.line([(4, 90), (96, 90)], N, 3)
+
+
+def _bloc_marbre(D, o):
+    D.rect(4, 26, 96, 74, (240, 238, 232), 3)
+    D.line([(10, 34), (30, 40), (44, 36)], (200, 200, 205), 2)
+    D.line([(60, 64), (78, 60), (92, 66)], (200, 200, 205), 2)
+    import random
+    r = random.Random(7)
+    for i in range(int(o.get("trous", 26))):
+        x = 10 + r.random() * 80; y = 34 + r.random() * 32
+        D.ell(x - 2, y - 2, x + 2, y + 2, (70, 70, 80), False)
+
+
+def _lettre_bronze(D, o):
+    D.rect(14, 8, 86, 92, (205, 140, 60), 10)
+    D.text(50, 54, o.get("lettre", "D"), 70, (120, 70, 20))
+    D.ell(20, 14, 34, 24, (250, 210, 140), False)
+
+
+def _laser(D, o):
+    D.rect(8, 30, 52, 70, C["gris"], 8); D.rect(46, 40, 62, 60, (90, 90, 100), 3)
+    D.ell(16, 40, 30, 54, C["bleu"])
+    D.poly([(62, 46), (96, 20), (96, 80), (62, 54)], (90, 160, 255, 150), False)
+    D.line([(62, 50), (96, 50)], (40, 110, 255), 3)
+    D.rect(24, 70, 34, 90, (90, 90, 100), 2)
+
+
+def _couronne_laurier(D, o):
+    col = o.get("couleur", C["vert"])
+    D.arc((14, 14, 86, 86), 100, 260, N, 9); D.arc((14, 14, 86, 86), 100, 260, (60, 130, 60), 5)
+    D.arc((14, 14, 86, 86), 280, 440, N, 9); D.arc((14, 14, 86, 86), 280, 440, (60, 130, 60), 5)
+    import math as _m
+    for a in range(110, 255, 22):
+        for s in (1, -1):
+            aa = _m.radians(a if s == 1 else 180 - a)
+            x, y = 50 + 36 * _m.cos(aa), 50 + 36 * _m.sin(aa)
+            D.ell(x - 7, y - 4, x + 7, y + 4, col)
+
+
+def _tresor(D, o):
+    D.rect(10, 40, 90, 90, C["brun"], 6); D.rect(6, 28, 94, 46, (140, 90, 50), 6)
+    D.rect(42, 40, 58, 58, C["jaune"], 3)
+    for x, y in ((24, 24), (40, 18), (58, 20), (74, 26)):
+        D.ell(x - 9, y - 9, x + 9, y + 9, C["jaune"])
+
+
+def _trappe(D, o):
+    D.rect(6, 40, 94, 94, (200, 170, 120), 2)
+    for x in range(16, 94, 14):
+        D.line([(x, 40), (x, 94)], (150, 115, 75), 2)
+    D.rect(30, 52, 70, 82, (60, 45, 35), 2)
+    D.poly([(30, 52), (70, 52), (78, 16), (38, 16)], (215, 180, 125))
+    D.line([(50, 52), (50, 6)], N, 3); D.ell(46, 2, 54, 10, C["gris"])
+
+
+DESSINS.update(colisee=_colisee, bloc_marbre=_bloc_marbre, lettre_bronze=_lettre_bronze, laser=_laser,
+               couronne_laurier=_couronne_laurier, tresor=_tresor, trappe=_trappe)
+NOMS = sorted(DESSINS)
+
+
 @lru_cache(maxsize=256)
 def _symbole(nom, taille, opts):
     D = _D(taille)
