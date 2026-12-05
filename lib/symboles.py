@@ -382,6 +382,112 @@ def _recette(D, o):
         D.ell(22, y - 4, 30, y + 4, C["orange"], False); D.line([(36, y), (78, y)], C["gris"], 3)
 
 
+# ---------- ajoutés le 2026-12-05 (météo, pollution, ville) ----------
+def _nuage(D, o):
+    col = o.get("couleur", (225, 228, 235))
+    for b in ((8, 40, 44, 76), (28, 22, 66, 62), (52, 30, 92, 72), (20, 48, 80, 82)):
+        D.ell(*b, col)
+    for b in ((10, 42, 42, 74), (30, 24, 64, 60), (54, 32, 90, 70), (22, 50, 78, 80)):
+        D.ell(*b, col, False)
+
+
+def _fumee(D, o):
+    col = o.get("couleur", (95, 95, 105))
+    for x, y, r in ((30, 78, 14), (46, 58, 17), (62, 36, 20), (74, 18, 13)):
+        D.ell(x - r, y - r, x + r, y + r, col)
+
+
+def _charbon(D, o):
+    D.poly([(6, 92), (94, 92), (82, 64), (62, 50), (40, 48), (18, 66)], (55, 55, 62))
+    for x, y, r in ((30, 70, 9), (52, 62, 10), (70, 74, 9), (44, 82, 8), (62, 86, 7)):
+        D.ell(x - r, y - r, x + r, y + r, (40, 40, 46))
+        D.ell(x - r / 2, y - r / 1.4, x, y - r / 3, (120, 120, 135), False)
+
+
+def _feu(D, o):
+    D.poly([(50, 6), (70, 34), (80, 60), (72, 84), (50, 94), (28, 84), (20, 60), (32, 40), (40, 52)], C["orange"])
+    D.poly([(50, 40), (62, 60), (60, 80), (50, 88), (40, 80), (38, 62)], C["jaune"], False)
+
+
+def _bus(D, o):
+    col = o.get("couleur", C["rouge"])
+    D.rect(8, 14, 92, 82, col, 8)
+    for y in (22, 50):
+        for x in (14, 34, 54, 74):
+            D.rect(x, y, x + 14, y + 18, C["ciel"], 2)
+    D.ell(18, 74, 36, 92, N); D.ell(64, 74, 82, 92, N)
+    D.ell(24, 80, 30, 86, C["gris"], False); D.ell(70, 80, 76, 86, C["gris"], False)
+
+
+def _ecole(D, o):
+    D.rect(12, 40, 88, 92, C["creme"], 2); D.poly([(6, 42), (50, 14), (94, 42)], C["brun"])
+    D.line([(50, 14), (50, 2)], N, 3); D.poly([(50, 2), (66, 6), (50, 10)], C["rouge"])
+    D.rect(42, 64, 58, 92, C["bleu"], 2)
+    for x in (18, 68):
+        D.rect(x, 52, x + 14, 66, C["ciel"], 2)
+
+
+def _stop(D, o):
+    import math as _m
+    pts = [(50 + 44 * _m.cos(_m.radians(22.5 + 45 * i)), 50 + 44 * _m.sin(_m.radians(22.5 + 45 * i))) for i in range(8)]
+    D.poly(pts, C["rouge"]); D.text(50, 54, "STOP", 24, W_)
+
+
+def _couvercle(D, o):
+    D.poly([(4, 70), (14, 46), (40, 34), (60, 34), (86, 46), (96, 70)], o.get("couleur", C["ciel"]))
+    D.rect(40, 18, 60, 36, C["gris"], 6)
+
+
+def _vent(D, o):
+    for y, l in ((30, 66), (50, 80), (70, 56)):
+        D.line([(8, y), (8 + l, y)], N, 11)
+        D.line([(8, y), (8 + l, y)], C["bleu"], 6)
+        D.arc((l - 6, y - 16, l + 14, y), 200, 450, N, 9)
+        D.arc((l - 6, y - 16, l + 14, y), 200, 450, C["bleu"], 5)
+    if o.get("barre", False):
+        D.line([(14, 90), (86, 10)], C["rouge"], 10)
+
+
+def _flocon(D, o):
+    col = o.get("couleur", C["ciel"])
+    import math as _m
+    for i in range(3):
+        a = _m.radians(90 + 60 * i)
+        dx, dy = 40 * _m.cos(a), 40 * _m.sin(a)
+        D.line([(50 - dx, 50 - dy), (50 + dx, 50 + dy)], N, 11)
+        D.line([(50 - dx, 50 - dy), (50 + dx, 50 + dy)], col, 6)
+    D.ell(42, 42, 58, 58, W_)
+
+
+def _poumons(D, o):
+    col = o.get("couleur", C["rose"])
+    D.poly([(44, 26), (30, 22), (14, 44), (10, 80), (22, 90), (44, 80)], col)
+    D.poly([(56, 26), (70, 22), (86, 44), (90, 80), (78, 90), (56, 80)], col)
+    D.line([(50, 6), (50, 40)], N, 7); D.line([(50, 38), (40, 48)], N, 5); D.line([(50, 38), (60, 48)], N, 5)
+
+
+def _chaussures(D, o):
+    for x in (6, 52):
+        D.poly([(x + 6, 40), (x + 22, 40), (x + 24, 62), (x + 40, 70), (x + 42, 84), (x + 4, 84)], C["brun"])
+        D.line([(x + 4, 80), (x + 42, 80)], N, 3)
+
+
+def _zone(D, o):
+    D.ell(6, 6, 94, 94, W_); D.ell(14, 14, 86, 86, W_, False)
+    for x, y, r in ((40, 62, 9), (50, 48, 11), (60, 34, 9)):
+        D.ell(x - r, y - r, x + r, y + r, C["gris"])
+    D.d.ellipse(D.p(8, 8, 92, 92), outline=(220, 50, 50), width=int(9 * D.k))
+    D.line([(22, 22), (78, 78)], (220, 50, 50), 9)
+
+
+def _soleil(D, o):
+    import math as _m
+    for i in range(8):
+        a = _m.radians(45 * i)
+        D.line([(50 + 30 * _m.cos(a), 50 + 30 * _m.sin(a)), (50 + 46 * _m.cos(a), 50 + 46 * _m.sin(a))], C["orange"], 7)
+    D.ell(24, 24, 76, 76, C["jaune"])
+
+
 DESSINS = dict(parchemin=_parchemin, livre=_livre, plume=_plume, calendrier=_calendrier, horloge=_horloge,
                sablier=_sablier, frise=_frise, globe=_globe, carte_monde=_carte_monde, carte_france=_carte_france,
                bateau=_bateau, train=_train, avion=_avion, fusee=_fusee, planete=_planete, etoile=_etoile,
@@ -391,7 +497,10 @@ DESSINS = dict(parchemin=_parchemin, livre=_livre, plume=_plume, calendrier=_cal
                goutte=_goutte, thermometre=_thermo, journal=_journal, fleche=_fleche, bulle=_bulle,
                carte_texte=_carte_texte, silhouette=_silhouette, coche=_coche, cerveau=_cerveau, calmar=_calmar,
                cellule=_cellule, oeil=_oeil, fontaine=_fontaine, oeuf=_oeuf, bambou=_bambou,
-               croix_soin=_croix_soin, chercheur=_chercheur, point_interro=_point_interro, recette=_recette)
+               croix_soin=_croix_soin, chercheur=_chercheur, point_interro=_point_interro, recette=_recette,
+               nuage=_nuage, fumee=_fumee, charbon=_charbon, feu=_feu, bus=_bus, ecole=_ecole, stop=_stop,
+               couvercle=_couvercle, vent=_vent, flocon=_flocon, poumons=_poumons, chaussures=_chaussures,
+               zone_sans_fumee=_zone, soleil=_soleil)
 NOMS = sorted(DESSINS)
 
 

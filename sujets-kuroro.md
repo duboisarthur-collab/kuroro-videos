@@ -19,3 +19,4 @@
 - 2026-12-03 actu : la sonde Europa Clipper frôle la Terre à un peu plus de 3 000 km pour prendre de l'élan vers Jupiter (assistance gravitationnelle, 3/12/2026, arrivée avril 2030)
 - 2026-12-04 histoire : lancement de Mars Pathfinder et du robot Sojourner, premier robot roulant sur Mars, prévu 7 jours, tenu 83 (4 décembre 1996)
 - 2026-12-04 actu : le calmar fabrique les neurones de son cerveau hors du cerveau, dans deux « fontaines neurales », cerveau x200 après l'éclosion (revue Science, 3/12/2026)
+- 2026-12-05 histoire : le grand smog de Londres, 5 jours de brouillard toxique, environ 4 000 morts, puis la loi Clean Air Act de 1956 (5 décembre 1952)
