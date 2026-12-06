@@ -12,6 +12,7 @@ Ne rien mettre ici de propre au jour (texte, vidéo, son, image, clé).
 - `lire_wav`, `decouper_phrases(x, sr, poids_phrases)` : bornes de phrases (silences 150 ms).
 - `timing_mots(seg, sr, aff, voix_par_mot)` : [mot, début, fin] dans la phrase.
 - `couper_normaliser(seg, sr)` : coupe les bords (garde 40 ms), ~-18 dBFS. Renvoie (seg, décalage).
+- `corriger_phrases_dp(x, sr, poids)` : correction globale des frontières (silences choisis pour coller aux durées prévues, bonus aux silences longs). À contrôler en comparant les pauses à la ponctuation de chaque phrase.
 - `montage_auto(phrases, parties, sr)` : pauses 0,3/0,6 puis allongement jusqu'à 61 s. Si la voix est trop courte même au maximum permis, dépasse un peu (0,55/1,0 + fin) et renvoie "HORS_REGLE" à signaler à Arthur.
 - `bouche(piste, sr, fps, nb_images)` : niveaux 0..3 par image.
 
@@ -26,7 +27,7 @@ Ne rien mettre ici de propre au jour (texte, vidéo, son, image, clé).
 - `fond_apercu()`, `kuroro_grand(560)` : pour l'image d'aperçu.
 
 ## symboles.py
-- `symbole(nom, taille, **options)` : RGBA carré. `NOMS` donne la liste (parchemin, livre, calendrier(jour, mois), journal(titre), cerveau, calmar, cellule, fontaine, oeil, chercheur, silhouette(couleur), fiole, loupe, etc. Ajoutés le 6/12 : phonographe, cylindre_etain, feuille_etain, manivelle, aiguille, telegraphe, telephone, cylindre_cire, disque, enveloppe, agneau, drapeau_usa, drapeau_france, ondes, smartphone).
+- `symbole(nom, taille, **options)` : RGBA carré. `NOMS` donne la liste (parchemin, livre, calendrier(jour, mois), journal(titre), cerveau, calmar, cellule, fontaine, oeil, chercheur, silhouette(couleur), fiole, loupe, etc. Ajoutés le 6/12 (actu) : nageur(couleur), piscine, plot(num), drapeau_japon, drapeau_chine, jambe, podium, micro, sieste, cube_eau. Ajoutés le 6/12 : phonographe, cylindre_etain, feuille_etain, manivelle, aiguille, telegraphe, telephone, cylindre_cire, disque, enveloppe, agneau, drapeau_usa, drapeau_france, ondes, smartphone).
 
 ## mise_en_page.py
 - `PARTIES` : couleur et étiquette par partie (ACCROCHE, CONTEXTE, MOMENT, POURQUOI, CHANGE, SAVAIS, RETENIR, SOURCES).
@@ -43,3 +44,6 @@ Ne rien mettre ici de propre au jour (texte, vidéo, son, image, clé).
 - `lire_video(path, w, h)`, `concat(fichiers, sortie)`, `ajouter_son(video, wav, sortie)`, `duree(path)`, `extraire_image(video, png, t)`.
 
 Pour la séquence Manim : fond de la même couleur que la partie, puis coller par-dessus le haut (0 à 265 px) de `fond_scene(...)` pour avoir le même bandeau et mot-clé.
+
+
+Astuce : `mots_affiches` coupe aussi sur les espaces insécables. Pour un temps comme « 3 min 52 s 23 », recoller les morceaux en un seul mot affiché dans le script du jour avant `associer_voix`. `timing_mots` refuse maintenant un silence qui laisserait moins de 80 ms par mot.

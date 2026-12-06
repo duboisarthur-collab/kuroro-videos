@@ -690,6 +690,92 @@ DESSINS.update(cylindre_etain=_cylindre_etain, manivelle=_manivelle, aiguille=_a
                feuille_etain=_feuille_etain, telegraphe=_telegraphe, telephone=_telephone,
                cylindre_cire=_cylindre_cire, disque=_disque, enveloppe=_enveloppe, agneau=_agneau,
                drapeau_usa=_drapeau_usa, drapeau_france=_drapeau_france, ondes=_ondes, smartphone=_smartphone)
+
+
+# ---- natation (ajoutés le 6/12 actu) ----
+def _nageur(D, o):
+    """Nageur neutre de profil, en crawl, dans l'eau (bonnet coloré, lunettes)."""
+    D.rect(4, 56, 96, 92, C["ciel"], 10)
+    D.poly([(18, 62), (70, 54), (84, 62), (34, 70)], (240, 200, 160))
+    D.line([(60, 58), (66, 30), (86, 26)], N, 11)
+    D.line([(60, 58), (66, 30), (86, 26)], (240, 200, 160), 7)
+    D.ell(70, 44, 92, 64, o.get("couleur", C["bleu"]))
+    D.rect(80, 52, 92, 57, N, 2, False)
+    for x in (8, 30, 52):
+        D.arc((x, 52, x + 22, 66), 200, 340, W_, 3)
+    D.line([(6, 76), (16, 72), (26, 76)], W_, 3)
+
+
+def _piscine(D, o):
+    """Bassin vu de dessus avec couloirs et lignes d'eau."""
+    D.rect(6, 14, 94, 86, C["bleu"], 6)
+    for y in (32, 50, 68):
+        for i, x in enumerate(range(16, 84, 7)):
+            D.ell(x, y - 2.5, x + 5, y + 2.5, C["rouge"] if i % 2 else W_, False)
+    D.rect(6, 14, 14, 86, (220, 225, 235), 2)
+    D.rect(86, 14, 94, 86, (220, 225, 235), 2)
+
+
+def _plot(D, o):
+    D.poly([(20, 40), (80, 30), (80, 50), (20, 56)], W_)
+    D.rect(30, 52, 70, 92, (220, 225, 235), 3)
+    D.text(50, 74, o.get("num", "4"), 22)
+
+
+def _drapeau_japon(D, o):
+    D.line([(12, 6), (12, 96)], N, 4)
+    D.rect(14, 12, 92, 62, W_, 1)
+    D.ell(40, 24, 66, 50, C["rouge"], False)
+
+
+def _drapeau_chine(D, o):
+    D.line([(12, 6), (12, 96)], N, 4)
+    D.rect(14, 12, 92, 62, (222, 41, 16), 1)
+    D.d.regular_polygon((26 * D.k, 26 * D.k, 7 * D.k), 5, fill=(255, 222, 0))
+    for x, y in ((38, 18), (42, 24), (42, 31), (38, 37)):
+        D.d.regular_polygon((x * D.k, y * D.k, 2.4 * D.k), 5, fill=(255, 222, 0))
+
+
+def _jambe(D, o):
+    """Cuisse et jambe avec éclairs de douleur."""
+    D.poly([(30, 8), (58, 8), (60, 52), (56, 88), (40, 88), (36, 52)], (240, 200, 160))
+    D.ell(30, 84, 66, 96, (240, 200, 160))
+    for (x, y) in ((70, 24), (12, 40), (70, 56)):
+        D.poly([(x, y), (x + 10, y + 2), (x + 6, y + 9), (x + 14, y + 13), (x + 2, y + 11), (x + 5, y + 5)], C["jaune"])
+
+
+def _podium(D, o):
+    D.rect(36, 30, 64, 92, C["jaune"], 2); D.text(50, 50, "1", 20)
+    D.rect(8, 50, 36, 92, (205, 210, 220), 2); D.text(22, 66, "2", 18)
+    D.rect(64, 62, 92, 92, (215, 150, 90), 2); D.text(78, 76, "3", 18)
+
+
+def _micro(D, o):
+    D.rect(38, 8, 62, 52, (120, 125, 135), 12)
+    for y in (18, 26, 34, 42):
+        D.line([(42, y), (58, y)], (80, 85, 95), 1.6)
+    D.arc((28, 26, 72, 66), 0, 180, N, 4)
+    D.line([(50, 66), (50, 84)], N, 4); D.rect(34, 84, 66, 92, N, 3)
+
+
+def _sieste(D, o):
+    D.rect(10, 50, 90, 86, W_, 18)
+    D.line([(24, 64), (76, 64)], (200, 205, 215), 2)
+    D.text(64, 34, "Z", 20, C["bleu"]); D.text(80, 18, "z", 14, C["bleu"]); D.text(48, 44, "z", 12, C["bleu"])
+
+
+def _cube_eau(D, o):
+    """Grande piscine en forme de cube bleu à bulles (vue simple)."""
+    D.rect(10, 22, 90, 88, C["ciel"], 2)
+    for x, y, r in [(22, 34, 8), (42, 32, 9), (64, 36, 10), (80, 30, 7), (30, 54, 10),
+                    (54, 58, 8), (76, 56, 9), (20, 76, 8), (44, 76, 9), (68, 78, 8)]:
+        D.ell(x - r, y - r, x + r, y + r, (170, 220, 250), True, max(1, int(1.6 * D.k)))
+
+
+DESSINS.update(nageur=_nageur, piscine=_piscine, plot=_plot, drapeau_japon=_drapeau_japon,
+               drapeau_chine=_drapeau_chine, jambe=_jambe, podium=_podium, micro=_micro, sieste=_sieste,
+               cube_eau=_cube_eau)
+
 NOMS = sorted(DESSINS)
 
 

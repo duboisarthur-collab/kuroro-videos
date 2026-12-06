@@ -196,18 +196,22 @@ def timing_mots(seg, sr, aff, voix_par_mot):
     fixe = {0: (a, a), n: (b, b)}  # index frontière -> (fin mot, début suivant)
     sil = silences(e, 0.08 * p95, 8, a, b)
     used = set()
+    der_i, der_t = 0, a  # dernière frontière calée (index, fin du silence)
     for i in range(1, n):
         if re.search(r"[,:;!?.]$", aff[i - 1].replace(NBSP, "")):
             best = None
             for idx, (s0, s1) in enumerate(sil):
                 if idx in used:
                     continue
+                # au moins 80 ms par mot avant ce silence, et assez de place pour les mots après
+                if s0 < der_t + 8 * (i - der_i) or s1 > b - 8 * (n - i):
+                    continue
                 d = abs((s0 + s1) / 2 - fins[i])
                 if d <= 45 and (best is None or d < best[0]):
                     best = (d, idx)
             if best:
                 used.add(best[1]); s0, s1 = sil[best[1]]
-                fixe[i] = (s0, s1)
+                fixe[i] = (s0, s1); der_i, der_t = i, s1
     # répartir entre frontières calées
     keys = sorted(fixe)
     debut, fin = [0.0] * n, [0.0] * n
@@ -315,3 +319,60 @@ def duree_ffprobe(path):
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
                        capture_output=True, text=True)
     return float(r.stdout.strip())
+
+
+def corriger_phrases_dp(x, sr, poids_phrases, verbose=True, min_sil=15):
+    """Correction (5C, point 3) quand le découpage glouton dérive : choisit les
+    (n-1) frontières parmi les silences d'au moins 150 ms pour que l'ensemble des
+    durées colle au mieux aux durées prévues (écart log au carré), avec un bonus
+    pour les silences longs (fins de phrase). Coupe au milieu du silence."""
+    e, h = energie(x, sr)
+    p95 = np.percentile(e, 95)
+    act = np.where(e > 0.04 * p95)[0]
+    a, b = act[0], act[-1] + 1
+    sil = silences(e, 0.08 * p95, min_sil, a, b)
+    mids = [(s0 + s1) / 2 for s0, s1 in sil]
+    lens = [(s1 - s0) for s0, s1 in sil]
+    w = np.array(poids_phrases, float)
+    n = len(w)
+    # durée parlée prévue : on retire les silences de fin de phrase supposés
+    tot = (b - a)
+    prev = w / w.sum() * tot
+    m = len(mids)
+    INF = 1e18
+    cout = np.full((n, m), INF); arr = np.zeros((n, m), int)
+
+    def c_phrase(k, d0, d1):
+        r = max(d1 - d0, 1) / prev[k]
+        return np.log(r) ** 2
+
+    for j in range(m):
+        cout[0, j] = c_phrase(0, a, mids[j]) - 0.02 * lens[j]
+    for k in range(1, n - 1):
+        for j in range(m):
+            best, bi = INF, -1
+            for i in range(j):
+                if cout[k - 1, i] >= INF:
+                    continue
+                v = cout[k - 1, i] + c_phrase(k, mids[i], mids[j])
+                if v < best:
+                    best, bi = v, i
+            if bi >= 0:
+                cout[k, j] = best - 0.02 * lens[j]; arr[k, j] = bi
+    best, bj = INF, -1
+    for j in range(m):
+        if cout[n - 2, j] < INF:
+            v = cout[n - 2, j] + c_phrase(n - 1, mids[j], b)
+            if v < best:
+                best, bj = v, j
+    idx = [bj]
+    for k in range(n - 2, 0, -1):
+        idx.append(arr[k, idx[-1]])
+    idx = idx[::-1]
+    fronts = [int(mids[i]) for i in idx]
+    bornes = [a] + fronts + [b]
+    for k in range(n):
+        reel = bornes[k + 1] - bornes[k]
+        if verbose:
+            print(f"phrase {k+1:2d} réel {reel*h/sr:5.2f}s prévu {prev[k]*h/sr:5.2f}s écart {(reel-prev[k])/prev[k]*100:+4.0f}%")
+    return [(bornes[k] * h, bornes[k + 1] * h) for k in range(n)]
