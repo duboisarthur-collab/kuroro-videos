@@ -575,6 +575,124 @@ DESSINS.update(colisee=_colisee, bloc_marbre=_bloc_marbre, lettre_bronze=_lettre
 NOMS = sorted(DESSINS)
 
 
+# ---------- ajoutés le 2026-12-06 (son, enregistrement, inventions du XIXe) ----------
+def _cylindre_etain(D, o):
+    D.rect(14, 30, 86, 70, (200, 205, 215), 6)
+    for x in range(22, 82, 7):
+        D.line([(x, 32), (x + 3, 68)], (150, 155, 165), 1.6)
+    D.ell(6, 30, 22, 70, (215, 220, 230)); D.ell(78, 30, 94, 70, (185, 190, 200))
+
+
+def _manivelle(D, o):
+    D.ell(36, 36, 64, 64, C["gris"]); D.line([(50, 50), (82, 22)], N, 10)
+    D.line([(50, 50), (82, 22)], C["gris"], 6); D.rect(74, 8, 92, 30, C["brun"], 6)
+
+
+def _aiguille(D, o):
+    D.ell(22, 8, 78, 40, C["creme"]); D.ell(30, 14, 70, 34, (230, 210, 170), False)
+    D.rect(44, 38, 56, 62, C["gris"], 2)
+    D.poly([(44, 62), (56, 62), (50, 94)], (120, 125, 135))
+
+
+def _phonographe(D, o):
+    D.rect(6, 72, 94, 88, C["brun"], 3)
+    D.rect(16, 64, 24, 74, C["gris"], 1); D.rect(76, 64, 84, 74, C["gris"], 1)
+    D.rect(10, 46, 90, 66, (200, 205, 215), 6)
+    for x in range(18, 86, 6):
+        D.line([(x, 48), (x + 2, 64)], (150, 155, 165), 1.4)
+    D.line([(90, 56), (98, 56), (98, 40)], N, 4)
+    D.rect(92, 34, 100, 44, C["brun"], 2)
+    D.rect(42, 34, 52, 48, C["gris"], 2)
+    D.ell(30, 14, 64, 36, C["creme"]); D.ell(38, 19, 56, 31, (230, 210, 170), False)
+
+
+def _feuille_etain(D, o):
+    D.poly([(14, 22), (80, 14), (88, 76), (20, 86)], (205, 210, 220))
+    D.line([(24, 30), (76, 24)], W_, 3); D.line([(26, 50), (80, 44)], (170, 175, 185), 2)
+    D.line([(28, 70), (82, 64)], (170, 175, 185), 2)
+
+
+def _telegraphe(D, o):
+    D.rect(8, 70, 92, 86, C["brun"], 3)
+    D.rect(20, 52, 80, 60, C["gris"], 2); D.rect(44, 60, 56, 72, C["gris"], 1)
+    D.rect(66, 36, 80, 54, N, 4); D.ell(64, 28, 82, 42, N)
+    D.line([(10, 78), (2, 78), (2, 30)], N, 3)
+    for k, y in enumerate((20, 28, 36)):
+        D.rect(84, y, 84 + (6 if k % 2 else 14), y + 4, C["orange"], 1, False)
+
+
+def _telephone(D, o):
+    D.rect(22, 50, 78, 90, C["brun"], 6)
+    D.ell(36, 58, 64, 84, C["creme"]); D.ell(44, 66, 56, 76, N)
+    D.line([(30, 50), (30, 26)], N, 5); D.line([(70, 50), (70, 26)], N, 5)
+    D.rect(16, 14, 84, 30, N, 10)
+
+
+def _cylindre_cire(D, o):
+    D.rect(26, 14, 74, 86, (110, 70, 40), 6)
+    D.ell(26, 6, 74, 22, (150, 100, 60)); D.ell(36, 10, 64, 18, (90, 55, 30), False)
+    for y in range(30, 82, 8):
+        D.line([(28, y), (72, y)], (140, 95, 60), 1.6)
+
+
+def _disque(D, o):
+    D.ell(6, 6, 94, 94, N)
+    for r in (40, 34, 28):
+        D.arc((50 - r, 50 - r, 50 + r, 50 + r), 200, 300, (90, 90, 100), 1.6)
+    D.ell(34, 34, 66, 66, o.get("couleur", C["rouge"])); D.ell(47, 47, 53, 53, W_)
+
+
+def _enveloppe(D, o):
+    D.rect(8, 24, 92, 80, C["creme"], 4)
+    D.line([(10, 26), (50, 56), (90, 26)], N, 3)
+    D.ell(40, 46, 60, 66, o.get("couleur", C["rouge"]))
+
+
+def _agneau(D, o):
+    for cx, cy in ((34, 44), (50, 38), (66, 44), (30, 58), (50, 62), (70, 58)):
+        D.ell(cx - 14, cy - 14, cx + 14, cy + 14, W_)
+    D.ell(64, 26, 92, 50, (60, 55, 60)); D.ell(78, 32, 84, 38, W_)
+    for x in (34, 46, 58, 70):
+        D.rect(x, 70, x + 6, 90, (60, 55, 60), 2)
+
+
+def _drapeau_usa(D, o):
+    D.line([(12, 6), (12, 96)], N, 4)
+    D.rect(14, 12, 92, 62, W_, 1)
+    for i in range(0, 7, 2):
+        D.rect(14, 12 + i * 7.1, 92, 12 + (i + 1) * 7.1, C["rouge"], 0, False)
+    D.rect(14, 12, 48, 40, C["bleu"], 0, False)
+    for i in range(3):
+        for j in range(3):
+            D.ell(19 + j * 10, 17 + i * 8, 23 + j * 10, 21 + i * 8, W_, False)
+    D.rect(14, 12, 92, 62, None, 1)
+
+
+def _drapeau_france(D, o):
+    D.line([(12, 6), (12, 96)], N, 4)
+    D.rect(14, 12, 40, 62, C["bleu"], 0, False); D.rect(40, 12, 66, 62, W_, 0, False)
+    D.rect(66, 12, 92, 62, C["rouge"], 0, False); D.rect(14, 12, 92, 62, None, 1)
+
+
+def _ondes(D, o):
+    col = o.get("couleur", C["orange"])
+    for r in (16, 30, 44):
+        D.arc((10 - r, 50 - r, 10 + r, 50 + r), -55, 55, col, 7)
+
+
+def _smartphone(D, o):
+    D.rect(26, 6, 74, 94, N, 10); D.rect(30, 14, 70, 82, C["ciel"], 3, False)
+    D.ell(46, 85, 54, 92, C["gris"], False)
+    D.rect(34, 30, 66, 44, W_, 6, False); D.rect(34, 52, 60, 66, C["vert"], 6, False)
+
+
+DESSINS.update(cylindre_etain=_cylindre_etain, manivelle=_manivelle, aiguille=_aiguille, phonographe=_phonographe,
+               feuille_etain=_feuille_etain, telegraphe=_telegraphe, telephone=_telephone,
+               cylindre_cire=_cylindre_cire, disque=_disque, enveloppe=_enveloppe, agneau=_agneau,
+               drapeau_usa=_drapeau_usa, drapeau_france=_drapeau_france, ondes=_ondes, smartphone=_smartphone)
+NOMS = sorted(DESSINS)
+
+
 @lru_cache(maxsize=256)
 def _symbole(nom, taille, opts):
     D = _D(taille)

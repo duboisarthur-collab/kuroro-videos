@@ -140,7 +140,10 @@ class Element:
         self.img, self.sh_pad = ombre(img)
         self.x, self.y, self.t0, self.effet = x, y, t0, effet
         self.lab = etiquette(label, label_taille, label_fond, label_couleur) if label else None
-        self.label_dy = label_dy if label_dy is not None else img.height // 2 + 18
+        if label_dy is None:
+            bb = img.split()[-1].getbbox() or (0, 0, img.width, img.height)
+            label_dy = bb[3] - img.height // 2 + 22  # juste sous le dessin visible
+        self.label_dy = label_dy
 
     def dessiner(self, fond, t):
         p = (t - self.t0) / 0.45

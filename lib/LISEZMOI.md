@@ -26,12 +26,12 @@ Ne rien mettre ici de propre au jour (texte, vidéo, son, image, clé).
 - `fond_apercu()`, `kuroro_grand(560)` : pour l'image d'aperçu.
 
 ## symboles.py
-- `symbole(nom, taille, **options)` : RGBA carré. `NOMS` donne la liste (parchemin, livre, calendrier(jour, mois), journal(titre), cerveau, calmar, cellule, fontaine, oeil, chercheur, silhouette(couleur), fiole, loupe, etc.).
+- `symbole(nom, taille, **options)` : RGBA carré. `NOMS` donne la liste (parchemin, livre, calendrier(jour, mois), journal(titre), cerveau, calmar, cellule, fontaine, oeil, chercheur, silhouette(couleur), fiole, loupe, etc. Ajoutés le 6/12 : phonographe, cylindre_etain, feuille_etain, manivelle, aiguille, telegraphe, telephone, cylindre_cire, disque, enveloppe, agneau, drapeau_usa, drapeau_france, ondes, smartphone).
 
 ## mise_en_page.py
 - `PARTIES` : couleur et étiquette par partie (ACCROCHE, CONTEXTE, MOMENT, POURQUOI, CHANGE, SAVAIS, RETENIR, SOURCES).
 - `fond_scene(partie, gauche, filigrane, mot_cle, mot_orange)` : zone 1080x1500 statique (bandeau, mot-clé, filigrane).
-- `Element(img, x, y, label, t0, effet)`, `Fleche(x0,y0,x1,y1,t0)`, `Texte(...)` : objets animés, `.dessiner(im, t)`.
+- `Element(img, x, y, label, t0, effet)`, `Fleche(x0,y0,x1,y1,t0)`, `Texte(...)` : objets animés, `.dessiner(im, t)`. L'étiquette se pose juste sous le dessin visible (bbox alpha).
 - `etiquette(texte)`, `zoom(im, p)` (3 %), `dessiner_sous_titres(img, mots, t)` (2 lignes équilibrées, mot courant orange).
 - `image_complete(illu, edition, date, t_global, bouche, mots_seq, t_seq)` : image 1080x1920.
 - Grille conseillée : centres x=280/800, y=545/965. Contenu important au-dessus de y=1150.
