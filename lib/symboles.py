@@ -877,3 +877,103 @@ def _frontiere(D, o):
 DESSINS.update(terre=_terre, lune=_lune, capsule=_capsule, astronaute=_astronaute, hublot=_hublot,
                photos=_photos, frontiere=_frontiere)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-07 (actu sport auto, Formule 1) ----------
+def _voiture_f1(D, o):
+    """Monoplace vue de profil, couleur au choix, numéro sur le capot (num)."""
+    c = o.get("couleur", C["bleu"])
+    D.rect(4, 40, 16, 58, c, 2)                       # aileron arrière
+    D.poly([(10, 58), (30, 48), (52, 42), (62, 44), (86, 54), (96, 58), (96, 64), (10, 66)], c)
+    D.poly([(44, 46), (52, 36), (60, 36), (62, 44)], (60, 65, 80))  # arceau / pilote
+    D.ell(50, 34, 60, 44, o.get("casque", C["jaune"]))
+    D.rect(84, 60, 98, 66, c, 1)                      # aileron avant
+    D.line([(30, 54), (80, 56)], W_, 2.5)
+    if o.get("num"):
+        D.text(72, 59, str(o["num"]), 9, W_)
+    for x in (24, 78):
+        D.ell(x - 12, 52, x + 12, 76, (35, 35, 40))
+        D.ell(x - 5, 59, x + 5, 69, (150, 155, 165))
+
+
+def _casque(D, o):
+    """Casque de pilote, couleur au choix, visière sombre."""
+    c = o.get("couleur", C["bleu"])
+    D.poly([(18, 70), (14, 46), (24, 22), (50, 12), (76, 20), (88, 44), (88, 70), (60, 80), (30, 80)], c)
+    D.poly([(34, 40), (84, 38), (88, 56), (40, 58)], (40, 50, 70))
+    D.line([(40, 44), (78, 43)], (150, 190, 255), 2.5)
+    D.line([(20, 66), (86, 66)], W_, 3)
+
+
+def _damier(D, o):
+    """Drapeau à damier (arrivée)."""
+    D.line([(12, 4), (12, 96)], N, 4)
+    D.rect(14, 10, 90, 62, W_, 1)
+    for i in range(6):
+        for j in range(4):
+            if (i + j) % 2 == 0:
+                D.rect(14 + i * 12.7, 10 + j * 13, 14 + (i + 1) * 12.7, 10 + (j + 1) * 13, N, 0, False)
+    D.rect(14, 10, 90, 62, None, 1)
+
+
+def _pneu(D, o):
+    """Pneu de course vu de face, bande de couleur (jaune = medium, rouge = tendre)."""
+    D.ell(8, 8, 92, 92, (35, 35, 40))
+    D.ell(22, 22, 78, 78, o.get("couleur", C["jaune"]), False)
+    D.ell(28, 28, 72, 72, (35, 35, 40), False)
+    D.ell(36, 36, 64, 64, (170, 175, 185))
+    D.ell(46, 46, 54, 54, (90, 95, 105))
+
+
+def _feux(D, o):
+    """Feux de départ : 5 feux rouges (allumes = nombre allumé)."""
+    n = o.get("allumes", 5)
+    D.rect(4, 30, 96, 64, (40, 40, 45), 6)
+    for i in range(5):
+        x = 13 + i * 18
+        D.ell(x - 7, 40, x + 7, 54, (235, 50, 50) if i < n else (90, 30, 30))
+    D.line([(50, 30), (50, 8)], N, 4)
+
+
+def _circuit(D, o):
+    """Tracé de circuit stylisé vu de dessus, ligne de départ à damier."""
+    pts = [(14, 70), (14, 34), (28, 18), (52, 24), (60, 40), (80, 22), (90, 36), (86, 66), (60, 84), (26, 86)]
+    D.line(pts + [pts[0]], N, 13)
+    D.line(pts + [pts[0]], (120, 125, 135), 8)
+    D.line(pts + [pts[0]], W_, 1.2)
+    for j in range(3):
+        D.rect(9 + j * 3.4, 50, 12.4 + j * 3.4, 53, N if j % 2 == 0 else W_, 0, False)
+
+
+def _grille(D, o):
+    """Grille de départ vue de dessus : cases en quinconce, la 1re en orange (pole)."""
+    D.rect(18, 2, 82, 98, (120, 125, 135), 4)
+    for k in range(4):
+        x = 26 if k % 2 == 0 else 54
+        y = 8 + k * 22
+        D.rect(x, y, x + 20, y + 16, C["orange"] if k == 0 else W_, 2)
+        D.text(x + 10, y + 9, str(k + 1), 10)
+
+
+def _mur_pneus(D, o):
+    """Mur de pneus (protection au bord de la piste)."""
+    for r, y in enumerate((62, 44, 26)):
+        for i in range(5 - r % 2):
+            x = 10 + i * 18 + (9 if r % 2 else 0)
+            D.ell(x, y, x + 18, y + 18, (35, 35, 40))
+            D.ell(x + 5, y + 5, x + 13, y + 13, C["rouge"] if (i + r) % 2 else W_, False)
+
+
+def _route_soleil(D, o):
+    """Désert avec gratte-ciel et soleil couchant (golfe, Abou Dabi)."""
+    D.rect(4, 10, 96, 90, (255, 200, 130), 8)
+    D.ell(56, 22, 84, 50, (255, 140, 60), False)
+    for x, h in ((14, 34), (26, 48), (40, 30)):
+        D.rect(x, 74 - h, x + 10, 74, (90, 80, 120), 1)
+    D.poly([(4, 74), (96, 70), (96, 90), (4, 90)], (230, 190, 120))
+    D.line([(4, 82), (96, 80)], (120, 125, 135), 4)
+
+
+DESSINS.update(voiture_f1=_voiture_f1, casque=_casque, damier=_damier, pneu=_pneu, feux=_feux,
+               circuit=_circuit, grille=_grille, mur_pneus=_mur_pneus, route_soleil=_route_soleil)
+NOMS = sorted(DESSINS)

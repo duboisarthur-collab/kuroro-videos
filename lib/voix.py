@@ -288,7 +288,13 @@ def montage_auto(phrases, parties, sr, dmin=61.0, dmax=90.0):
     if len(piste) / sr >= dmin:
         return piste, starts, (0.5, 0.9, f)
     # Hors règle (à signaler à Arthur) : la voix est trop courte même avec les
-    # réglages maximum. On dépasse un peu les pauses (0,55 / 1,0) puis la fin.
+    # réglages maximum. S'il manque moins de 0,5 s, on allonge seulement la fin
+    # (écart le plus petit). Sinon on dépasse un peu les pauses (0,55 / 1,0) puis la fin.
+    manque = dmin + 0.05 - len(piste) / sr
+    if manque <= 0.5:
+        f = round(2.5 + manque, 2)
+        piste, starts = monter(phrases, parties, sr, 0.5, 0.9, 0.35, f)
+        return piste, starts, (0.5, 0.9, f, "HORS_REGLE")
     piste, starts = monter(phrases, parties, sr, 0.55, 1.0, 0.35, 2.5)
     f = 2.5 + max(0.0, dmin + 0.2 - len(piste) / sr)
     piste, starts = monter(phrases, parties, sr, 0.55, 1.0, 0.35, f)

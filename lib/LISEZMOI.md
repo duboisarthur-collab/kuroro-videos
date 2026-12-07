@@ -13,7 +13,7 @@ Ne rien mettre ici de propre au jour (texte, vidéo, son, image, clé).
 - `timing_mots(seg, sr, aff, voix_par_mot)` : [mot, début, fin] dans la phrase.
 - `couper_normaliser(seg, sr)` : coupe les bords (garde 40 ms), ~-18 dBFS. Renvoie (seg, décalage).
 - `corriger_phrases_dp(x, sr, poids)` : correction globale des frontières (silences choisis pour coller aux durées prévues, bonus aux silences longs). À contrôler en comparant les pauses à la ponctuation de chaque phrase.
-- `montage_auto(phrases, parties, sr)` : pauses 0,3/0,6 puis allongement jusqu'à 61 s. Si la voix est trop courte même au maximum permis, dépasse un peu (0,55/1,0 + fin) et renvoie "HORS_REGLE" à signaler à Arthur.
+- `montage_auto(phrases, parties, sr)` : pauses 0,3/0,6 puis allongement jusqu'à 61 s. Si la voix est trop courte même au maximum permis : s'il manque moins de 0,5 s, allonge seulement la fin au-delà de 2,5 s, sinon dépasse un peu (0,55/1,0 + fin). Renvoie alors "HORS_REGLE" à signaler à Arthur.
 - `bouche(piste, sr, fps, nb_images)` : niveaux 0..3 par image.
 
 ## musique.py (étape 6)
@@ -27,7 +27,7 @@ Ne rien mettre ici de propre au jour (texte, vidéo, son, image, clé).
 - `fond_apercu()`, `kuroro_grand(560)` : pour l'image d'aperçu.
 
 ## symboles.py
-- `symbole(nom, taille, **options)` : RGBA carré. `NOMS` donne la liste (parchemin, livre, calendrier(jour, mois), journal(titre), cerveau, calmar, cellule, fontaine, oeil, chercheur, silhouette(couleur), fiole, loupe, etc. Ajoutés le 6/12 (actu) : nageur(couleur), piscine, plot(num), drapeau_japon, drapeau_chine, jambe, podium, micro, sieste, cube_eau. Ajoutés le 6/12 : phonographe, cylindre_etain, feuille_etain, manivelle, aiguille, telegraphe, telephone, cylindre_cire, disque, enveloppe, agneau, drapeau_usa, drapeau_france, ondes, smartphone. Ajoutés le 7/12 : terre(sud_haut=True pour pôle Sud en haut), lune, capsule, astronaute, hublot, photos, frontiere).
+- `symbole(nom, taille, **options)` : RGBA carré. `NOMS` donne la liste (parchemin, livre, calendrier(jour, mois), journal(titre), cerveau, calmar, cellule, fontaine, oeil, chercheur, silhouette(couleur), fiole, loupe, etc. Ajoutés le 6/12 (actu) : nageur(couleur), piscine, plot(num), drapeau_japon, drapeau_chine, jambe, podium, micro, sieste, cube_eau. Ajoutés le 6/12 : phonographe, cylindre_etain, feuille_etain, manivelle, aiguille, telegraphe, telephone, cylindre_cire, disque, enveloppe, agneau, drapeau_usa, drapeau_france, ondes, smartphone. Ajoutés le 7/12 : terre(sud_haut=True pour pôle Sud en haut), lune, capsule, astronaute, hublot, photos, frontiere. Ajoutés le 7/12 (actu F1) : voiture_f1(couleur, num), casque(couleur), damier, pneu(couleur), feux(allumes), circuit, grille, mur_pneus, route_soleil).
 
 ## mise_en_page.py
 - `PARTIES` : couleur et étiquette par partie (ACCROCHE, CONTEXTE, MOMENT, POURQUOI, CHANGE, SAVAIS, RETENIR, SOURCES).
@@ -47,3 +47,5 @@ Pour la séquence Manim : fond de la même couleur que la partie, puis coller pa
 
 
 Astuce : `mots_affiches` coupe aussi sur les espaces insécables. Pour un temps comme « 3 min 52 s 23 », recoller les morceaux en un seul mot affiché dans le script du jour avant `associer_voix`. `timing_mots` refuse maintenant un silence qui laisserait moins de 80 ms par mot.
+
+Astuce (7/12) : avec Lisa (multilingual v2), chaque retour à la ligne donne une pause de 0,3 à 0,6 s. Si `decouper_phrases` et `corriger_phrases_dp` dérivent, lister les silences (`voix.silences`) et prendre comme frontières les milieux des pauses de fin de ligne, en vérifiant les écarts réel/prévu (moins de 45 %).
