@@ -27,7 +27,7 @@ Ne rien mettre ici de propre au jour (texte, vidéo, son, image, clé).
 - `fond_apercu()`, `kuroro_grand(560)` : pour l'image d'aperçu.
 
 ## symboles.py
-- `symbole(nom, taille, **options)` : RGBA carré. `NOMS` donne la liste (parchemin, livre, calendrier(jour, mois), journal(titre), cerveau, calmar, cellule, fontaine, oeil, chercheur, silhouette(couleur), fiole, loupe, etc. Ajoutés le 6/12 (actu) : nageur(couleur), piscine, plot(num), drapeau_japon, drapeau_chine, jambe, podium, micro, sieste, cube_eau. Ajoutés le 6/12 : phonographe, cylindre_etain, feuille_etain, manivelle, aiguille, telegraphe, telephone, cylindre_cire, disque, enveloppe, agneau, drapeau_usa, drapeau_france, ondes, smartphone).
+- `symbole(nom, taille, **options)` : RGBA carré. `NOMS` donne la liste (parchemin, livre, calendrier(jour, mois), journal(titre), cerveau, calmar, cellule, fontaine, oeil, chercheur, silhouette(couleur), fiole, loupe, etc. Ajoutés le 6/12 (actu) : nageur(couleur), piscine, plot(num), drapeau_japon, drapeau_chine, jambe, podium, micro, sieste, cube_eau. Ajoutés le 6/12 : phonographe, cylindre_etain, feuille_etain, manivelle, aiguille, telegraphe, telephone, cylindre_cire, disque, enveloppe, agneau, drapeau_usa, drapeau_france, ondes, smartphone. Ajoutés le 7/12 : terre(sud_haut=True pour pôle Sud en haut), lune, capsule, astronaute, hublot, photos, frontiere).
 
 ## mise_en_page.py
 - `PARTIES` : couleur et étiquette par partie (ACCROCHE, CONTEXTE, MOMENT, POURQUOI, CHANGE, SAVAIS, RETENIR, SOURCES).

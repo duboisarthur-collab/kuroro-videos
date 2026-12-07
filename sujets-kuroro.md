@@ -23,3 +23,4 @@
 - 2026-12-05 actu : l'inscription fantôme du Colisée, 66 trous scannés au laser, elle aurait nommé Domitien et non Titus (Université de Warwick, articles du 3-4/12/2026)
 - 2026-12-06 histoire : Edison enregistre la première voix avec son phonographe à cylindre d'étain, une comptine (6 décembre 1877)
 - 2026-12-06 actu : Léon Marchand, 4 records du monde en une semaine aux Mondiaux petit bassin de Pékin, 400 m 4 nages en 3:52,23 (5/12/2026)
+- 2026-12-07 histoire : photo Blue Marble, Apollo 17 photographie toute la Terre éclairée à 29 000 km (7 décembre 1972)

@@ -790,3 +790,90 @@ def symbole(nom, taille, **o):
     """Image RGBA carrée taille x taille. Options : jour, mois (calendrier),
     titre (journal), couleur (etoile, fiole, fleche, silhouette, calmar, cellule...)."""
     return _symbole(nom, int(taille), tuple(sorted(o.items())))
+
+
+# ---------- ajoutés le 2026-12-07 (espace, photo de la Terre) ----------
+def _terre(D, o):
+    """Terre vue de l'espace, entièrement éclairée : océan, continent stylisé,
+    nuages blancs, calotte polaire. sud_haut=True met la calotte en haut."""
+    import math as _m
+    D.ell(6, 6, 94, 94, (40, 110, 215))
+    afr = [(40, 20), (58, 18), (66, 30), (70, 44), (62, 56), (58, 70), (50, 78), (46, 66), (42, 52), (34, 44), (32, 30)]
+    ara = [(66, 26), (78, 30), (76, 40), (68, 38)]
+    mad = [(68, 62), (72, 60), (72, 70), (68, 72)]
+    cal = [(30, 82), (42, 79), (58, 79), (70, 82), (64, 90), (50, 92), (36, 90)]
+    nuages = [(20, 46, 34, 54), (68, 50, 86, 58), (24, 66, 44, 74), (56, 78, 76, 84), (48, 8, 66, 14)]
+    if o.get("sud_haut"):
+        f = lambda pts: [(100 - x, 100 - y) for x, y in pts]
+        afr, ara, mad, cal = f(afr), f(ara), f(mad), f(cal)
+        nuages = [(100 - x1, 100 - y1, 100 - x0, 100 - y0) for x0, y0, x1, y1 in nuages]
+    D.poly(afr, (120, 175, 80), False); D.poly(ara, (215, 180, 110), False); D.poly(mad, (120, 175, 80), False)
+    D.poly(cal, (250, 252, 255), False)
+    for b in nuages:
+        D.d.rounded_rectangle(D.p(*b), radius=4 * D.k, fill=(255, 255, 255, 215))
+    D.ell(6, 6, 94, 94, None)
+    D.arc((14, 14, 86, 86), 200, 250, (255, 255, 255, 160), 3)
+
+
+def _lune(D, o):
+    D.ell(10, 10, 90, 90, (215, 215, 222))
+    for x, y, r in ((34, 32, 9), (62, 40, 6), (44, 64, 11), (70, 68, 5), (26, 56, 4)):
+        D.ell(x - r, y - r, x + r, y + r, (180, 180, 190), True, max(1, int(1.8 * D.k)))
+
+
+def _capsule(D, o):
+    """Vaisseau générique : cône gris clair, module cylindrique, tuyère."""
+    D.poly([(50, 8), (68, 38), (32, 38)], (225, 228, 235))
+    D.ell(45, 22, 55, 32, C["ciel"])
+    D.rect(30, 38, 70, 74, (200, 205, 215), 2)
+    D.line([(30, 50), (70, 50)], N, 2); D.line([(30, 62), (70, 62)], N, 2)
+    D.poly([(40, 74), (60, 74), (66, 90), (34, 90)], (120, 125, 135))
+    D.poly([(42, 90), (58, 90), (50, 99)], C["orange"], False)
+
+
+def _astronaute(D, o):
+    """Astronaute générique : combinaison blanche, casque à visière dorée."""
+    D.rect(30, 46, 70, 92, (245, 245, 248), 10)
+    D.rect(16, 50, 32, 80, (245, 245, 248), 8); D.rect(68, 50, 84, 80, (245, 245, 248), 8)
+    D.rect(38, 58, 62, 72, C["bleu"], 3)
+    D.ell(28, 6, 72, 50, (245, 245, 248))
+    D.ell(35, 15, 65, 42, (230, 170, 60))
+    D.arc((40, 19, 58, 36), 200, 260, (255, 240, 200), 3)
+
+
+def _hublot(D, o):
+    """Hublot rond avec la Terre dedans."""
+    D.ell(4, 4, 96, 96, (150, 155, 165))
+    D.ell(14, 14, 86, 86, (15, 20, 45))
+    for x, y in ((24, 30), (70, 22), (78, 60), (30, 74)):
+        D.ell(x - 1.5, y - 1.5, x + 1.5, y + 1.5, W_, False)
+    for a in range(0, 360, 45):
+        import math as _m
+        x, y = 50 + 43 * _m.cos(_m.radians(a)), 50 + 43 * _m.sin(_m.radians(a))
+        D.ell(x - 2.5, y - 2.5, x + 2.5, y + 2.5, (90, 95, 105), False)
+    D.ell(34, 34, 66, 66, (40, 110, 215))
+    D.poly([(44, 40), (54, 38), (58, 48), (52, 60), (47, 52)], (120, 175, 80), False)
+
+
+def _photos(D, o):
+    """Pile de photos (tirages) avec une petite Terre."""
+    for i, (dx, dy) in enumerate(((-10, 8), (-4, 4), (2, 0))):
+        D.rect(18 + dx, 18 + dy, 78 + dx, 82 + dy, W_, 2)
+    D.rect(24, 24, 74, 68, (15, 20, 45), 1)
+    D.ell(38, 33, 60, 55, (40, 110, 215))
+    D.poly([(46, 37), (52, 36), (55, 44), (50, 52), (47, 46)], (120, 175, 80), False)
+
+
+def _frontiere(D, o):
+    """Panneau frontière barré (pas de frontière)."""
+    D.line([(10, 70), (90, 70)], N, 4)
+    for x in range(14, 90, 14):
+        D.line([(x, 70), (x, 50)], N, 3.5)
+    D.line([(10, 54), (90, 54)], (200, 60, 60), 4)
+    D.ell(28, 8, 72, 52, W_); D.line([(36, 16), (64, 44)], (220, 50, 50), 6)
+    D.line([(10, 70), (90, 70)], N, 4)
+
+
+DESSINS.update(terre=_terre, lune=_lune, capsule=_capsule, astronaute=_astronaute, hublot=_hublot,
+               photos=_photos, frontiere=_frontiere)
+NOMS = sorted(DESSINS)
