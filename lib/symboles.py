@@ -116,6 +116,9 @@ def _carte_monde(D, o):
                 [(46, 28), (62, 26), (60, 42), (48, 44)], [(48, 46), (60, 46), (58, 68), (50, 66)],
                 [(64, 28), (88, 30), (86, 48), (66, 46)], [(76, 60), (88, 60), (86, 72), (76, 70)]):
         D.poly(pts, C["vert"])
+    if o.get("point"):  # point orange (x, y sur la grille 100), ex. Mongolie (76, 36)
+        x, y = o.get("point")
+        D.ell(x - 6, y - 6, x + 6, y + 6, C["orange"])
 
 
 def _carte_france(D, o):
@@ -1108,4 +1111,143 @@ def _citoyen(D, o):
 DESSINS.update(pluie=_pluie, bougie=_bougie, verre=_verre, lumignon=_lumignon, fenetre_lumignon=_fenetre_lumignon,
                ville_nuit=_ville_nuit, colline_chapelle=_colline_chapelle, statue_doree=_statue_doree, crue=_crue,
                citoyen=_citoyen)
+NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-08 (actu dinosaures) ----------
+def _raptor(D, o):
+    """Petit dinosaure à plumes, de profil vers la droite (style plat, original).
+    couleur, masque=True (bandeau de voleur sur les yeux)."""
+    col = o.get("couleur", (200, 120, 60))
+    fonce = tuple(max(0, c - 60) for c in col)
+    clair = tuple(min(255, c + 70) for c in col)
+    # queue en plumes
+    D.poly([(40, 46), (14, 40), (2, 34), (4, 44), (2, 52), (16, 52), (40, 58)], fonce)
+    # pattes
+    for x0, x1 in ((46, 42), (56, 60)):
+        D.line([(x0, 60), (x1, 76), (x1 + 4, 90)], N, 7); D.line([(x0, 60), (x1, 76), (x1 + 4, 90)], (235, 180, 70), 4)
+        D.line([(x1 + 4, 90), (x1 + 12, 91)], N, 4); D.line([(x1 + 2, 84), (x1 - 3, 80)], N, 3.5)
+    # corps
+    D.ell(28, 36, 68, 64, col)
+    D.ell(42, 48, 64, 62, clair, False)
+    # cou et tête
+    D.poly([(56, 42), (66, 24), (76, 26), (68, 48)], col)
+    D.ell(60, 12, 84, 32, col)
+    D.poly([(80, 18), (97, 25), (95, 28), (80, 30)], col)
+    D.line([(82, 27), (95, 27)], N, 2)
+    # crête de plumes
+    for x, y in ((62, 14), (66, 10), (58, 20)):
+        D.poly([(x, y + 4), (x - 6, y - 4), (x + 4, y)], fonce)
+    if o.get("masque"):
+        D.rect(62, 16, 84, 24, N, 3, False)
+        D.ell(70, 17, 76, 23, W_, False)
+    else:
+        D.ell(70, 17, 77, 24, W_); D.ell(72, 19, 76, 23, N, False)
+    # bras en plumes
+    D.poly([(60, 46), (74, 56), (70, 60), (58, 54)], fonce)
+    D.line([(73, 57), (77, 61)], N, 3)
+
+
+def _dinde(D, o):
+    """Dinde ronde avec sa roue de plumes."""
+    for i, c in enumerate([(200, 80, 50), (230, 150, 60), (150, 90, 50), (230, 150, 60), (200, 80, 50)]):
+        a = math.radians(200 + i * 35)
+        x, y = 44 + 34 * math.cos(a), 46 + 34 * math.sin(a)
+        D.ell(x - 13, y - 17, x + 13, y + 17, c)
+    D.line([(44, 72), (40, 90)], (235, 160, 60), 4); D.line([(54, 72), (58, 90)], (235, 160, 60), 4)
+    D.ell(26, 36, 72, 80, (130, 80, 50))
+    D.ell(62, 22, 84, 44, (170, 120, 90))
+    D.poly([(84, 30), (94, 34), (84, 37)], (255, 200, 60))
+    D.ell(76, 36, 84, 52, C["rouge"])
+    D.ell(72, 27, 77, 32, N, False)
+
+
+def _crane_dino(D, o):
+    """Crâne de petit dinosaure carnivore, de profil, avec ses ouvertures.
+    marque=True entoure en orange les petits trous des nerfs et les jointures."""
+    os_ = (245, 235, 210)
+    D.poly([(6, 40), (30, 22), (62, 20), (94, 34), (96, 44), (70, 52), (40, 62), (12, 60)], os_)
+    D.ell(16, 30, 36, 50, (90, 70, 60))       # orbite
+    D.poly([(42, 32), (58, 30), (60, 44), (44, 48)], (90, 70, 60))  # fenêtre
+    D.ell(68, 34, 80, 42, (90, 70, 60))       # narine
+    D.poly([(14, 64), (40, 64), (80, 56), (92, 50), (90, 56), (60, 70), (20, 74)], os_)  # mâchoire
+    for x in range(44, 92, 7):
+        D.poly([(x, 50 - (x - 44) * 0.2), (x + 3, 57 - (x - 44) * 0.2), (x + 6, 50 - (x - 44) * 0.2)], W_)
+    if o.get("marque"):
+        for x, y in ((62, 26), (84, 38)):
+            D.ell(x - 3, y - 3, x + 3, y + 3, N, False)
+        D.line([(38, 24), (40, 60)], (120, 90, 70), 2)
+        for x, y, r in ((62, 26, 7), (84, 38, 7), (39, 42, 8)):
+            D.arc((x - r, y - r, x + r, y + r), 0, 360, C["orange"], 3)
+
+
+def _fossile(D, o):
+    """Dalle de roche avec un squelette de petit dinosaure."""
+    D.rect(4, 16, 96, 86, (200, 175, 140), 10)
+    for x, y in ((14, 24), (80, 76), (20, 74), (86, 26)):
+        D.ell(x - 3, y - 2, x + 3, y + 2, (170, 145, 110), False)
+    bone = (250, 245, 230)
+    D.line([(16, 46), (34, 52), (56, 50), (70, 42)], bone, 4)
+    for x in range(36, 58, 5):
+        D.line([(x, 50), (x + 2, 62)], bone, 2.5)
+    D.ell(68, 32, 86, 46, bone); D.ell(74, 36, 79, 41, (200, 175, 140), False)
+    D.line([(42, 58), (40, 72), (46, 80)], bone, 3.5); D.line([(52, 58), (56, 72), (62, 80)], bone, 3.5)
+    D.arc((58, 72, 70, 84), 180, 300, bone, 3)
+
+
+def _desert(D, o):
+    """Désert de dunes sous le soleil."""
+    D.rect(4, 14, 96, 88, (255, 235, 190), 8)
+    D.ell(66, 20, 86, 40, C["jaune"])
+    d1 = [(4, 88), (4, 62)] + [(x, 66 - 16 * math.sin(math.pi * (x - 4) / 60)) for x in range(4, 66, 4)] + [(64, 88)]
+    D.poly(d1, (235, 190, 110), False)
+    d2 = [(36, 88)] + [(x, 74 - 18 * math.sin(math.pi * (x - 36) / 70)) for x in range(36, 97, 4)] + [(96, 74), (96, 88)]
+    D.poly(d2, (220, 165, 90), False)
+    D.rect(4, 14, 96, 88, None, 8)
+
+
+def _os(D, o):
+    D.line([(24, 76), (76, 24)], N, 16); D.line([(24, 76), (76, 24)], (250, 245, 230), 11)
+    for x, y in ((16, 74), (26, 84), (74, 16), (84, 26)):
+        D.ell(x - 10, y - 10, x + 10, y + 10, (250, 245, 230))
+
+
+def _felin(D, o):
+    """Tête de grand félin : type lion, tigre ou leopard."""
+    t = o.get("type", "lion")
+    if t == "lion":
+        for i in range(12):
+            a = i * math.pi / 6
+            x, y = 50 + 34 * math.cos(a), 52 + 34 * math.sin(a)
+            D.ell(x - 14, y - 14, x + 14, y + 14, (190, 100, 40))
+    base = (240, 170, 70) if t != "leopard" else (245, 200, 100)
+    if t == "tigre":
+        base = (245, 140, 40)
+    D.ell(20, 18, 36, 36, base); D.ell(64, 18, 80, 36, base)
+    D.ell(22, 22, 78, 82, base)
+    if t == "tigre":
+        for x0, y0, x1, y1 in ((50, 24, 50, 36), (30, 40, 40, 44), (70, 40, 60, 44), (28, 56, 38, 58), (72, 56, 62, 58)):
+            D.line([(x0, y0), (x1, y1)], N, 4)
+    if t == "leopard":
+        for x, y in ((34, 34), (64, 32), (50, 28), (30, 66), (70, 66), (40, 46), (62, 48)):
+            D.ell(x - 3, y - 3, x + 3, y + 3, (120, 80, 40), False)
+    D.ell(36, 44, 44, 54, N, False); D.ell(56, 44, 64, 54, N, False)
+    D.ell(42, 58, 58, 74, (255, 235, 200), False)
+    D.poly([(46, 60), (54, 60), (50, 66)], (120, 60, 50))
+
+
+def _sauropode(D, o):
+    """Grand dinosaure à long cou (silhouette générique)."""
+    col = o.get("couleur", (110, 170, 110))
+    D.poly([(8, 70), (24, 62), (40, 60), (36, 66)], col)
+    for x in (34, 44, 60, 70):
+        D.rect(x, 66, x + 8, 92, col, 3)
+    D.ell(28, 44, 82, 76, col)
+    D.poly([(70, 52), (80, 20), (88, 18), (82, 56)], col)
+    D.ell(78, 8, 96, 22, col)
+    D.ell(88, 12, 92, 16, N, False)
+
+
+DESSINS.update(raptor=_raptor, dinde=_dinde, crane_dino=_crane_dino, fossile=_fossile, desert=_desert, os=_os,
+               felin=_felin, sauropode=_sauropode)
 NOMS = sorted(DESSINS)

@@ -26,3 +26,4 @@
 - 2026-12-07 histoire : photo Blue Marble, Apollo 17 photographie toute la Terre éclairée à 29 000 km (7 décembre 1972)
 - 2026-12-07 actu : Isack Hadjar, première pole position en F1 à Abou Dabi en 1:23.956, puis 8e de la course (5-6/12/2026)
 - 2026-12-08 histoire : naissance de la Fête des Lumières, les Lyonnais posent des bougies aux fenêtres pour la statue dorée de Fourvière (8 décembre 1852)
+- 2026-12-08 actu : le vélociraptor était en fait 4 espèces dont 3 nouvelles (galtuul, djadokhtari, Pterolestes), étude PNAS de Stony Brook et de l'AMNH (7/12/2026)
