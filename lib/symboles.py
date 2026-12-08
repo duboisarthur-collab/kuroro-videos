@@ -121,6 +121,9 @@ def _carte_monde(D, o):
 def _carte_france(D, o):
     D.poly([(42, 8), (58, 14), (78, 22), (84, 34), (76, 50), (80, 70), (70, 84), (52, 90), (40, 84), (22, 80),
             (26, 60), (18, 44), (10, 36), (24, 28), (36, 24)], C["bleu"])
+    if o.get("ville"):  # point de ville (x, y sur la grille 100), ex. Lyon (64, 58)
+        x, y = o.get("ville")
+        D.ell(x - 6, y - 6, x + 6, y + 6, C["orange"])
 
 
 def _bateau(D, o):
@@ -976,4 +979,133 @@ def _route_soleil(D, o):
 
 DESSINS.update(voiture_f1=_voiture_f1, casque=_casque, damier=_damier, pneu=_pneu, feux=_feux,
                circuit=_circuit, grille=_grille, mur_pneus=_mur_pneus, route_soleil=_route_soleil)
+NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-08 (histoire, Lyon et les lumignons) ----------
+OR = (240, 190, 50)
+NUIT = (30, 40, 90)
+
+
+def _flamme(D, x, y, s=1.0):
+    D.poly([(x, y - 12 * s), (x + 5 * s, y - 2 * s), (x, y + 3 * s), (x - 5 * s, y - 2 * s)], C["orange"])
+    D.poly([(x, y - 7 * s), (x + 2.5 * s, y - 1 * s), (x, y + 1.5 * s), (x - 2.5 * s, y - 1 * s)], C["jaune"], False)
+
+
+def _pluie(D, o):
+    """Nuage gris avec des gouttes de pluie."""
+    for i, x in enumerate((24, 38, 52, 66, 80)):
+        y = 60 + (i % 2) * 8
+        D.line([(x, y), (x - 6, y + 22)], C["bleu"], 5)
+    D.ell(14, 24, 48, 56, (150, 160, 175)); D.ell(34, 10, 74, 50, (150, 160, 175))
+    D.ell(56, 24, 88, 56, (150, 160, 175)); D.rect(22, 36, 80, 56, (150, 160, 175), 10, False)
+    D.line([(20, 56), (82, 56)], N, 3.2)
+
+
+def _bougie(D, o):
+    """Bougie blanche allumée."""
+    D.rect(36, 36, 64, 92, W_, 4)
+    D.line([(50, 36), (50, 28)], N, 3)
+    _flamme(D, 50, 24, 1.6)
+
+
+def _verre(D, o):
+    """Petit verre cannelé coloré, vide."""
+    col = o.get("couleur", C["rouge"])
+    D.poly([(26, 30), (74, 30), (68, 92), (32, 92)], col)
+    for x in (38, 50, 62):
+        D.line([(x, 34), (x - (x - 50) * 0.1, 88)], tuple(min(255, c + 60) for c in col), 3)
+
+
+def _lumignon(D, o):
+    """Lumignon : bougie dans un petit verre coloré, avec une lueur."""
+    col = o.get("couleur", C["rouge"])
+    D.ell(14, 6, 86, 78, (255, 220, 120, 90), False)
+    D.poly([(26, 44), (74, 44), (68, 94), (32, 94)], col)
+    for x in (38, 50, 62):
+        D.line([(x, 48), (x - (x - 50) * 0.1, 90)], tuple(min(255, c + 60) for c in col), 3)
+    D.rect(36, 40, 64, 50, W_, 3)
+    D.line([(50, 40), (50, 34)], N, 3)
+    _flamme(D, 50, 30, 1.5)
+
+
+def _fenetre_lumignon(D, o):
+    """Fenêtre la nuit avec un lumignon sur le rebord."""
+    col = o.get("couleur", C["rouge"])
+    D.rect(14, 6, 86, 80, (240, 225, 200), 4)
+    D.rect(22, 12, 78, 72, NUIT, 2)
+    D.ell(30, 30, 70, 72, (255, 200, 90, 120), False)
+    D.line([(50, 12), (50, 72)], (240, 225, 200), 4); D.line([(22, 40), (78, 40)], (240, 225, 200), 4)
+    D.rect(8, 78, 92, 88, (200, 170, 130), 2)
+    D.poly([(40, 62), (60, 62), (57, 78), (43, 78)], col)
+    D.line([(50, 62), (50, 57)], N, 2.5)
+    _flamme(D, 50, 54, 1.0)
+
+
+def _ville_nuit(D, o):
+    """Ville la nuit : immeubles aux fenêtres éclairées, petites flammes, étoiles."""
+    D.rect(2, 6, 98, 94, NUIT, 8)
+    for x, y in ((14, 16), (40, 12), (66, 20), (86, 14), (26, 28)):
+        D.ell(x - 1.5, y - 1.5, x + 1.5, y + 1.5, W_, False)
+    for x0, h, c in ((6, 50, (90, 70, 110)), (24, 62, (110, 90, 130)), (46, 44, (90, 70, 110)),
+                     (64, 58, (110, 90, 130)), (82, 40, (90, 70, 110))):
+        D.rect(x0, 92 - h, x0 + 16, 92, c, 1)
+        for yy in range(int(96 - h), 88, 9):
+            for xx in (x0 + 3, x0 + 9):
+                D.rect(xx, yy, xx + 4, yy + 5, C["jaune"], 0, False)
+    D.rect(2, 88, 98, 94, (60, 50, 70), 2, False)
+
+
+def _colline_chapelle(D, o):
+    """Colline verte avec une petite chapelle et un clocher surmonté d'une
+    statue dorée (pas de basilique : elle n'existait pas en 1852)."""
+    if o.get("nuit"):
+        D.rect(2, 2, 98, 98, NUIT, 8)
+        D.ell(52, 0, 92, 40, (255, 210, 90, 110), False)
+    D.poly([(2, 96), (14, 66), (34, 52), (60, 50), (82, 60), (98, 80), (98, 96)], (110, 175, 90))
+    D.rect(40, 36, 64, 54, (245, 235, 215), 2)
+    D.poly([(38, 38), (52, 28), (66, 38)], (200, 110, 80))
+    D.rect(66, 22, 76, 54, (245, 235, 215), 1)
+    D.poly([(65, 23), (71, 16), (77, 23)], (200, 110, 80))
+    D.ell(68.5, 3, 73.5, 8, OR); D.poly([(71, 7), (74, 16), (68, 16)], OR)
+    if o.get("nuit"):
+        for x, y in ((46, 44), (56, 44), (70, 30)):
+            D.rect(x, y, x + 4, y + 5, C["jaune"], 0, False)
+
+
+def _statue_doree(D, o):
+    """Statue dorée stylisée sur un socle (forme simple, aucun visage)."""
+    D.ell(38, 4, 88, 54, (255, 230, 130, 80), False)
+    D.rect(36, 82, 64, 96, (200, 195, 185), 2)
+    D.poly([(50, 24), (64, 34), (68, 82), (32, 82), (36, 34)], OR)
+    D.ell(42, 8, 58, 24, OR)
+    D.line([(38, 40), (24, 30)], N, 7); D.line([(38, 40), (24, 30)], OR, 4)
+    D.line([(62, 40), (76, 30)], N, 7); D.line([(62, 40), (76, 30)], OR, 4)
+    D.line([(44, 46), (56, 46)], (200, 150, 30), 2.5); D.line([(42, 62), (58, 62)], (200, 150, 30), 2.5)
+
+
+def _crue(D, o):
+    """Rivière en crue : vagues au-dessus des quais, maison les pieds dans l'eau."""
+    D.rect(56, 28, 88, 66, (245, 225, 200), 2); D.poly([(52, 30), (72, 12), (92, 30)], (200, 110, 80))
+    D.rect(66, 46, 76, 66, (140, 100, 70), 1)
+    D.rect(2, 56, 98, 96, (70, 140, 215), 6)
+    for y in (62, 74, 86):
+        pts = [(x, y + 3 * math.sin(x / 6)) for x in range(6, 95, 3)]
+        D.line(pts, W_, 3)
+
+
+def _citoyen(D, o):
+    """Silhouette neutre en habit du 19e siècle (chapeau haut-de-forme ou bonnet)."""
+    col = o.get("couleur", (90, 100, 130))
+    D.poly([(22, 96), (26, 56), (38, 46), (62, 46), (74, 56), (78, 96)], col)
+    D.ell(36, 16, 64, 44, (240, 210, 180))
+    if o.get("bonnet"):
+        D.poly([(34, 26), (50, 6), (66, 26)], col)
+    else:
+        D.rect(38, 2, 62, 20, N, 2); D.rect(30, 18, 70, 23, N, 2)
+
+
+DESSINS.update(pluie=_pluie, bougie=_bougie, verre=_verre, lumignon=_lumignon, fenetre_lumignon=_fenetre_lumignon,
+               ville_nuit=_ville_nuit, colline_chapelle=_colline_chapelle, statue_doree=_statue_doree, crue=_crue,
+               citoyen=_citoyen)
 NOMS = sorted(DESSINS)

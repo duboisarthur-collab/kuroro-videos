@@ -25,3 +25,4 @@
 - 2026-12-06 actu : Léon Marchand, 4 records du monde en une semaine aux Mondiaux petit bassin de Pékin, 400 m 4 nages en 3:52,23 (5/12/2026)
 - 2026-12-07 histoire : photo Blue Marble, Apollo 17 photographie toute la Terre éclairée à 29 000 km (7 décembre 1972)
 - 2026-12-07 actu : Isack Hadjar, première pole position en F1 à Abou Dabi en 1:23.956, puis 8e de la course (5-6/12/2026)
+- 2026-12-08 histoire : naissance de la Fête des Lumières, les Lyonnais posent des bougies aux fenêtres pour la statue dorée de Fourvière (8 décembre 1852)
