@@ -28,3 +28,4 @@
 - 2026-12-08 histoire : naissance de la Fête des Lumières, les Lyonnais posent des bougies aux fenêtres pour la statue dorée de Fourvière (8 décembre 1852)
 - 2026-12-08 actu : le vélociraptor était en fait 4 espèces dont 3 nouvelles (galtuul, djadokhtari, Pterolestes), étude PNAS de Stony Brook et de l'AMNH (7/12/2026)
 - 2026-12-09 histoire : Douglas Engelbart montre la première souris (boîte en bois) à San Francisco, démo de 90 min devant environ 1 000 informaticiens (9 décembre 1968)
+- 2026-12-09 actu : premières images du télescope spatial Roman de la Nasa, 300 millions d'étoiles au centre de la Voie lactée (dévoilées le 7/12/2026)

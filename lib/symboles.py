@@ -1414,3 +1414,134 @@ def _souris_animal(D, o):
 
 DESSINS.update(souris_animal=_souris_animal)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-09 (actu télescope spatial) ----------
+def _telescope_spatial(D, o):
+    """Télescope spatial générique (style Roman) : tube blanc vertical ouvert en
+    haut, module doré, grand pare-soleil bleu à panneaux en bas."""
+    D.poly([(8, 74), (92, 74), (82, 94), (18, 94)], (40, 70, 150))
+    for x in (30, 42, 54, 66, 78):
+        D.line([(x, 76), (x - 3 if x < 50 else x + 3, 92)], (120, 170, 240), 1.6)
+    D.line([(14, 84), (86, 84)], (120, 170, 240), 1.6)
+    D.rect(34, 58, 66, 74, (235, 190, 70), 2)
+    D.line([(40, 62), (60, 62)], (190, 140, 40), 2); D.line([(40, 68), (60, 68)], (190, 140, 40), 2)
+    D.rect(32, 14, 68, 60, (238, 240, 245), 3)
+    D.line([(44, 16), (44, 58)], (205, 210, 220), 2.5)
+    D.ell(32, 8, 68, 20, (30, 35, 60))
+    D.ell(42, 11, 58, 17, (90, 140, 220), False)
+
+
+def _hubble(D, o):
+    """Télescope spatial ancien modèle (style Hubble), tube argent couché et deux
+    panneaux solaires."""
+    D.line([(50, 30), (50, 70)], N, 3)
+    D.rect(30, 6, 70, 26, (50, 90, 190), 2)
+    D.rect(30, 74, 70, 94, (50, 90, 190), 2)
+    for x in (40, 50, 60):
+        D.line([(x, 8), (x, 24)], (130, 175, 240), 1.6); D.line([(x, 76), (x, 92)], (130, 175, 240), 1.6)
+    D.rect(14, 36, 80, 64, (200, 205, 215), 6)
+    D.rect(14, 36, 30, 64, (170, 175, 185), 4)
+    D.poly([(80, 36), (94, 30), (94, 44), (80, 44)], (220, 225, 232))
+    D.ell(76, 40, 84, 60, (30, 35, 60))
+
+
+def _miroir(D, o):
+    """Grand miroir doré rond avec reflet."""
+    D.ell(8, 8, 92, 92, (225, 170, 50))
+    D.ell(16, 16, 84, 84, (255, 210, 90), False)
+    D.ell(44, 44, 56, 56, (190, 140, 40))
+    D.poly([(26, 34), (40, 22), (46, 26), (30, 40)], (255, 245, 200), False)
+
+
+def _galaxie(D, o):
+    """Galaxie spirale vue de face, sur fond de nuit rond."""
+    import math as _m
+    D.ell(4, 4, 96, 96, (20, 24, 55))
+    for bras in range(2):
+        for i in range(34):
+            a = bras * _m.pi + i * 0.22
+            r = 4 + i * 1.18
+            x, y = 50 + r * _m.cos(a), 50 + r * _m.sin(a) * 0.9
+            s = 3.6 - i * 0.06
+            col = (200, 170, 255) if i % 3 else (140, 210, 255)
+            D.ell(x - s, y - s, x + s, y + s, col, False)
+    D.ell(40, 40, 60, 60, (255, 240, 190), False)
+    D.ell(45, 45, 55, 55, (255, 255, 240), False)
+
+
+def _nebuleuse(D, o):
+    """Nuage de gaz coloré avec quelques étoiles."""
+    D.ell(4, 4, 96, 96, (25, 20, 50))
+    for (x0, y0, x1, y1, c) in ((14, 30, 62, 72, (235, 100, 170)), (40, 20, 86, 64, (150, 110, 235)),
+                                (30, 50, 80, 88, (255, 150, 80)), (24, 24, 56, 50, (90, 180, 240))):
+        D.ell(x0, y0, x1, y1, c, False)
+    for (x, y) in ((20, 20), (78, 26), (70, 80), (28, 78), (52, 44)):
+        D.ell(x - 2, y - 2, x + 2, y + 2, W_, False)
+
+
+def _champ_etoiles(D, o):
+    """Carré de ciel noir rempli d'étoiles (graine fixe)."""
+    import random as _r
+    g = _r.Random(o.get("graine", 3))
+    D.rect(4, 4, 96, 96, (15, 18, 40), 4)
+    n = o.get("n", 140)
+    for _ in range(n):
+        x, y = g.uniform(8, 92), g.uniform(8, 92)
+        s = g.choice((0.7, 0.9, 1.1, 1.6))
+        c = g.choice(((255, 255, 255), (255, 230, 150), (170, 210, 255), (255, 190, 160)))
+        D.ell(x - s, y - s, x + s, y + s, c, False)
+    for _ in range(6):
+        x, y = g.uniform(14, 86), g.uniform(14, 86)
+        D.ell(x - 3, y - 3, x + 3, y + 3, (255, 250, 210), False)
+
+
+def _ecran_tele(D, o):
+    """Télé avec une image d'étoiles qui déborde de l'écran."""
+    D.rect(8, 14, 92, 74, (60, 65, 75), 6)
+    D.rect(14, 20, 86, 68, (15, 18, 40), 3)
+    import random as _r
+    g = _r.Random(5)
+    for _ in range(60):
+        x, y = g.uniform(17, 83), g.uniform(23, 65); s = g.choice((0.7, 1.0, 1.4))
+        D.ell(x - s, y - s, x + s, y + s, (255, 255, 230), False)
+    D.rect(40, 74, 60, 84, (60, 65, 75), 0)
+    D.rect(26, 84, 74, 92, (60, 65, 75), 3)
+
+
+def _exoplanete(D, o):
+    """Étoile jaune avec une planète bleue-verte sur son orbite."""
+    D.arc((8, 30, 92, 74), 0, 360, (255, 255, 255), 2.4)
+    D.ell(36, 36, 64, 64, C["jaune"])
+    D.ell(70, 52, 92, 74, (70, 170, 200))
+    D.poly([(76, 58), (84, 56), (86, 64), (78, 68)], (110, 200, 110), False)
+
+
+def _univers(D, o):
+    """Univers rond avec galaxies (points) et flèches vers l'extérieur."""
+    import math as _m
+    D.ell(18, 18, 82, 82, (25, 28, 70))
+    for (x, y, c) in ((40, 36, (200, 170, 255)), (60, 44, (140, 210, 255)), (46, 60, (255, 200, 150)),
+                      (62, 64, (200, 170, 255)), (32, 52, (140, 210, 255)), (52, 28, (255, 230, 150))):
+        D.ell(x - 3, y - 3, x + 3, y + 3, c, False)
+    if o.get("fleches", True):
+        for i in range(8):
+            a = _m.radians(45 * i + 22)
+            x0, y0 = 50 + 34 * _m.cos(a), 50 + 34 * _m.sin(a)
+            x1, y1 = 50 + 47 * _m.cos(a), 50 + 47 * _m.sin(a)
+            D.line([(x0, y0), (x1, y1)], C["orange"], 5)
+
+
+def _astronome(D, o):
+    """Silhouette neutre d'astronome (femme, chignon, robe simple des années 1960)."""
+    col = o.get("couleur", (150, 100, 220))
+    D.ell(36, 4, 64, 32, col)
+    D.ell(56, 4, 70, 18, col)
+    D.poly([(28, 94), (34, 50), (40, 38), (60, 38), (66, 50), (72, 94)], col)
+    D.rect(44, 36, 56, 44, col, 2, False)
+
+
+DESSINS.update(telescope_spatial=_telescope_spatial, hubble=_hubble, miroir=_miroir, galaxie=_galaxie,
+               nebuleuse=_nebuleuse, champ_etoiles=_champ_etoiles, ecran_tele=_ecran_tele,
+               exoplanete=_exoplanete, univers=_univers, astronome=_astronome)
+NOMS = sorted(DESSINS)
