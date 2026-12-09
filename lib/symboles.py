@@ -1251,3 +1251,166 @@ def _sauropode(D, o):
 DESSINS.update(raptor=_raptor, dinde=_dinde, crane_dino=_crane_dino, fossile=_fossile, desert=_desert, os=_os,
                felin=_felin, sauropode=_sauropode)
 NOMS = sorted(DESSINS)
+
+
+# ---- ajoutés le 9/12 (histoire : la souris d'Engelbart) ----
+def _curseur(D, o):
+    """Flèche de pointeur d'ordinateur."""
+    D.poly([(30, 10), (30, 80), (46, 64), (58, 90), (70, 84), (58, 60), (80, 58)], W_)
+
+
+def _souris_bois(D, o):
+    """Première souris : boîte en bois vue de dessus, un bouton rouge, fil en queue.
+    roues=True : vue de dessous avec deux roulettes à angle droit."""
+    bois, fonce = (205, 150, 90), (150, 100, 55)
+    D.line([(50, 22), (50, 12), (62, 6), (80, 8), (94, 4)], N, 7)
+    D.line([(50, 22), (50, 12), (62, 6), (80, 8), (94, 4)], (90, 90, 95), 4)
+    D.rect(20, 20, 80, 92, bois, 8)
+    for y in (34, 50, 66, 80):
+        D.line([(26, y), (74, y + 2)], fonce, 1.6)
+    if o.get("roues"):
+        D.rect(26, 40, 74, 50, (60, 60, 65), 3)
+        D.ell(40, 36, 60, 54, (190, 190, 200))
+        D.rect(44, 54, 56, 86, (60, 60, 65), 3)
+        D.ell(40, 60, 60, 80, (190, 190, 200))
+    else:
+        D.rect(58, 24, 74, 34, (220, 60, 60), 3)
+
+
+def _souris_moderne(D, o):
+    col = o.get("couleur", (240, 240, 245))
+    D.line([(50, 18), (50, 8), (66, 4), (90, 6)], N, 6)
+    D.ell(24, 16, 76, 94, col)
+    D.line([(50, 18), (50, 46)], N, 3)
+    D.line([(24, 46), (76, 46)], N, 2.5)
+    D.rect(46, 24, 54, 38, (120, 125, 135), 4)
+
+
+def _console_1968(D, o):
+    """Poste de travail des années 1960 : écran rond-carré à texte vert sur un meuble."""
+    D.rect(8, 60, 92, 92, (150, 160, 170), 4)
+    D.rect(16, 8, 84, 62, (190, 195, 200), 8)
+    D.rect(22, 14, 78, 56, (20, 40, 30), 6)
+    for i, y in enumerate((22, 30, 38, 46)):
+        D.line([(28, y), (28 + (40 if i % 2 == 0 else 30), y)], (110, 255, 140), 2.6)
+    D.rect(20, 70, 66, 84, (225, 225, 220), 3)
+    for x in range(24, 64, 6):
+        D.line([(x, 75), (x + 3, 75)], N, 2); D.line([(x, 80), (x + 3, 80)], N, 2)
+    D.rect(72, 68, 86, 86, (205, 150, 90), 4)
+
+
+def _ecran_fenetres(D, o):
+    """Écran avec plusieurs fenêtres et un pointeur."""
+    D.rect(6, 10, 94, 78, (60, 65, 75), 6)
+    D.rect(12, 16, 88, 72, (200, 230, 255), 3)
+    for (x0, y0, x1, y1, c) in ((16, 20, 54, 50, (255, 255, 255)), (40, 34, 84, 68, (255, 245, 210))):
+        D.rect(x0, y0, x1, y1, c, 2)
+        D.rect(x0, y0, x1, y0 + 6, (255, 138, 31), 2)
+        for y in range(y0 + 12, y1 - 3, 6):
+            D.line([(x0 + 4, y), (x1 - 6, y)], (150, 150, 160), 1.8)
+    D.rect(40, 78, 60, 88, (60, 65, 75), 0)
+    D.rect(28, 86, 72, 94, (60, 65, 75), 3)
+    D.poly([(62, 44), (62, 62), (66, 58), (70, 66), (73, 64), (69, 57), (75, 57)], W_)
+
+
+def _lien(D, o):
+    """Texte avec un mot souligné bleu (lien) et une main-curseur."""
+    D.rect(6, 22, 94, 72, W_, 6)
+    D.line([(14, 36), (40, 36)], (150, 150, 160), 4)
+    D.line([(46, 36), (84, 36)], (40, 100, 230), 5)
+    D.line([(46, 42), (84, 42)], (40, 100, 230), 2.5)
+    D.line([(14, 56), (70, 56)], (150, 150, 160), 4)
+    D.poly([(60, 44), (60, 74), (67, 67), (73, 80), (79, 77), (73, 65), (82, 64)], W_)
+
+
+def _camera_video(D, o):
+    D.rect(10, 34, 66, 74, (70, 75, 85), 6)
+    D.poly([(66, 46), (90, 34), (90, 74), (66, 62)], (70, 75, 85))
+    D.ell(16, 18, 34, 36, (70, 75, 85)); D.ell(36, 18, 54, 36, (70, 75, 85))
+    D.ell(20, 44, 32, 56, (235, 72, 72), False)
+
+
+def _appel_video(D, o):
+    """Écran partagé en deux avec deux silhouettes neutres."""
+    D.rect(4, 12, 96, 84, (60, 65, 75), 6)
+    for x0, c in ((10, (200, 230, 255)), (52, (255, 230, 200))):
+        D.rect(x0, 18, x0 + 38, 78, c, 3)
+        D.ell(x0 + 11, 30, x0 + 27, 46, (130, 135, 150), False)
+        D.d.pieslice(D.p(x0 + 4, 48, x0 + 34, 84), 180, 360, fill=(130, 135, 150))
+    D.ell(84, 20, 92, 28, (235, 72, 72), False)
+
+
+def _public(D, o):
+    """Foule vue de dos (têtes et épaules)."""
+    cols = [(110, 120, 140), (150, 110, 90), (90, 110, 150), (130, 130, 110), (120, 90, 120)]
+    k = 0
+    for rang, (y, r) in enumerate(((50, 9), (66, 10), (84, 11))):
+        for x in range(10 + rang * 4, 96, 2 * r + 4):
+            c = cols[k % len(cols)]; k += 1
+            D.d.pieslice(D.p(x - r - 3, y, x + r + 3, y + 2 * r + 6), 180, 360, fill=c, outline=N, width=D.lw)
+            D.ell(x - r * 0.6, y - r * 1.1, x + r * 0.6, y + r * 0.2, c)
+
+
+def _ordinateur(D, o):
+    """Ordinateur de bureau générique : écran, unité centrale, clavier."""
+    col = o.get("couleur", (225, 220, 205))
+    D.rect(12, 8, 76, 58, col, 6)
+    D.rect(18, 14, 70, 50, (200, 230, 255), 3)
+    D.ell(36, 22, 52, 38, (255, 205, 60))
+    D.rect(36, 58, 52, 66, col, 0)
+    D.rect(80, 20, 96, 74, col, 4)
+    D.line([(84, 30), (92, 30)], N, 2.5)
+    D.rect(6, 70, 74, 84, col, 3)
+    for x in range(12, 70, 7):
+        D.line([(x, 77), (x + 3, 77)], N, 2)
+
+
+def _brevet(D, o):
+    """Document officiel avec un sceau."""
+    D.rect(18, 6, 82, 94, W_, 3)
+    D.text(50, 18, "BREVET", 11)
+    for y in (32, 42, 52, 62):
+        D.line([(26, y), (74, y)], (150, 150, 160), 2.5)
+    D.ell(52, 66, 76, 90, (235, 72, 72))
+    D.ell(58, 72, 70, 84, (255, 205, 60), False)
+
+
+def _pieces(D, o):
+    """Pile de pièces barrée (pas d'argent)."""
+    for i, y in enumerate((72, 62, 52, 42)):
+        D.ell(24, y, 76, y + 16, (255, 205, 60))
+    if o.get("barre", True):
+        D.line([(14, 90), (86, 14)], (235, 72, 72), 9)
+
+
+def _bambou_cadeau(D, o):
+    D.rect(20, 50, 80, 92, (235, 72, 72), 4)
+    D.rect(44, 50, 56, 92, (255, 205, 60), 0)
+    for x in (34, 50, 66):
+        D.rect(x - 4, 8, x + 4, 52, (122, 190, 80), 3)
+        D.line([(x - 4, 26), (x + 4, 26)], N, 2.5)
+
+
+DESSINS.update(curseur=_curseur, souris_bois=_souris_bois, souris_moderne=_souris_moderne,
+               console_1968=_console_1968, ecran_fenetres=_ecran_fenetres, lien=_lien,
+               camera_video=_camera_video, appel_video=_appel_video, public=_public, ordinateur=_ordinateur,
+               brevet=_brevet, pieces=_pieces, bambou_cadeau=_bambou_cadeau)
+NOMS = sorted(DESSINS)
+
+
+def _souris_animal(D, o):
+    """Petite souris grise de profil, longue queue (animal, style plat original)."""
+    g = (175, 175, 185)
+    D.line([(22, 66), (10, 60), (6, 46), (14, 36)], N, 6)
+    D.line([(22, 66), (10, 60), (6, 46), (14, 36)], (240, 160, 170), 3)
+    D.ell(18, 44, 72, 82, g)
+    D.poly([(62, 50), (92, 66), (66, 78)], g)
+    D.ell(50, 28, 72, 52, g); D.ell(55, 33, 67, 47, (255, 180, 190), False)
+    D.ell(76, 58, 82, 64, N, False)
+    D.ell(88, 62, 96, 70, (255, 140, 160))
+    D.line([(84, 70), (98, 74)], N, 1.6); D.line([(84, 68), (98, 64)], N, 1.6)
+    D.rect(30, 78, 38, 88, g, 3); D.rect(56, 78, 64, 88, g, 3)
+
+
+DESSINS.update(souris_animal=_souris_animal)
+NOMS = sorted(DESSINS)
