@@ -1545,3 +1545,100 @@ DESSINS.update(telescope_spatial=_telescope_spatial, hubble=_hubble, miroir=_mir
                nebuleuse=_nebuleuse, champ_etoiles=_champ_etoiles, ecran_tele=_ecran_tele,
                exoplanete=_exoplanete, univers=_univers, astronome=_astronome)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-10 (histoire, mètre) ----------
+def regle(longueur, hauteur=90, couleur=(214, 220, 230), graduations=10, texte=None):
+    """Règle horizontale RGBA (non carrée) de longueur x hauteur pixels, graduée."""
+    k = 2
+    im = Image.new("RGBA", (longueur * k, hauteur * k), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    L, H = longueur * k, hauteur * k
+    d.rounded_rectangle([3, 3, L - 4, H - 4], radius=10, fill=couleur, outline=N, width=10)
+    d.rectangle([14, 14, L - 15, 14 + H // 8], fill=tuple(min(255, c + 30) for c in couleur))
+    for i in range(1, graduations):
+        x = i * L / graduations
+        d.line([(x, H - 8), (x, H - (H * 0.45 if i % 5 == 0 else H * 0.28))], fill=N, width=7)
+    if texte:
+        f = ImageFont.truetype(FONT, int(H * 0.36))
+        d.text((L / 2, H * 0.34), texte, font=f, fill=N, anchor="mm")
+    return im.resize((longueur, hauteur), Image.LANCZOS)
+
+
+def _pinte(D, o):
+    """Verre mesureur. remplissage 0..1 = hauteur du liquide (largeur constante)."""
+    r = o.get("remplissage", 0.6)
+    D.arc((66, 30, 94, 66), -90, 90, N, 9); D.arc((66, 30, 94, 66), -90, 90, (200, 215, 225), 4)
+    D.rect(22, 8, 76, 94, (235, 245, 250), 4)
+    h = 82 * r
+    D.rect(25, 91 - h, 73, 91, o.get("couleur", C["jaune"]), 2, False)
+    for y in (26, 42, 58, 74):
+        D.line([(22, y), (33, y)], N, 2.4)
+
+
+def _pied(D, o):
+    """Empreinte de pied."""
+    c = o.get("couleur", (240, 200, 165))
+    D.ell(34, 58, 64, 94, c); D.ell(30, 26, 70, 68, c); D.rect(37, 48, 62, 78, c, 6, False)
+    for x, y, r in ((36, 17, 9), (51, 13, 6.5), (62, 17, 5.5), (70, 24, 5), (76, 33, 4.5)):
+        D.ell(x - r, y - r, x + r, y + r, c)
+
+
+def _tissu(D, o):
+    """Rouleau de tissu."""
+    c = o.get("couleur", C["violet"])
+    D.poly([(22, 34), (88, 34), (88, 84), (78, 78), (66, 86), (54, 78), (42, 86), (30, 78), (22, 84)], c)
+    D.rect(10, 18, 92, 42, c, 10); D.ell(8, 18, 26, 42, C["creme"]); D.arc((13, 25, 21, 35), 0, 300, N, 2)
+
+
+def _poids(D, o):
+    """Poids de balance en métal."""
+    D.ell(38, 8, 62, 32, (0, 0, 0, 0)); D.poly([(22, 88), (32, 30), (68, 30), (78, 88)], (120, 128, 145))
+    if o.get("texte"):
+        D.text(50, 62, o["texte"], 15, W_)
+
+
+def _savant(D, o):
+    """Silhouette neutre en habit du 18e siècle (tricorne, jabot). couleur = habit."""
+    c = o.get("couleur", (70, 110, 180))
+    D.poly([(18, 96), (24, 58), (38, 46), (62, 46), (76, 58), (82, 96)], c)
+    D.poly([(43, 46), (57, 46), (54, 70), (46, 70)], W_)
+    D.ell(35, 16, 65, 46, (240, 210, 180))
+    D.poly([(18, 18), (32, 16), (38, 4), (62, 4), (68, 16), (82, 18), (66, 27), (50, 22), (34, 27)], N)
+
+
+def _triangles(D, o):
+    """Chaîne de triangles de mesure (triangulation)."""
+    for pts in ([(20, 12), (70, 22), (34, 42)], [(70, 22), (34, 42), (76, 58)], [(34, 42), (76, 58), (28, 78)],
+                [(76, 58), (28, 78), (72, 92)]):
+        D.poly(pts, (255, 225, 150))
+    for x, y in ((20, 12), (70, 22), (34, 42), (76, 58), (28, 78), (72, 92)):
+        D.ell(x - 5, y - 5, x + 5, y + 5, C["orange"])
+
+
+def _loi(D, o):
+    """Parchemin titré (LOI) avec sceau."""
+    D.rect(16, 8, 84, 92, C["beige"], 3)
+    D.text(50, 24, o.get("titre", "LOI"), 18, N)
+    for y in (42, 52, 62):
+        D.line([(26, y), (74, y)], (150, 120, 80), 2.5)
+    D.ell(56, 68, 76, 88, C["rouge"])
+
+
+def _lingot(D, o):
+    D.poly([(14, 74), (24, 40), (76, 40), (86, 74)], (200, 208, 220))
+    D.poly([(24, 40), (34, 28), (86, 28), (76, 40)], (235, 240, 246))
+    D.poly([(76, 40), (86, 28), (95, 62), (86, 74)], (165, 174, 190))
+    D.text(50, 60, o.get("texte", "Pt"), 18, N)
+
+
+def _feuilles(D, o):
+    """Deux feuilles de papier superposées."""
+    D.rect(30, 8, 84, 80, (235, 240, 248), 2); D.rect(16, 20, 70, 92, W_, 2)
+    for y in (36, 48, 60, 72):
+        D.line([(25, y), (61, y)], C["gris"], 2.5)
+
+
+DESSINS.update(pinte=_pinte, pied=_pied, tissu=_tissu, poids=_poids, savant=_savant, triangles=_triangles, loi=_loi,
+               lingot=_lingot, feuilles=_feuilles)
+NOMS = sorted(DESSINS)
