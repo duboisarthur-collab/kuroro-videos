@@ -78,7 +78,7 @@ def _calendrier(D, o):
     jour, mois = o.get("jour"), o.get("mois")
     if jour:
         D.text(50, 29, mois or "", 13, W_)
-        D.text(50, 66, str(jour), 36, N)
+        D.text(50, 66, str(jour), 36 if len(str(jour)) < 3 else 27, N)
     else:
         for i in range(3):
             for j in range(4):
@@ -1641,4 +1641,141 @@ def _feuilles(D, o):
 
 DESSINS.update(pinte=_pinte, pied=_pied, tissu=_tissu, poids=_poids, savant=_savant, triangles=_triangles, loi=_loi,
                lingot=_lingot, feuilles=_feuilles)
+NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-10 (actu serpent) ----------
+def _corps_serpent(D, pts, ep, col, rayure=None, taches=None, couleur2=None, sens=(1, 0)):
+    """Corps sinueux : pts = centres du tronc (queue vers tête), ep = rayon max."""
+    n = len(pts)
+    ray = [ep * min(1.0, 0.18 + 2.2 * i / n) for i in range(n)]
+    for (x, y), r in zip(pts, ray):
+        D.ell(x - r - 1.7, y - r - 1.7, x + r + 1.7, y + r + 1.7, N, False)
+    for i, ((x, y), r) in enumerate(zip(pts, ray)):
+        c = couleur2 if couleur2 and i > n // 2 else col
+        D.ell(x - r, y - r, x + r, y + r, c, False)
+    if taches:
+        for i in range(n // 10, n - 4, max(1, n // 14)):
+            (x, y), r = pts[i], ray[i] * 0.42
+            D.ell(x - r, y - r, x + r, y + r, taches, False)
+    if rayure:
+        D.line(pts[n // 12:], rayure, ep * 0.55)
+    # tête, yeux, langue
+    x, y = pts[-1]; dx, dy = sens; c = couleur2 or col
+    r = ep * 1.55
+    lx, ly = x + dx * r * 1.1, y + dy * r * 1.1
+    D.line([(lx, ly), (lx + dx * 7, ly + dy * 7)], C["rouge"], 1.8)
+    D.line([(lx + dx * 10 - dy * 3, ly + dy * 10 - dx * 3), (lx + dx * 7, ly + dy * 7),
+            (lx + dx * 10 + dy * 3, ly + dy * 10 + dx * 3)], C["rouge"], 1.8)
+    D.ell(x - r, y - r, x + r, y + r, c)
+    for s in (-1, 1):
+        ex, ey = x + dx * r * 0.25 - dy * s * r * 0.5, y + dy * r * 0.25 + dx * s * r * 0.5
+        e = r * 0.3
+        D.ell(ex - e, ey - e, ex + e, ey + e, W_, False); D.ell(ex - e * .55, ey - e * .55, ex + e * .55, ey + e * .55, N, False)
+
+
+def _serpent(D, o):
+    """Serpent vu de dessus. couleur, couleur2 (moitié avant), rayure (couleur ou
+    None), taches (couleur ou None), ombre=True (silhouette mystère)."""
+    pts = [(6 + 70 * i / 160, 50 + 15 * math.sin(i / 160 * 2 * math.pi * 1.6)) for i in range(161)]
+    if o.get("ombre"):
+        for i, (x, y) in enumerate(pts):
+            r = 7.5 * min(1, .18 + 2.2 * i / 161)
+            D.ell(x - r, y - r, x + r, y + r, (60, 64, 78), False)
+        x, y = pts[-1]; D.ell(x - 10, y - 10, x + 10, y + 10, (60, 64, 78), False)
+        D.text(x, y, "?", 15, W_)
+        return
+    _corps_serpent(D, pts, 7, o.get("couleur", (120, 130, 80)), o.get("rayure"), o.get("taches"), o.get("couleur2"))
+
+
+def _bocal(D, o):
+    """Bocal de collection. contenu : serpent (défaut), ombre, bambou, vide."""
+    ct = o.get("contenu", "serpent")
+    D.rect(22, 20, 78, 95, (225, 240, 246), 10)
+    D.rect(25.5, 32, 74.5, 91.5, (250, 232, 178) if ct != "bambou" else (225, 245, 220), 8, False)
+    pts = [(50 + 15 * math.sin(i / 120 * 2 * math.pi * 1.7), 85 - 40 * i / 120) for i in range(121)]
+    if ct == "serpent":
+        _corps_serpent(D, pts, 5, o.get("couleur", (120, 130, 80)), o.get("rayure", (255, 240, 170)), sens=(0, -1))
+    elif ct == "ombre":
+        for x, y in pts:
+            D.ell(x - 5, y - 5, x + 5, y + 5, (60, 64, 78), False)
+        D.ell(41, 36, 59, 54, (60, 64, 78), False); D.text(50, 45, "?", 13, W_)
+    elif ct == "bambou":
+        for x in (34, 45, 56):
+            D.rect(x, 34, x + 9, 90, C["vert"], 3)
+            for y in (50, 68):
+                D.line([(x, y), (x + 9, y)], N, 2)
+    D.line([(70.5, 27), (70.5, 40)], (255, 255, 255), 3)
+    D.rect(18, 8, 82, 23, o.get("bouchon", C["brun"]), 4)
+
+
+def _etagere(D, o):
+    """Étagère de bocaux de collection."""
+    D.rect(4, 4, 96, 96, (150, 105, 70), 3)
+    g = [(120, 130, 80), (200, 120, 80), (110, 150, 190), (170, 110, 170)]
+    for li, y in enumerate((10, 53)):
+        D.rect(9, y, 91, y + 37, (95, 65, 45), 1, False)
+        for k in range(4):
+            x = 11 + k * 20
+            D.rect(x, y + 8, x + 16, y + 36, (245, 232, 190), 3)
+            D.rect(x - .5, y + 3, x + 16.5, y + 10, C["gris"], 2)
+            D.line([(x + 8 + 3.5 * math.sin(j / 3), y + 15 + j) for j in range(18)], g[(k + li) % 4], 4)
+
+
+def _montagne(D, o):
+    """Haute montagne enneigée. etoile=True pose une étoile au sommet."""
+    h = 34 if o.get("etoile") else 12
+    D.poly([(4, 92), (30, h + 34), (42, h + 44), (60, 92)], (120, 140, 120))
+    D.poly([(18, 92), (56, h), (96, 92)], (105, 125, 160))
+    D.poly([(56, h), (70, h + 27), (62, h + 22), (55, h + 31), (48, h + 22), (41.5, h + 30)], W_)
+    if o.get("etoile"):
+        p = []
+        for i in range(10):
+            r = 17 if i % 2 == 0 else 7.5
+            a = -math.pi / 2 + i * math.pi / 5
+            p.append((56 + r * math.cos(a), 19 + r * math.sin(a)))
+        D.poly(p, C["jaune"])
+
+
+def _foret_nuages(D, o):
+    """Forêt de montagne noyée dans les nuages."""
+    D.rect(4, 6, 96, 94, (190, 220, 235), 5)
+    D.poly([(6, 92), (6, 60), (30, 32), (52, 52), (74, 24), (94, 50), (94, 92)], (130, 165, 150), False)
+    for x, y, s in ((18, 58, 1), (36, 50, 1.15), (55, 60, 1), (74, 48, 1.2), (87, 64, .9)):
+        D.rect(x - 2, y + 14 * s, x + 2, y + 30 * s, C["brun"], 0)
+        D.ell(x - 10 * s, y - 8 * s, x + 10 * s, y + 18 * s, (60, 145, 85))
+    for y, x0, x1 in ((40, 8, 46), (30, 56, 92), (78, 7, 60), (86, 38, 93), (64, 60, 93)):
+        D.d.rounded_rectangle(D.p(x0, y - 5, x1, y + 6), radius=5.5 * D.k, fill=(255, 255, 255, 235))
+
+
+def _drapeau_mexique(D, o):
+    """Drapeau simplifié : trois bandes et un rond brun à la place des armoiries."""
+    D.line([(12, 8), (12, 96)], N, 4)
+    D.rect(13, 16, 93, 64, W_, 0)
+    D.rect(13, 16, 40, 64, (0, 120, 80), 0); D.rect(66, 16, 93, 64, (205, 40, 55), 0)
+    D.ell(47, 34, 59, 46, (165, 120, 70), False)
+
+
+def _carte_mexique(D, o):
+    """Carte simplifiée du Mexique. point=True marque l'est (Veracruz)."""
+    D.rect(4, 12, 96, 88, C["ciel"], 4)
+    D.poly([(14, 22), (34, 24), (48, 30), (60, 38), (62, 54), (68, 64), (76, 66), (79, 56), (90, 54), (88, 66), (80, 76),
+            (72, 80), (56, 72), (42, 62), (34, 48), (26, 34)], C["vert"])
+    D.poly([(11, 23), (15, 24), (27, 50), (23, 50)], C["vert"])
+    if o.get("point"):
+        D.ell(59, 55, 71, 67, C["orange"])
+
+
+def _ecailles(D, o):
+    """Gros plan d'écailles."""
+    D.ell(6, 6, 94, 94, (150, 165, 95))
+    for r in range(6):
+        for c in range(6):
+            x, y = 16 + c * 14 + (r % 2) * 7, 20 + r * 12
+            if (x - 50) ** 2 + (y - 50) ** 2 < 34 ** 2:
+                D.poly([(x, y - 8), (x + 7, y), (x, y + 8), (x - 7, y)], (175, 190, 110) if c != 2 else (255, 240, 170))
+
+
+DESSINS.update(serpent=_serpent, bocal=_bocal, etagere=_etagere, montagne=_montagne, foret_nuages=_foret_nuages,
+               drapeau_mexique=_drapeau_mexique, carte_mexique=_carte_mexique, ecailles=_ecailles)
 NOMS = sorted(DESSINS)

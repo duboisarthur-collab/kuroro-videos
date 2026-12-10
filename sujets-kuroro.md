@@ -30,3 +30,4 @@
 - 2026-12-09 histoire : Douglas Engelbart montre la première souris (boîte en bois) à San Francisco, démo de 90 min devant environ 1 000 informaticiens (9 décembre 1968)
 - 2026-12-09 actu : premières images du télescope spatial Roman de la Nasa, 300 millions d'étoiles au centre de la Voie lactée (dévoilées le 7/12/2026)
 - 2026-12-10 histoire : la loi qui fixe le mètre, Delambre et Méchain de Dunkerque à Barcelone, près de 7 ans (10 décembre 1799)
+- 2026-12-10 actu : un serpent inconnu oublié dans un bocal depuis 1965, nouvelle espèce Thamnophis citlaltepetl du Mexique, repérée par l'étudiant Nathan Kutok en 2022 (ZooKeys, articles du 7-9/12/2026)

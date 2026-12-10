@@ -56,3 +56,7 @@ Astuce (8/12) : avec la config Manim 1080x1500 (frame 10.8 x 15), font_size 40 d
 Astuce (9/12) : `mise_en_page.PARTIES["ACCROCHE"]` porte l'étiquette « ACTU ». Pour l'édition histoire, la remplacer dans le script du jour (par exemple « LE SAVAIS-TU ? »). Après une question suivie d'une longue pause (1 s et plus), faire apparaître une flèche ou un élément sur le mot de la question pour éviter un écran vide.
 
 Astuce (9/12) : pour un nombre affiché coupé en morceaux (« 1,5 million », « 100 000 »), recoller les mots affichés avant `associer_voix`. Un sigle lu autrement (« Space.com » dit « Space point com ») : corriger à la main la version voix du mot. Si la voix fait moins de 950 caractères effectifs, `montage_auto` passe souvent en HORS_REGLE : le signaler.
+
+Ajoutés le 10/12 (actu serpent) : serpent(couleur, couleur2, rayure, taches, ombre=True), bocal(contenu serpent/ombre/bambou), etagere, montagne(etoile=True), foret_nuages, drapeau_mexique, carte_mexique(point=True), ecailles. `calendrier(jour="2022")` réduit maintenant le texte pour une année.
+
+Astuce (10/12) : une séquence Manim seule paraît un peu vide. Poser par-dessus quelques `Element` (symboles, étiquette) dans la fonction qui assemble l'image, et corriger le fond Manim (écart de 1 à 3 niveaux) en ajoutant la différence avec la couleur de la partie pour éviter un bandeau visible. `manim` se lance avec un script dont les durées sont lues dans un JSON (instants des mots).
