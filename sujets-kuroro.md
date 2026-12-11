@@ -31,3 +31,4 @@
 - 2026-12-09 actu : premières images du télescope spatial Roman de la Nasa, 300 millions d'étoiles au centre de la Voie lactée (dévoilées le 7/12/2026)
 - 2026-12-10 histoire : la loi qui fixe le mètre, Delambre et Méchain de Dunkerque à Barcelone, près de 7 ans (10 décembre 1799)
 - 2026-12-10 actu : un serpent inconnu oublié dans un bocal depuis 1965, nouvelle espèce Thamnophis citlaltepetl du Mexique, repérée par l'étudiant Nathan Kutok en 2022 (ZooKeys, articles du 7-9/12/2026)
+- 2026-12-11 histoire : Horace Wells se fait arracher une dent sous gaz hilarant à Hartford, début de l'anesthésie (11 décembre 1844)

@@ -1779,3 +1779,125 @@ def _ecailles(D, o):
 DESSINS.update(serpent=_serpent, bocal=_bocal, etagere=_etagere, montagne=_montagne, foret_nuages=_foret_nuages,
                drapeau_mexique=_drapeau_mexique, carte_mexique=_carte_mexique, ecailles=_ecailles)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-11 (gaz hilarant, anesthésie) ----------
+def _dent(D, o):
+    """Grosse molaire blanche. douleur=True ajoute des éclairs, sourire=True un visage content."""
+    D.poly([(22, 22), (34, 12), (50, 18), (66, 12), (78, 22), (80, 44), (72, 62), (68, 90), (58, 92), (54, 70),
+            (46, 70), (42, 92), (32, 90), (28, 62), (20, 44)], W_)
+    D.line([(36, 26), (40, 34)], (210, 215, 225), 3)
+    if o.get("sourire"):
+        D.ell(36, 36, 42, 44, N); D.ell(58, 36, 64, 44, N); D.arc((38, 40, 62, 58), 20, 160, N, 3)
+    if o.get("douleur"):
+        for (x, y) in ((4, 14), (84, 10), (86, 52)):
+            D.poly([(x, y), (x + 10, y + 2), (x + 6, y + 9), (x + 14, y + 13), (x + 2, y + 11), (x + 5, y + 5)], C["jaune"])
+
+
+def _sac_gaz(D, o):
+    """Sac de gaz en tissu (ballon) avec tuyau et embout en bois."""
+    D.ell(10, 8, 66, 64, o.get("couleur", (150, 200, 235)))
+    D.arc((18, 16, 50, 48), 200, 260, W_, 4)
+    D.rect(32, 60, 44, 70, C["brun"], 2)
+    D.line([(38, 70), (44, 84), (62, 88), (80, 82)], N, 7); D.line([(38, 70), (44, 84), (62, 88), (80, 82)], (120, 120, 120), 4)
+    D.rect(78, 76, 94, 88, C["brun"], 3)
+    D.text(38, 36, "GAZ", 13, N)
+
+
+def _pince(D, o):
+    """Pince de dentiste (davier) qui tient une dent si dent=True."""
+    D.line([(18, 92), (44, 50), (52, 22)], N, 9); D.line([(18, 92), (44, 50), (52, 22)], C["gris"], 6)
+    D.line([(40, 94), (50, 52), (60, 24)], N, 9); D.line([(40, 94), (50, 52), (60, 24)], C["gris"], 6)
+    D.ell(42, 44, 54, 56, C["gris"])
+    if o.get("dent"):
+        D.poly([(44, 4), (54, 0), (66, 4), (68, 16), (62, 26), (58, 22), (54, 26), (48, 16)], W_)
+
+
+def _scene(D, o):
+    """Scène de spectacle avec rideaux rouges et projecteur."""
+    D.rect(4, 6, 96, 94, (60, 40, 70), 3)
+    D.rect(8, 70, 92, 90, (190, 130, 70), 1)
+    D.poly([(4, 6), (30, 6), (22, 40), (14, 70), (4, 70)], (205, 40, 55))
+    D.poly([(96, 6), (70, 6), (78, 40), (86, 70), (96, 70)], (205, 40, 55))
+    D.rect(4, 6, 96, 16, (170, 25, 40), 1)
+    D.poly([(40, 16), (60, 16), (72, 70), (28, 70)], (255, 240, 170, 120), False)
+
+
+def _affiche(D, o):
+    """Affiche ancienne de spectacle (texte en option : titre)."""
+    D.rect(14, 4, 86, 96, (245, 225, 175), 2)
+    D.rect(20, 10, 80, 90, (245, 225, 175), 1)
+    t = o.get("titre", "GAZ")
+    D.text(50, 26, t, 15 if len(t) < 6 else 11, (180, 40, 40))
+    D.line([(26, 38), (74, 38)], N, 2)
+    D.text(50, 52, "HA HA", 13, N)
+    for y in (66, 74, 82):
+        D.line([(28, y), (72, y)], (150, 120, 80), 2.5)
+
+
+def _monsieur(D, o):
+    """Silhouette neutre d'homme vers 1840 : haut-de-forme, redingote. couleur = redingote."""
+    c = o.get("couleur", (60, 70, 110))
+    D.poly([(18, 96), (24, 58), (38, 46), (62, 46), (76, 58), (82, 96)], c)
+    D.poly([(44, 46), (56, 46), (53, 62), (47, 62)], W_)
+    D.ell(35, 18, 65, 48, (240, 210, 180))
+    D.rect(36, 2, 64, 20, N, 1); D.rect(28, 17, 72, 22, N, 1)
+
+
+def _fauteuil(D, o):
+    """Fauteuil de dentiste ancien (bois et velours)."""
+    D.rect(26, 8, 52, 56, (170, 40, 60), 6)
+    D.rect(22, 50, 78, 64, (170, 40, 60), 5)
+    D.rect(60, 40, 82, 48, C["brun"], 3)
+    D.line([(30, 64), (26, 94)], N, 6); D.line([(70, 64), (74, 94)], N, 6)
+    D.line([(30, 64), (26, 94)], C["brun"], 4); D.line([(70, 64), (74, 94)], C["brun"], 4)
+
+
+def _flacon_ether(D, o):
+    """Flacon de verre ancien avec étiquette (texte)."""
+    D.rect(42, 4, 58, 16, C["brun"], 2)
+    D.poly([(40, 16), (60, 16), (60, 30), (80, 46), (80, 92), (20, 92), (20, 46), (40, 30)], (200, 230, 245))
+    D.poly([(24, 62), (76, 62), (76, 88), (24, 88)], (230, 245, 255), False)
+    D.rect(28, 50, 72, 74, (250, 245, 225), 2)
+    D.text(50, 63, o.get("texte", "ÉTHER"), 10 if len(o.get("texte", "ÉTHER")) > 4 else 12, N)
+
+
+def _eclair(D, o):
+    """Éclair jaune de douleur."""
+    D.poly([(56, 4), (22, 54), (46, 54), (34, 96), (80, 38), (54, 38), (70, 4)], o.get("couleur", C["jaune"]))
+
+
+def _masque_gaz(D, o):
+    """Masque médical moderne (inhalation) relié à un tuyau, pour aujourd'hui."""
+    D.poly([(30, 20), (70, 20), (82, 54), (50, 72), (18, 54)], (200, 235, 230))
+    D.poly([(36, 28), (64, 28), (72, 52), (50, 64), (28, 52)], (230, 250, 248), False)
+    D.line([(50, 72), (50, 84), (70, 92), (92, 90)], N, 8); D.line([(50, 72), (50, 84), (70, 92), (92, 90)], (120, 190, 220), 5)
+    D.line([(18, 40), (4, 34)], N, 3); D.line([(82, 40), (96, 34)], N, 3)
+
+
+def _lampe_bloc(D, o):
+    """Lampe de bloc opératoire moderne."""
+    D.line([(50, 4), (50, 30)], N, 6)
+    D.ell(10, 26, 90, 66, (225, 230, 240))
+    for cx, cy in ((32, 42), (50, 50), (68, 42), (40, 56), (60, 56)):
+        D.ell(cx - 7, cy - 7, cx + 7, cy + 7, (255, 245, 180))
+    D.poly([(22, 66), (78, 66), (94, 96), (6, 96)], (255, 250, 200, 110), False)
+
+
+def _epingle(D, o):
+    """Épingle à tête ronde."""
+    D.line([(20, 84), (66, 30)], N, 5); D.line([(20, 84), (66, 30)], C["gris"], 3)
+    D.ell(60, 12, 84, 36, C["rouge"])
+
+
+def _rire(D, o):
+    """Bulle « HA HA ! »."""
+    D.ell(4, 10, 96, 74, C["jaune"]); D.poly([(30, 66), (22, 94), (50, 70)], C["jaune"])
+    D.ell(8, 14, 92, 70, C["jaune"], False)
+    D.text(50, 44, "HA HA !", 19, N)
+
+
+DESSINS.update(dent=_dent, sac_gaz=_sac_gaz, pince=_pince, scene=_scene, affiche=_affiche, monsieur=_monsieur,
+               fauteuil=_fauteuil, flacon_ether=_flacon_ether, eclair=_eclair, masque_gaz=_masque_gaz,
+               lampe_bloc=_lampe_bloc, epingle=_epingle, rire=_rire)
+NOMS = sorted(DESSINS)

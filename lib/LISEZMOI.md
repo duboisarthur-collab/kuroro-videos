@@ -60,3 +60,7 @@ Astuce (9/12) : pour un nombre affiché coupé en morceaux (« 1,5 million », �
 Ajoutés le 10/12 (actu serpent) : serpent(couleur, couleur2, rayure, taches, ombre=True), bocal(contenu serpent/ombre/bambou), etagere, montagne(etoile=True), foret_nuages, drapeau_mexique, carte_mexique(point=True), ecailles. `calendrier(jour="2022")` réduit maintenant le texte pour une année.
 
 Astuce (10/12) : une séquence Manim seule paraît un peu vide. Poser par-dessus quelques `Element` (symboles, étiquette) dans la fonction qui assemble l'image, et corriger le fond Manim (écart de 1 à 3 niveaux) en ajoutant la différence avec la couleur de la partie pour éviter un bandeau visible. `manim` se lance avec un script dont les durées sont lues dans un JSON (instants des mots).
+
+Ajoutés le 11/12 (gaz hilarant, anesthésie) : dent(douleur=True, sourire=True), sac_gaz, pince(dent=True), scene (scène de spectacle), affiche(titre), monsieur(couleur, homme vers 1840 en haut-de-forme), fauteuil (de dentiste), flacon_ether(texte), eclair(couleur), masque_gaz, lampe_bloc, epingle, rire (bulle HA HA).
+
+Astuce (11/12) : dans `tm` (instant d'un mot), les mots avec apostrophe s'écrivent en entier (« l'éther », « d'épingle »). Les flèches verticales ou en diagonale entre la ligne du haut et du bas passent sur les étiquettes : garder des flèches horizontales (hg vers hd, bg vers bd).
