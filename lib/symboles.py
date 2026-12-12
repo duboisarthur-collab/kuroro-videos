@@ -1901,3 +1901,91 @@ DESSINS.update(dent=_dent, sac_gaz=_sac_gaz, pince=_pince, scene=_scene, affiche
                fauteuil=_fauteuil, flacon_ether=_flacon_ether, eclair=_eclair, masque_gaz=_masque_gaz,
                lampe_bloc=_lampe_bloc, epingle=_epingle, rire=_rire)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-12 (Marconi, radio transatlantique) ----------
+def _cerf_volant(D, o):
+    """Cerf-volant en losange avec queue et long fil qui descend (antenne)."""
+    D.line([(56, 50), (40, 70), (22, 82), (8, 98)], N, 2.2)
+    D.line([(56, 50), (66, 64), (62, 74), (72, 84)], N, 2)
+    for x, y in ((64, 66), (64, 76), (70, 82)):
+        D.poly([(x - 3, y - 3), (x + 3, y - 3), (x, y + 3)], C["rouge"], False)
+    D.poly([(56, 4), (84, 28), (56, 52), (30, 28)], C["jaune"])
+    D.poly([(56, 4), (84, 28), (56, 28)], C["orange"], False)
+    D.poly([(56, 28), (30, 28), (56, 52)], C["orange"], False)
+    D.poly([(56, 4), (84, 28), (56, 52), (30, 28)], None)
+    D.line([(56, 4), (56, 52)], N, 2); D.line([(30, 28), (84, 28)], N, 2)
+
+
+def _pylone(D, o):
+    """Station radio de 1901 : deux mâts reliés par un éventail de fils, petite cabane."""
+    for x in (16, 84):
+        D.poly([(x - 5, 96), (x - 1, 6), (x + 1, 6), (x + 5, 96)], C["brun"])
+    for i in range(9):
+        D.line([(17 + i * 8.4, 10), (50, 70)], (90, 60, 40), 1.4)
+    D.line([(16, 10), (84, 10)], N, 2.5)
+    D.rect(34, 68, 66, 96, C["creme"], 2)
+    D.poly([(30, 70), (50, 56), (70, 70)], C["rouge"])
+    D.rect(45, 80, 55, 96, C["brun"], 1)
+    if o.get("ondes", True):
+        for r in (8, 14):
+            D.arc((50 - r, 30 - r, 50 + r, 30 + r), 200, 340, C["orange"], 3)
+
+
+def _poste_radio(D, o):
+    """Poste de radio ancien en bois avec haut-parleur et boutons."""
+    D.rect(10, 22, 90, 90, C["brun"], 10)
+    D.rect(18, 30, 82, 62, (240, 220, 170), 22)
+    for x in range(24, 80, 7):
+        D.line([(x, 34), (x, 58)], (170, 130, 80), 2)
+    D.ell(24, 68, 40, 84, C["creme"]); D.ell(60, 68, 76, 84, C["creme"])
+    D.rect(44, 72, 56, 80, N, 1, False)
+    D.line([(30, 22), (20, 4)], N, 2.5); D.ell(17, 1, 23, 7, C["orange"])
+
+
+def _drapeau_italie(D, o):
+    D.line([(12, 8), (12, 96)], N, 4)
+    D.rect(14, 12, 38, 62, (40, 160, 80), 1)
+    D.rect(38, 12, 62, 62, W_, 1)
+    D.rect(62, 12, 86, 62, (220, 50, 60), 1)
+    D.rect(14, 12, 86, 62, None, 1)
+
+
+def _morse_s(D, o):
+    """Carte avec la lettre S et ses trois points en morse."""
+    D.rect(4, 18, 96, 82, W_, 8)
+    D.text(22, 54, "S", 40, C["rouge"])
+    D.text(42, 52, "=", 24, N)
+    for x in (60, 74, 88):
+        D.ell(x - 5, 45, x + 5, 55, N)
+
+
+def _oreille(D, o):
+    """Oreille stylisée qui écoute (avec petites ondes)."""
+    D.ell(28, 10, 72, 90, (240, 210, 180))
+    D.arc((36, 22, 64, 70), 180, 20, N, 4)
+    D.arc((42, 34, 58, 58), 200, 360, N, 3)
+    for r in (10, 18):
+        D.arc((10 - r, 50 - r, 10 + r, 50 + r), 300, 60, C["orange"], 3)
+
+
+def _gresillement(D, o):
+    """Ligne de bruit en zigzag (grésillements, parasites)."""
+    pts = [(4, 50)]
+    import random as _r
+    g = _r.Random(3)
+    for i in range(1, 24):
+        pts.append((4 + i * 4, 50 + g.choice([-1, 1]) * g.randint(8, 30)))
+    D.line(pts, N, 6); D.line(pts, o.get("couleur", C["jaune"]), 3.5)
+
+
+def _ronfle(D, o):
+    """Bulle « ZZZ ! » de ronflement."""
+    D.ell(4, 10, 96, 74, C["ciel"]); D.poly([(30, 66), (22, 94), (50, 70)], C["ciel"])
+    D.ell(8, 14, 92, 70, C["ciel"], False)
+    D.text(50, 44, "ZZZ !", 22, N)
+
+
+DESSINS.update(cerf_volant=_cerf_volant, pylone=_pylone, poste_radio=_poste_radio, drapeau_italie=_drapeau_italie,
+               morse_s=_morse_s, oreille=_oreille, gresillement=_gresillement, ronfle=_ronfle)
+NOMS = sorted(DESSINS)

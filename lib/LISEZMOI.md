@@ -64,3 +64,7 @@ Astuce (10/12) : une séquence Manim seule paraît un peu vide. Poser par-dessus
 Ajoutés le 11/12 (gaz hilarant, anesthésie) : dent(douleur=True, sourire=True), sac_gaz, pince(dent=True), scene (scène de spectacle), affiche(titre), monsieur(couleur, homme vers 1840 en haut-de-forme), fauteuil (de dentiste), flacon_ether(texte), eclair(couleur), masque_gaz, lampe_bloc, epingle, rire (bulle HA HA).
 
 Astuce (11/12) : dans `tm` (instant d'un mot), les mots avec apostrophe s'écrivent en entier (« l'éther », « d'épingle »). Les flèches verticales ou en diagonale entre la ligne du haut et du bas passent sur les étiquettes : garder des flèches horizontales (hg vers hd, bg vers bd).
+
+Ajoutés le 12/12 (Marconi, radio transatlantique) : cerf_volant (avec fil-antenne), pylone (station radio 1901, ondes=True), poste_radio, drapeau_italie, morse_s (S = trois points), oreille, gresillement (parasites), ronfle (bulle ZZZ).
+
+Astuce (12/12) : dans `tm` du script du jour, comparer aussi la partie après l'apostrophe (« L'inventeur » se cherche avec « inventeur »). Quand `decouper_phrases` et `corriger_phrases_dp` ne sont pas d'accord, lister les blocs parole/silence (silences de 80 ms) et fixer à la main les fins de phrase sur les silences de fin de ligne (0,4 à 0,9 s), puis vérifier les écarts (moins de 45 %).

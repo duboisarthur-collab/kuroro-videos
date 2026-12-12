@@ -33,3 +33,4 @@
 - 2026-12-10 actu : un serpent inconnu oublié dans un bocal depuis 1965, nouvelle espèce Thamnophis citlaltepetl du Mexique, repérée par l'étudiant Nathan Kutok en 2022 (ZooKeys, articles du 7-9/12/2026)
 - 2026-12-11 histoire : Horace Wells se fait arracher une dent sous gaz hilarant à Hartford, début de l'anesthésie (11 décembre 1844)
 - 2026-12-11 actu : Webb repère trois lunes candidates autour de la jeune planète géante STORM 58 dans la nébuleuse d'Orion, à environ 1 500 années-lumière (ApJ Letters, 9-10/12/2026)
+- 2026-12-12 histoire : Marconi capte la lettre S en morse envoyée de Poldhu jusqu'à Signal Hill au Canada, environ 3 400 km sans fil (12 décembre 1901)
