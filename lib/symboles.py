@@ -1989,3 +1989,133 @@ def _ronfle(D, o):
 DESSINS.update(cerf_volant=_cerf_volant, pylone=_pylone, poste_radio=_poste_radio, drapeau_italie=_drapeau_italie,
                morse_s=_morse_s, oreille=_oreille, gresillement=_gresillement, ronfle=_ronfle)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-12 (actu BepiColombo, Mercure) ----------
+def _mercure(D, o):
+    """Mercure : planète grise couverte de cratères (côté nuit à droite si ombre=True)."""
+    D.ell(6, 6, 94, 94, (165, 160, 155))
+    for x, y, r in ((30, 30, 10), (62, 24, 6), (50, 56, 13), (76, 58, 7), (24, 64, 6), (40, 82, 5), (70, 82, 5),
+                    (18, 44, 4), (84, 38, 4)):
+        D.ell(x - r, y - r, x + r, y + r, (130, 125, 122), True, max(1, int(1.6 * D.k)))
+        D.ell(x - r + 2, y - r + 2, x + r - 3, y + r - 3, (115, 110, 108), False)
+    if o.get("ombre", True):
+        D.d.chord(D.p(6, 6, 94, 94), -70, 70, fill=(60, 58, 70, 120))
+    D.ell(6, 6, 94, 94, None)
+
+
+def _panneau(D, x0, y0, x1, y1, n=4):
+    D.rect(x0, y0, x1, y1, (40, 70, 150), 1)
+    for i in range(1, n):
+        x = x0 + (x1 - x0) * i / n
+        D.line([(x, y0), (x, y1)], (120, 170, 240), 1.4)
+    D.line([(x0, (y0 + y1) / 2), (x1, (y0 + y1) / 2)], (120, 170, 240), 1.4)
+
+
+def _mpo(D, o):
+    """Orbiteur européen MPO : boîte argentée, radiateur blanc, long panneau solaire, antenne."""
+    D.line([(54, 50), (92, 50)], N, 3); _panneau(D, 64, 38, 96, 62, 3)
+    D.rect(18, 30, 56, 72, (200, 205, 215), 3)
+    D.rect(24, 36, 50, 66, (245, 245, 250), 2)
+    D.ell(4, 10, 30, 36, (230, 230, 235)); D.line([(17, 23), (24, 34)], N, 3)
+
+
+def _mio(D, o):
+    """Orbiteur japonais Mio : tambour octogonal couvert de cellules solaires, mâts."""
+    pts = [(50 + 30 * math.cos(math.radians(22.5 + 45 * i)), 50 + 18 * math.sin(math.radians(22.5 + 45 * i)))
+           for i in range(8)]
+    D.rect(22, 40, 78, 70, (40, 70, 150), 3)
+    for x in (30, 38, 46, 54, 62, 70):
+        D.line([(x, 42), (x, 68)], (120, 170, 240), 1.4)
+    D.ell(22, 30, 78, 50, (200, 205, 215))
+    D.ell(22, 62, 78, 80, (40, 70, 150))
+    D.rect(22, 40, 78, 70, None, 3) if False else None
+    D.line([(50, 32), (50, 6)], N, 2.5); D.ell(46, 2, 54, 10, C["rouge"])
+    D.line([(22, 55), (4, 55)], N, 2.5); D.line([(78, 55), (96, 55)], N, 2.5)
+    if o.get("tourne"):
+        D.arc((10, 22, 90, 92), 200, 340, C["orange"], 4)
+        D.poly([(84, 40), (94, 48), (82, 52)], C["orange"])
+
+
+def _sonde_bepi(D, o):
+    """BepiColombo empilée : module de transfert avec 2 grands panneaux, MPO et Mio dessus."""
+    _panneau(D, 2, 60, 34, 74, 4); _panneau(D, 66, 60, 98, 74, 4)
+    D.rect(34, 56, 66, 80, (200, 205, 215), 3)
+    D.poly([(42, 80), (58, 80), (54, 90), (46, 90)], C["gris"])
+    D.rect(36, 30, 64, 56, (245, 245, 250), 3)
+    D.ell(38, 8, 62, 18, (200, 205, 215)); D.rect(38, 13, 62, 30, (40, 70, 150), 2)
+    if o.get("feu"):
+        D.poly([(46, 90), (54, 90), (50, 99)], C["orange"])
+
+
+def _toupie(D, o):
+    """Toupie qui tourne, avec traits de mouvement."""
+    D.poly([(50, 96), (16, 52), (84, 52)], C["rouge"])
+    D.ell(14, 40, 86, 62, C["jaune"])
+    D.rect(44, 14, 56, 46, C["bleu"], 2)
+    for y in (30, 70):
+        D.arc((2, y - 10, 30, y + 10), 100, 260, C["orange"], 3)
+        D.arc((70, y - 10, 98, y + 10), -80, 80, C["orange"], 3)
+
+
+def _toboggan(D, o):
+    """Toboggan : pente courbe avec une petite bille qui file en bas."""
+    D.line([(10, 8), (10, 94)], N, 4); D.line([(18, 8), (18, 30)], N, 4)
+    for y in (16, 24):
+        D.line([(10, y), (18, y)], N, 3)
+    pts = [(14, 30)] + [(14 + i * 4, 30 + 60 * (i / 20) ** 1.6) for i in range(1, 21)]
+    D.line(pts, N, 12); D.line(pts, C["orange"], 8)
+    D.ell(80, 74, 96, 90, C["bleu"])
+    for y in (78, 86):
+        D.line([(62, y), (76, y)], C["gris"], 3)
+
+
+def _champ_magnetique(D, o):
+    """Planète avec lignes de champ magnétique en boucles (bouclier invisible)."""
+    for r in (18, 30, 42):
+        D.arc((50 - r - 18, 50 - r, 50, 50 + r), 90, 270, C["violet"], 3)
+        D.arc((50, 50 - r, 50 + r + 18, 50 + r), -90, 90, C["violet"], 3)
+    D.ell(32, 32, 68, 68, (165, 160, 155))
+    D.ell(40, 40, 48, 48, (130, 125, 122), False)
+    D.ell(52, 52, 60, 60, (130, 125, 122), False)
+
+
+def _vent_solaire(D, o):
+    """Particules du vent solaire : flèches jaunes horizontales."""
+    for y in (20, 40, 60, 80):
+        D.line([(6, y), (76, y)], N, 6); D.line([(6, y), (76, y)], C["jaune"], 3.5)
+        D.poly([(74, y - 7), (90, y), (74, y + 7)], C["jaune"])
+
+
+def _carte_relief(D, o):
+    """Carte d'une surface avec quadrillage et cratères (cartographier)."""
+    D.rect(6, 14, 94, 86, (190, 185, 175), 3)
+    for x in (28, 50, 72):
+        D.line([(x, 16), (x, 84)], (120, 120, 130), 1.5)
+    for y in (38, 62):
+        D.line([(8, y), (92, y)], (120, 120, 130), 1.5)
+    for x, y, r in ((24, 30, 7), (62, 50, 10), (40, 70, 6), (80, 74, 5)):
+        D.ell(x - r, y - r, x + r, y + r, (150, 145, 140), True, max(1, int(1.5 * D.k)))
+
+
+def _coeur_fer(D, o):
+    """Coupe d'une planète : croûte grise, gros noyau de fer orange (l'intérieur)."""
+    D.ell(6, 6, 94, 94, (165, 160, 155))
+    D.ell(18, 18, 82, 82, (110, 105, 100))
+    D.ell(26, 26, 74, 74, C["orange"])
+    D.d.pieslice(D.p(6, 6, 94, 94), -90, 0, fill=(0, 0, 0, 0))
+    D.text(42, 58, "Fe", 18, N)
+
+
+def _vertige(D, o):
+    """Spirales de tournis (étourdi)."""
+    for cx, cy in ((30, 50), (70, 50)):
+        D.arc((cx - 18, cy - 18, cx + 18, cy + 18), 0, 270, C["violet"], 4)
+        D.arc((cx - 10, cy - 10, cx + 10, cy + 10), 90, 360, C["violet"], 4)
+        D.ell(cx - 3, cy - 3, cx + 3, cy + 3, C["violet"], False)
+
+
+DESSINS.update(mercure=_mercure, mpo=_mpo, mio=_mio, sonde_bepi=_sonde_bepi, toupie=_toupie, toboggan=_toboggan,
+               champ_magnetique=_champ_magnetique, vent_solaire=_vent_solaire, carte_relief=_carte_relief,
+               coeur_fer=_coeur_fer, vertige=_vertige)
+NOMS = sorted(DESSINS)

@@ -68,3 +68,7 @@ Astuce (11/12) : dans `tm` (instant d'un mot), les mots avec apostrophe s'écriv
 Ajoutés le 12/12 (Marconi, radio transatlantique) : cerf_volant (avec fil-antenne), pylone (station radio 1901, ondes=True), poste_radio, drapeau_italie, morse_s (S = trois points), oreille, gresillement (parasites), ronfle (bulle ZZZ).
 
 Astuce (12/12) : dans `tm` du script du jour, comparer aussi la partie après l'apostrophe (« L'inventeur » se cherche avec « inventeur »). Quand `decouper_phrases` et `corriger_phrases_dp` ne sont pas d'accord, lister les blocs parole/silence (silences de 80 ms) et fixer à la main les fins de phrase sur les silences de fin de ligne (0,4 à 0,9 s), puis vérifier les écarts (moins de 45 %).
+
+Ajoutés le 12/12 (actu BepiColombo, Mercure) : mercure(ombre=True), mpo, mio(tourne=True), sonde_bepi(feu=True), toupie, toboggan, champ_magnetique, vent_solaire, carte_relief, coeur_fer (coupe avec noyau Fe), vertige (tournis).
+
+Astuce (12/12 actu) : dans la scène Manim 1080x1500, garder tout le contenu entre y=4,6 (sous le bandeau) et y=-4 (au-dessus des sous-titres) et ne pas poser d'étiquette à gauche d'un objet proche du bord. Pour `tm`, un temps affiché recollé (« 23 h 47 ») se cherche sans espaces (« 23h47 »).
