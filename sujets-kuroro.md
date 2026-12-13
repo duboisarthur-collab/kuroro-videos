@@ -36,3 +36,4 @@
 - 2026-12-12 histoire : Marconi capte la lettre S en morse envoyée de Poldhu jusqu'à Signal Hill au Canada, environ 3 400 km sans fil (12 décembre 1901)
 - 2026-12-12 actu : BepiColombo se sépare en deux orbiteurs autour de Mercure, MPO (Europe) et Mio (Japon), à 8 847 km du sol (9/12/2026 à 23 h 47, première mission à deux engins)
 - 2026-12-13 histoire : Michelson et Pease mesurent Bételgeuse au mont Wilson, première étoile mesurée après le Soleil, 386 millions de km (13 décembre 1920)
+- 2026-12-13 actu : pic des Géminides la nuit du 13 au 14/12/2026, jusqu'à 150 étoiles filantes par heure au maximum (Nasa : environ 50), poussières de l'astéroïde Phaéton

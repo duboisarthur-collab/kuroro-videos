@@ -2260,3 +2260,162 @@ DESSINS.update(observatoire=_observatoire, telescope_ancien=_telescope_ancien, p
                dome_vlt=_dome_vlt, nuage_poussiere=_nuage_poussiere, tige_bambou=_tige_bambou,
                rapporteur=_rapporteur)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-13 (actu Géminides, étoiles filantes) ----------
+def _etoile_filante(D, o):
+    """Étoile filante : traînée en diagonale (du haut droit vers le bas gauche) et tête brillante.
+    couleur : couleur de la traînée."""
+    col = o.get("couleur", (255, 185, 50))
+    for i in range(14):
+        p = i / 13
+        x0, y0 = 92 - p * 64, 8 + p * 64
+        w = 2 + p * 9
+        a = int(40 + 215 * p)
+        D.d.line([(x0 * D.k, y0 * D.k), ((x0 - 6) * D.k, (y0 + 6) * D.k)], fill=col + (a,), width=max(1, int(w * D.k)))
+    D.ell(16, 64, 36, 84, (255, 252, 230))
+    D.line([(26, 58), (26, 90)], (255, 252, 230), 2); D.line([(10, 74), (42, 74)], (255, 252, 230), 2)
+
+
+def _pluie_filantes(D, o):
+    """Ciel de nuit traversé de plusieurs étoiles filantes, toutes venant du même point (radiant)."""
+    import random as _r
+    g = _r.Random(o.get("graine", 5))
+    D.rect(2, 2, 98, 98, (18, 22, 52), 8)
+    for _ in range(40):
+        x, y = g.uniform(6, 94), g.uniform(6, 94)
+        D.ell(x - 0.8, y - 0.8, x + 0.8, y + 0.8, W_, False)
+    rx, ry = 72, 24
+    for ang, L0, L1 in ((200, 10, 40), (215, 14, 50), (235, 8, 36), (250, 18, 56), (185, 16, 46), (265, 12, 40),
+                        (170, 10, 30), (225, 30, 66)):
+        a = math.radians(ang)
+        x0, y0 = rx + L0 * math.cos(a), ry - L0 * math.sin(a)
+        x1, y1 = rx + L1 * math.cos(a), ry - L1 * math.sin(a)
+        for i in range(8):
+            p0, p1 = i / 8, (i + 1) / 8
+            D.d.line([((x0 + (x1 - x0) * p0) * D.k, (y0 + (y1 - y0) * p0) * D.k),
+                      ((x0 + (x1 - x0) * p1) * D.k, (y0 + (y1 - y0) * p1) * D.k)],
+                     fill=(255, 235, 150, int(60 + 195 * p1)), width=max(1, int((0.8 + 2 * p1) * D.k)))
+        D.ell(x1 - 1.6, y1 - 1.6, x1 + 1.6, y1 + 1.6, (255, 252, 230), False)
+    if o.get("radiant", True):
+        D.ell(rx - 3, ry - 3, rx + 3, ry + 3, C["orange"], False)
+
+
+def _asteroide(D, o):
+    """Astéroïde rocheux en forme de patate, gris-brun, avec cratères. traine=True ajoute une traînée de poussière."""
+    if o.get("traine"):
+        for i in range(30):
+            x = 6 + i * 1.2; y = 70 + math.sin(i * 0.7) * 6
+            D.d.ellipse(D.p(x - 1.4, y - 1.4, x + 1.4, y + 1.4), fill=(200, 180, 150, 90 + i * 5))
+    D.poly([(30, 28), (52, 18), (76, 26), (88, 46), (82, 70), (60, 82), (36, 78), (20, 62), (18, 42)], (150, 135, 120))
+    for x, y, r in ((44, 38, 7), (66, 40, 5), (56, 62, 8), (34, 60, 4), (74, 60, 4)):
+        D.ell(x - r, y - r, x + r, y + r, (115, 100, 90), True, max(1, int(1.6 * D.k)))
+
+
+def _comete(D, o):
+    """Comète : noyau glacé et longue queue bleue claire vers la droite. seche=True : queue presque absente."""
+    if not o.get("seche"):
+        D.poly([(30, 40), (96, 18), (96, 82), (30, 60)], (170, 215, 255, 0), False)
+        for i in range(10):
+            p = i / 9
+            D.d.polygon([(30 * D.k, 42 * D.k), ((40 + p * 56) * D.k, (40 - p * 22) * D.k),
+                         ((40 + p * 56) * D.k, (60 + p * 22) * D.k), (30 * D.k, 58 * D.k)],
+                        fill=(170, 215, 255, 26))
+    else:
+        for x, y in ((48, 44), (54, 52), (60, 46)):
+            D.d.ellipse(D.p(x - 2, y - 2, x + 2, y + 2), fill=(190, 190, 190, 120))
+    D.ell(14, 36, 42, 64, (220, 235, 250))
+    D.ell(20, 42, 28, 50, W_, False)
+
+
+def _gemeaux(D, o):
+    """Constellation des Gémeaux stylisée sur ciel nuit, Castor (orange) et Pollux (jaune) en haut."""
+    D.rect(2, 2, 98, 98, (22, 26, 60), 8)
+    pts = {"ca": (34, 18), "po": (62, 22), "a1": (30, 46), "a2": (26, 76), "b1": (60, 50), "b2": (68, 80),
+           "m1": (16, 60), "m2": (82, 62)}
+    for a, b in (("ca", "a1"), ("a1", "a2"), ("po", "b1"), ("b1", "b2"), ("a1", "m1"), ("b1", "m2"), ("ca", "po")):
+        D.line([pts[a], pts[b]], (120, 140, 210), 1.6)
+    for k, (x, y) in pts.items():
+        r = 6 if k in ("ca", "po") else 3
+        col = C["orange"] if k == "ca" else (C["jaune"] if k == "po" else (230, 240, 255))
+        D.ell(x - r, y - r, x + r, y + r, col, k in ("ca", "po"))
+
+
+def _orbite_poussiere(D, o):
+    """Soleil au centre, orbite de la Terre (cercle) et trainée de poussières allongée qui la croise.
+    terre=True dessine la Terre au croisement."""
+    D.rect(2, 2, 98, 98, (20, 24, 52), 8)
+    D.arc((22, 22, 78, 78), 0, 360, (140, 170, 230), 1.4)
+    import random as _r
+    g = _r.Random(7)
+    for i in range(170):
+        a = g.uniform(0, 2 * math.pi)
+        x = 50 + 44 * math.cos(a) - 14; y = 50 + 14 * math.sin(a) + 6
+        x, y = 50 + (x - 50) * 0.94 - (y - 50) * 0.34, 50 + (x - 50) * 0.34 + (y - 50) * 0.94
+        x += g.uniform(-1.6, 1.6); y += g.uniform(-1.6, 1.6)
+        D.d.ellipse(D.p(x - 0.9, y - 0.9, x + 0.9, y + 0.9), fill=(230, 200, 150, 220))
+    D.ell(43, 43, 57, 57, C["jaune"])
+    if o.get("terre", True):
+        D.ell(70, 66, 82, 78, (70, 140, 235))
+
+
+def _grain_feu(D, o):
+    """Grain de poussière qui brûle dans l'air : boule orange avec flammes et traînée."""
+    for i in range(10):
+        p = i / 9
+        x = 90 - p * 52; y = 12 + p * 52
+        D.d.ellipse(D.p(x - 3 - p * 8, y - 3 - p * 8, x + 3 + p * 8, y + 3 + p * 8), fill=(255, 150 + int(70 * (1 - p)), 40, int(40 + 120 * p)))
+    D.ell(26, 54, 50, 78, (255, 120, 40))
+    D.ell(32, 60, 44, 72, (255, 230, 120), False)
+    D.ell(36, 64, 40, 68, (120, 100, 90), False)
+
+
+def _horizon_est(D, o):
+    """Paysage de nuit : collines, étoiles, flèche « EST » et constellation basse à gauche."""
+    D.rect(2, 2, 98, 98, (24, 30, 70), 8)
+    for x, y in ((14, 14), (30, 26), (50, 12), (70, 22), (88, 10), (80, 36), (40, 40), (60, 34)):
+        D.ell(x - 1.2, y - 1.2, x + 1.2, y + 1.2, W_, False)
+    D.poly([(2, 70), (24, 58), (46, 66), (70, 54), (98, 64), (98, 98), (2, 98)], (30, 70, 50))
+    D.rect(36, 74, 64, 90, W_, 4)
+    D.text(50, 83, "EST", 12, N)
+    D.line([(50, 70), (50, 46)], C["orange"], 4)
+    D.poly([(42, 50), (50, 38), (58, 50)], C["orange"], False)
+
+
+def _lune_couchante(D, o):
+    """Croissant de Lune qui descend derrière une colline, ciel nuit."""
+    D.rect(2, 2, 98, 98, (24, 30, 70), 8)
+    D.ell(40, 46, 72, 78, (240, 235, 200), False)
+    D.ell(48, 42, 80, 74, (24, 30, 70), False)
+    D.poly([(2, 72), (30, 62), (60, 70), (98, 60), (98, 98), (2, 98)], (30, 70, 50))
+    D.line([(62, 30), (62, 50)], C["orange"], 3.5)
+    D.poly([(56, 46), (62, 56), (68, 46)], C["orange"], False)
+
+
+def _campagne_nuit(D, o):
+    """Campagne de nuit sans lumières : beaucoup d'étoiles, collines sombres, un arbre."""
+    import random as _r
+    g = _r.Random(11)
+    D.rect(2, 2, 98, 98, (14, 18, 44), 8)
+    for _ in range(90):
+        x, y = g.uniform(6, 94), g.uniform(6, 66)
+        s = g.choice((0.6, 0.8, 1.2))
+        D.ell(x - s, y - s, x + s, y + s, W_, False)
+    D.poly([(2, 76), (28, 66), (56, 74), (98, 64), (98, 98), (2, 98)], (25, 55, 40))
+    D.rect(72, 56, 76, 72, C["brun"], 1)
+    D.ell(64, 42, 84, 62, (40, 100, 60))
+
+
+def _compteur_heure(D, o):
+    """Gros badge « /h » (par heure) : cadran simple avec une flèche circulaire."""
+    D.ell(8, 8, 92, 92, W_)
+    D.arc((20, 20, 80, 80), -80, 230, C["orange"], 6)
+    D.poly([(46, 14), (58, 21), (46, 28)], C["orange"], False)
+    D.text(50, 54, "1 h", 26, N)
+
+
+DESSINS.update(etoile_filante=_etoile_filante, pluie_filantes=_pluie_filantes, asteroide=_asteroide,
+               comete=_comete, gemeaux=_gemeaux, orbite_poussiere=_orbite_poussiere, grain_feu=_grain_feu,
+               horizon_est=_horizon_est, lune_couchante=_lune_couchante, campagne_nuit=_campagne_nuit,
+               compteur_heure=_compteur_heure)
+NOMS = sorted(DESSINS)
