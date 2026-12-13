@@ -2119,3 +2119,144 @@ DESSINS.update(mercure=_mercure, mpo=_mpo, mio=_mio, sonde_bepi=_sonde_bepi, tou
                champ_magnetique=_champ_magnetique, vent_solaire=_vent_solaire, carte_relief=_carte_relief,
                coeur_fer=_coeur_fer, vertige=_vertige)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-13 (Bételgeuse, interféromètre de Michelson) ----------
+def _observatoire(D, o):
+    """Observatoire à coupole, fente ouverte, sur une colline (vers 1920)."""
+    D.poly([(2, 96), (20, 76), (80, 76), (98, 96)], (110, 150, 95))
+    D.rect(24, 52, 76, 82, (235, 235, 240), 2)
+    D.d.pieslice(D.p(22, 22, 78, 82), 180, 360, fill=(215, 220, 230), outline=N, width=D.lw)
+    D.poly([(46, 24), (56, 24), (56, 52), (46, 52)], (40, 45, 70))
+    D.line([(51, 36), (64, 14)], N, 7); D.line([(51, 36), (64, 14)], C["gris"], 4)
+    D.rect(44, 66, 56, 82, C["brun"], 2)
+
+
+def _telescope_ancien(D, o):
+    """Grand télescope en treillis sur monture (type grand réflecteur 1920)."""
+    D.rect(30, 82, 70, 94, C["gris"], 2)
+    D.poly([(40, 82), (60, 82), (56, 62), (44, 62)], (120, 125, 135))
+    D.poly([(22, 70), (36, 78), (82, 18), (68, 10)], (60, 70, 90))
+    for i in range(1, 6):
+        x0, y0 = 29 + i * 7.5, 74 - i * 10
+        D.line([(x0 - 4, y0 - 2), (x0 + 6, y0 + 2)], C["gris"], 2)
+    D.ell(64, 4, 86, 22, (40, 45, 70))
+    D.ell(46, 54, 58, 66, C["orange"])
+    if o.get("poutre"):
+        D.line([(48, 2), (100, 40)], N, 9); D.line([(48, 2), (100, 40)], C["jaune"], 5)
+        for x, y in ((52, 5), (94, 36)):
+            D.ell(x - 5, y - 5, x + 5, y + 5, C["ciel"])
+
+
+def _poutre_miroirs(D, o):
+    """Poutre de l'interféromètre : barre longue avec 2 miroirs aux bouts
+    (ecart 0..1 les rapproche), faisceaux vers le centre."""
+    e = o.get("ecart", 1.0)
+    D.rect(4, 44, 96, 56, C["jaune"], 2)
+    for k in range(9):
+        D.line([(10 + k * 10, 46), (10 + k * 10, 54)], (200, 150, 30), 1.5)
+    xa, xb = 50 - 40 * e, 50 + 40 * e
+    for x in (xa, xb):
+        D.poly([(x - 7, 26), (x + 7, 26), (x + 7, 44), (x - 7, 44)], C["ciel"])
+        D.line([(x, 8), (x, 26)], C["jaune"], 3)
+    D.poly([(44, 58), (56, 58), (54, 72), (46, 72)], C["gris"])
+    D.line([(xa, 36), (50, 64)], C["jaune"], 2); D.line([(xb, 36), (50, 64)], C["jaune"], 2)
+
+
+def _franges(D, o):
+    """Rayures de lumière (franges d'interférence). nettes=False : effacées."""
+    nettes = o.get("nettes", True)
+    D.ell(6, 6, 94, 94, (20, 20, 35))
+    from PIL import Image as _I, ImageDraw as _ID
+    cal = _I.new("RGBA", D.im.size, (0, 0, 0, 0)); cd = _ID.Draw(cal)
+    for i in range(10):
+        x = 6 + i * 9
+        if nettes:
+            col = (255, 230, 120) if i % 2 == 0 else (40, 35, 60)
+        else:
+            col = (150, 135, 95)
+        cd.rectangle(D.p(x, 6, x + 9, 94), fill=col)
+    m = _I.new("L", D.im.size, 0); _ID.Draw(m).ellipse(D.p(6, 6, 94, 94), fill=255)
+    cal.putalpha(_I.composite(cal.split()[-1], m, m))
+    D.im.alpha_composite(cal)
+    D.d.ellipse(D.p(2, 2, 98, 98), outline=N, width=int(8 * D.k))
+    D.ell(6, 6, 94, 94, None)
+
+
+def _etoile_geante(D, o):
+    """Étoile géante rouge (supergéante) avec halo, surface tachetée."""
+    for r, a in ((48, 60), (44, 110)):
+        D.d.ellipse(D.p(50 - r, 50 - r, 50 + r, 50 + r), fill=(255, 120, 60, a))
+    D.ell(12, 12, 88, 88, (235, 85, 50))
+    for x, y, r in ((34, 36, 9), (60, 30, 6), (62, 60, 11), (36, 66, 7)):
+        D.ell(x - r, y - r, x + r, y + r, (255, 150, 80), False)
+
+
+def _orion(D, o):
+    """Constellation d'Orion stylisée, Bételgeuse en rouge en haut à gauche."""
+    D.rect(2, 2, 98, 98, (25, 30, 60), 6)
+    pts = {"b": (28, 22), "g": (70, 26), "c1": (42, 52), "c2": (50, 54), "c3": (58, 56), "s": (32, 84), "r": (74, 82)}
+    for a, b in (("b", "c1"), ("g", "c3"), ("c1", "s"), ("c3", "r"), ("b", "g")):
+        D.line([pts[a], pts[b]], (120, 140, 200), 1.6)
+    for k, (x, y) in pts.items():
+        r = 7 if k == "b" else 4
+        col = (255, 110, 60) if k == "b" else (230, 240, 255)
+        D.ell(x - r, y - r, x + r, y + r, col, k == "b")
+
+
+def _systeme_mars(D, o):
+    """Soleil au centre et orbites de Mercure à Mars ; geante=True dessine
+    Bételgeuse à la place du Soleil, qui couvre presque l'orbite de Mars."""
+    D.rect(2, 2, 98, 98, (20, 24, 50), 6)
+    orb = [(10, C["gris"]), (16, C["orange"]), (24, C["bleu"]), (38, C["rouge"])]
+    if o.get("geante"):
+        D.d.ellipse(D.p(14, 14, 86, 86), fill=(235, 85, 50, 230))
+    for r, col in orb:
+        D.arc((50 - r, 50 - r, 50 + r, 50 + r), 0, 360, (170, 180, 210), 1.2)
+        D.ell(50 + r - 3, 47, 50 + r + 3, 53, col, True, max(1, int(1.2 * D.k)))
+    if not o.get("geante"):
+        D.ell(46, 46, 54, 54, C["jaune"], False)
+
+
+def _dome_vlt(D, o):
+    """Quatre grands télescopes modernes (bâtiments cylindriques) sur un plateau désertique."""
+    D.poly([(0, 92), (0, 70), (100, 70), (100, 92)], (205, 150, 100), False)
+    for i, x in enumerate((6, 30, 54, 78)):
+        D.rect(x, 50, x + 18, 76, (225, 228, 235), 2)
+        D.d.pieslice(D.p(x, 40, x + 18, 60), 180, 360, fill=(200, 205, 215), outline=N, width=D.lw)
+    D.line([(15, 58), (87, 58)], C["jaune"], 1.6)
+    D.line([(10, 86), (92, 86)], C["jaune"], 2.5)
+
+
+def _nuage_poussiere(D, o):
+    """Nuage de poussière brun qui voile une étoile."""
+    D.ell(30, 30, 70, 70, (235, 85, 50))
+    for x, y, r in ((30, 44, 18), (50, 36, 20), (70, 48, 18), (44, 60, 18), (62, 62, 16)):
+        D.d.ellipse(D.p(x - r, y - r, x + r, y + r), fill=(140, 105, 80, 200))
+
+
+def _tige_bambou(D, o):
+    """Tige de bambou verticale avec une règle (Kuroro mesure son bambou)."""
+    D.rect(40, 6, 56, 94, (110, 185, 80), 3)
+    for y in (28, 52, 76):
+        D.line([(40, y), (56, y)], (60, 120, 50), 3)
+    D.poly([(56, 30), (76, 22), (70, 32)], (90, 170, 70))
+    D.rect(62, 10, 74, 94, C["jaune"], 1)
+    for y in range(16, 92, 8):
+        D.line([(62, y), (68, y)], N, 1.4)
+
+
+def _rapporteur(D, o):
+    """Angle minuscule : deux traits partant de l'œil vers les bords d'un disque (taille apparente)."""
+    D.ell(4, 42, 18, 58, W_)
+    D.ell(9, 47, 13, 53, N, False)
+    D.ell(74, 30, 94, 70, (235, 85, 50))
+    D.line([(16, 50), (84, 30)], C["orange"], 2.5); D.line([(16, 50), (84, 70)], C["orange"], 2.5)
+    D.arc((24, 40, 40, 60), -16, 16, N, 2.5)
+
+
+DESSINS.update(observatoire=_observatoire, telescope_ancien=_telescope_ancien, poutre_miroirs=_poutre_miroirs,
+               franges=_franges, etoile_geante=_etoile_geante, orion=_orion, systeme_mars=_systeme_mars,
+               dome_vlt=_dome_vlt, nuage_poussiere=_nuage_poussiere, tige_bambou=_tige_bambou,
+               rapporteur=_rapporteur)
+NOMS = sorted(DESSINS)

@@ -72,3 +72,7 @@ Astuce (12/12) : dans `tm` du script du jour, comparer aussi la partie après l'
 Ajoutés le 12/12 (actu BepiColombo, Mercure) : mercure(ombre=True), mpo, mio(tourne=True), sonde_bepi(feu=True), toupie, toboggan, champ_magnetique, vent_solaire, carte_relief, coeur_fer (coupe avec noyau Fe), vertige (tournis).
 
 Astuce (12/12 actu) : dans la scène Manim 1080x1500, garder tout le contenu entre y=4,6 (sous le bandeau) et y=-4 (au-dessus des sous-titres) et ne pas poser d'étiquette à gauche d'un objet proche du bord. Pour `tm`, un temps affiché recollé (« 23 h 47 ») se cherche sans espaces (« 23h47 »).
+
+Ajoutés le 13/12 (Bételgeuse, interféromètre) : observatoire (coupole), telescope_ancien(poutre=True ajoute la poutre à miroirs), poutre_miroirs(ecart 0..1), franges(nettes=False : rayures effacées, découpées dans le disque), etoile_geante (supergéante rouge), orion (constellation, Bételgeuse en rouge), systeme_mars(geante=True : Bételgeuse à la place du Soleil), dome_vlt (télescopes modernes au Chili), nuage_poussiere, tige_bambou (bambou + règle), rapporteur (angle vu depuis l'œil).
+
+Astuce (13/12) : dans la scène Manim d'une barre qui monte, prévoir une barre assez large (3,6) pour que l'étiquette tienne dedans. 130 images Manim pour une séquence de 131 : la dernière image est répétée, c'est sans souci.

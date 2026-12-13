@@ -35,3 +35,4 @@
 - 2026-12-11 actu : Webb repère trois lunes candidates autour de la jeune planète géante STORM 58 dans la nébuleuse d'Orion, à environ 1 500 années-lumière (ApJ Letters, 9-10/12/2026)
 - 2026-12-12 histoire : Marconi capte la lettre S en morse envoyée de Poldhu jusqu'à Signal Hill au Canada, environ 3 400 km sans fil (12 décembre 1901)
 - 2026-12-12 actu : BepiColombo se sépare en deux orbiteurs autour de Mercure, MPO (Europe) et Mio (Japon), à 8 847 km du sol (9/12/2026 à 23 h 47, première mission à deux engins)
+- 2026-12-13 histoire : Michelson et Pease mesurent Bételgeuse au mont Wilson, première étoile mesurée après le Soleil, 386 millions de km (13 décembre 1920)
