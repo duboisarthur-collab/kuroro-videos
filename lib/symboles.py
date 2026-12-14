@@ -2419,3 +2419,177 @@ DESSINS.update(etoile_filante=_etoile_filante, pluie_filantes=_pluie_filantes, a
                horizon_est=_horizon_est, lune_couchante=_lune_couchante, campagne_nuit=_campagne_nuit,
                compteur_heure=_compteur_heure)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-14 (Amundsen, pôle Sud) ----------
+def _chien(D, o):
+    """Chien de traîneau (husky stylisé, gris et blanc) de profil, harnais rouge."""
+    g = o.get("couleur", (120, 128, 140))
+    D.ell(22, 38, 74, 70, g)                       # corps
+    D.ell(32, 54, 66, 68, W_, False)               # ventre clair
+    for x in (28, 42, 54, 66):
+        D.rect(x - 6, 60, x + 6, 86, g, 4)         # pattes
+        D.rect(x - 7, 82, x + 7, 90, N, 3, False)  # pieds
+    D.poly([(24, 46), (10, 28), (20, 30), (30, 44)], g)  # queue relevée
+    D.ell(60, 22, 90, 50, g)                       # tête
+    D.ell(70, 34, 94, 50, W_)                      # museau
+    D.ell(88, 38, 95, 44, N, False)                # truffe
+    D.poly([(62, 26), (64, 8), (74, 22)], g); D.poly([(76, 22), (84, 8), (86, 26)], g)  # oreilles
+    D.ell(72, 28, 78, 34, N, False)                # œil
+    D.line([(60, 42), (56, 64)], C["rouge"], 5)
+
+
+def _traineau(D, o):
+    """Traîneau en bois chargé de caisses, patins courbés."""
+    D.line([(6, 80), (84, 80), (94, 66)], N, 5)
+    for x in (22, 46, 70):
+        D.line([(x, 80), (x, 64)], N, 4)
+    D.rect(12, 56, 82, 66, C["brun"], 2)
+    D.rect(18, 36, 44, 56, (215, 170, 110), 2); D.rect(46, 30, 76, 56, (230, 190, 130), 2)
+    D.line([(18, 46), (44, 46)], N, 2); D.line([(46, 42), (76, 42)], N, 2)
+
+
+def _skis(D, o):
+    """Paire de skis croisés avec deux bâtons."""
+    D.poly([(14, 86), (74, 10), (82, 16), (22, 92)], C["rouge"])
+    D.poly([(86, 86), (26, 10), (18, 16), (78, 92)], C["bleu"])
+    D.line([(30, 94), (50, 6)], N, 3); D.line([(70, 94), (50, 6)], N, 3)
+    D.ell(26, 82, 36, 92, W_); D.ell(64, 82, 74, 92, W_)
+
+
+def _tente_polaire(D, o):
+    """Tente conique sur la neige, avec drapeau norvégien au sommet (Polheim)."""
+    D.poly([(4, 90), (96, 90), (96, 84), (4, 84)], (235, 245, 255), False)
+    D.poly([(12, 88), (50, 30), (88, 88)], (215, 200, 165))
+    D.poly([(42, 88), (50, 62), (58, 88)], (120, 100, 70))
+    D.line([(30, 88), (50, 30)], (170, 150, 110), 2); D.line([(70, 88), (50, 30)], (170, 150, 110), 2)
+    D.line([(50, 30), (50, 4)], N, 3)
+    if o.get("drapeau", True):
+        _mini_norvege(D, 51, 5, 30, 20)
+
+
+def _mini_norvege(D, x, y, w, h):
+    rouge, bleu = (200, 30, 50), (0, 40, 104)
+    D.rect(x, y, x + w, y + h, rouge, 1)
+    cx = x + w * 0.36
+    D.d.rectangle(D.p(cx - w * 0.12, y, cx + w * 0.12, y + h), fill=W_)
+    D.d.rectangle(D.p(x, y + h * 0.38, x + w, y + h * 0.62), fill=W_)
+    D.d.rectangle(D.p(cx - w * 0.06, y, cx + w * 0.06, y + h), fill=bleu)
+    D.d.rectangle(D.p(x, y + h * 0.44, x + w, y + h * 0.56), fill=bleu)
+    D.rect(x, y, x + w, y + h, None, 1)
+
+
+def _drapeau_norvege(D, o):
+    D.line([(12, 8), (12, 96)], N, 4)
+    _mini_norvege(D, 14, 12, 72, 50)
+
+
+def _drapeau_uk(D, o):
+    """Drapeau du Royaume-Uni (Union Jack simplifié)."""
+    D.line([(12, 8), (12, 96)], N, 4)
+    x0, y0, x1, y1 = 14, 12, 86, 62
+    bleu, rouge = (1, 33, 105), (200, 16, 46)
+    D.rect(x0, y0, x1, y1, bleu, 1)
+    D.line([(x0, y0), (x1, y1)], W_, 9); D.line([(x0, y1), (x1, y0)], W_, 9)
+    D.line([(x0, y0), (x1, y1)], rouge, 3); D.line([(x0, y1), (x1, y0)], rouge, 3)
+    D.d.rectangle(D.p(44, y0, 56, y1), fill=W_); D.d.rectangle(D.p(x0, 31, x1, 43), fill=W_)
+    D.d.rectangle(D.p(47, y0, 53, y1), fill=rouge); D.d.rectangle(D.p(x0, 34, x1, 40), fill=rouge)
+    D.rect(x0, y0, x1, y1, None, 1)
+
+
+def _explorateur(D, o):
+    """Silhouette neutre d'explorateur polaire : anorak à capuche bordée de fourrure.
+    couleur = anorak."""
+    c = o.get("couleur", C["bleu"])
+    D.poly([(20, 96), (24, 56), (36, 46), (64, 46), (76, 56), (80, 96)], c)
+    D.line([(50, 50), (50, 94)], N, 2.5)
+    D.ell(28, 10, 72, 54, (235, 225, 205))          # fourrure de la capuche
+    D.ell(36, 18, 64, 48, c)                         # capuche
+    D.ell(41, 24, 59, 44, (240, 210, 180))          # visage (sans traits)
+    D.rect(22, 86, 46, 96, N, 3); D.rect(54, 86, 78, 96, N, 3)
+
+
+def _parka(D, o):
+    """Vêtement en fourrure (anorak en peau, bordures claires)."""
+    c = o.get("couleur", (160, 115, 75))
+    D.poly([(14, 40), (34, 18), (66, 18), (86, 40), (78, 50), (70, 44), (70, 92), (30, 92), (30, 44), (22, 50)], c)
+    D.ell(34, 8, 66, 34, (240, 230, 210))
+    D.ell(40, 12, 60, 30, (110, 75, 45))
+    D.rect(28, 84, 72, 94, (240, 230, 210), 3)
+    for y in (52, 64, 76):
+        D.line([(38, y), (62, y)], (120, 80, 50), 2)
+
+
+def _carte_antarctique(D, o):
+    """Continent Antarctique vu de dessus (blanc sur océan), pôle Sud au centre."""
+    D.ell(4, 4, 96, 96, (70, 140, 215))
+    pts = [(30, 18), (48, 14), (60, 20), (74, 22), (84, 36), (86, 52), (80, 68), (66, 80), (50, 84),
+           (36, 80), (24, 70), (16, 56), (18, 42), (10, 30), (6, 24), (14, 22), (22, 26)]
+    D.poly(pts, (245, 250, 255))
+    D.poly([(40, 78), (56, 74), (60, 84), (44, 88)], (200, 225, 245), False)
+    if o.get("point", True):
+        D.ell(45, 45, 55, 55, C["orange"])
+    if o.get("routes"):
+        D.line([(48, 76), (50, 50)], C["bleu"], 3); D.line([(44, 80), (50, 50)], C["rouge"], 3)
+
+
+def _poteau_pole(D, o):
+    """Poteau rayé du pôle Sud avec une boule miroir, sur la neige."""
+    D.ell(10, 80, 90, 96, (235, 245, 255))
+    for i in range(8):
+        y = 26 + i * 7
+        D.d.rectangle(D.p(44, y, 56, y + 7), fill=C["rouge"] if i % 2 == 0 else W_)
+    D.rect(44, 26, 56, 84, None, 1)
+    D.ell(36, 6, 64, 34, (200, 210, 225)); D.arc((40, 10, 56, 26), 200, 260, W_, 3)
+
+
+def _manchot(D, o):
+    D.ell(24, 20, 76, 94, N)
+    D.ell(34, 34, 66, 90, W_, False)
+    D.ell(32, 8, 68, 44, N)
+    D.ell(40, 22, 46, 28, W_, False); D.ell(54, 22, 60, 28, W_, False)
+    D.poly([(46, 30), (54, 30), (50, 38)], C["orange"])
+    D.ell(30, 88, 48, 96, C["orange"]); D.ell(52, 88, 70, 96, C["orange"])
+    D.ell(36, 26, 42, 34, (255, 200, 60), False)
+
+
+def _base_polaire(D, o):
+    """Base scientifique moderne sur pilotis, sur la neige, avec antenne."""
+    D.ell(4, 78, 96, 96, (235, 245, 255))
+    for x in (18, 36, 64, 82):
+        D.rect(x - 3, 60, x + 3, 86, (110, 115, 125), 1)
+    D.rect(8, 34, 92, 62, (200, 205, 215), 4)
+    for x in (16, 32, 48, 64, 80):
+        D.rect(x - 4, 42, x + 4, 52, (90, 160, 230), 1)
+    D.line([(80, 34), (80, 8)], N, 3); D.ell(74, 4, 86, 14, C["orange"])
+    D.poly([(20, 34), (34, 20), (48, 34)], (170, 175, 190))
+
+
+def _couronne(D, o):
+    D.poly([(12, 74), (16, 30), (32, 52), (50, 22), (68, 52), (84, 30), (88, 74)], (255, 200, 50))
+    D.rect(12, 70, 88, 84, (240, 180, 40), 2)
+    for x, c in ((30, C["rouge"]), (50, C["bleu"]), (70, C["vert"])):
+        D.ell(x - 5, 72, x + 5, 82, c, False)
+
+
+def _lettre(D, o):
+    """Feuille pliée avec sceau rouge (lettre)."""
+    D.rect(14, 10, 86, 90, (252, 248, 235), 3)
+    for y in (26, 36, 46, 56):
+        D.line([(24, y), (76, y)], (150, 140, 120), 2.5)
+    D.ell(56, 64, 78, 86, C["rouge"])
+
+
+def _neige(D, o):
+    """Paysage de glace : collines blanches, ciel pâle, flocons."""
+    D.rect(2, 2, 98, 98, (200, 225, 245), 8)
+    D.poly([(2, 70), (26, 52), (48, 64), (72, 46), (98, 60), (98, 98), (2, 98)], (250, 252, 255))
+    for x, y in ((20, 20), (50, 14), (80, 26), (34, 38), (66, 34)):
+        D.ell(x - 2.5, y - 2.5, x + 2.5, y + 2.5, W_, False)
+
+
+DESSINS.update(chien=_chien, traineau=_traineau, skis=_skis, tente_polaire=_tente_polaire,
+               drapeau_norvege=_drapeau_norvege, drapeau_uk=_drapeau_uk, explorateur=_explorateur, parka=_parka,
+               carte_antarctique=_carte_antarctique, poteau_pole=_poteau_pole, manchot=_manchot,
+               base_polaire=_base_polaire, couronne=_couronne, lettre=_lettre, neige=_neige)
+NOMS = sorted(DESSINS)
