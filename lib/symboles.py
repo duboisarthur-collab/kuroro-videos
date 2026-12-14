@@ -2593,3 +2593,115 @@ DESSINS.update(chien=_chien, traineau=_traineau, skis=_skis, tente_polaire=_tent
                carte_antarctique=_carte_antarctique, poteau_pole=_poteau_pole, manchot=_manchot,
                base_polaire=_base_polaire, couronne=_couronne, lettre=_lettre, neige=_neige)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-14 (actu cross-country) ----------
+def _coureur(D, o):
+    """Coureur neutre de profil en pleine course (silhouette sans visage),
+    maillot `couleur`, short sombre, dossard blanc avec `num`."""
+    c = o.get("couleur", C["bleu"]); peau = (235, 195, 155)
+    D.line([(46, 64), (30, 78), (18, 76)], N, 10); D.line([(46, 64), (30, 78), (18, 76)], peau, 6)   # jambe arrière
+    D.line([(50, 64), (66, 76), (62, 94)], N, 10); D.line([(50, 64), (66, 76), (62, 94)], peau, 6)   # jambe avant
+    D.rect(56, 90, 72, 96, N, 2); D.rect(12, 72, 24, 80, N, 2)                                         # chaussures
+    D.line([(56, 34), (40, 46), (32, 40)], N, 9); D.line([(56, 34), (40, 46), (32, 40)], peau, 5)    # bras arrière
+    D.poly([(44, 30), (62, 28), (60, 60), (42, 62)], c)                                                 # maillot
+    D.rect(44, 58, 60, 68, (40, 45, 60), 2)                                                             # short
+    D.rect(47, 38, 59, 48, W_, 1); D.text(53, 44, str(o.get("num", "")), 7)
+    D.line([(56, 34), (72, 44), (80, 36)], N, 9); D.line([(56, 34), (72, 44), (80, 36)], peau, 5)    # bras avant
+    D.ell(50, 8, 68, 27, peau)                                                                          # tête
+
+
+def _drapeau_espagne(D, o):
+    D.line([(12, 8), (12, 96)], N, 4)
+    D.rect(14, 12, 86, 62, (200, 30, 45), 1)
+    D.rect(14, 24.5, 86, 49.5, (255, 196, 0), 1, False)
+    D.rect(14, 12, 86, 62, None, 1)
+
+
+def _drapeau_serbie(D, o):
+    D.line([(12, 8), (12, 96)], N, 4)
+    D.rect(14, 12, 86, 29, (198, 54, 60), 1, False)
+    D.rect(14, 29, 86, 45, (12, 64, 118), 1, False)
+    D.rect(14, 45, 86, 62, W_, 1, False)
+    D.rect(14, 12, 86, 62, None, 1)
+
+
+def _boue(D, o):
+    """Parcours de cross : herbe, flaques de boue, fanions de balisage."""
+    D.rect(4, 44, 96, 92, (120, 180, 90), 8)
+    for b in ((10, 56, 44, 70), (50, 66, 90, 82), (20, 76, 50, 88)):
+        D.ell(*b, (120, 80, 45)); D.ell(b[0] + 6, b[1] + 3, b[2] - 10, b[3] - 6, (150, 105, 60), False)
+    for x in (16, 50, 84):
+        D.line([(x, 46), (x, 18)], N, 3); D.poly([(x, 18), (x + 12, 23), (x, 28)], C["orange"])
+    for x in (30, 66, 78):
+        D.line([(x, 52), (x + 2, 46)], (60, 130, 50), 2.5)
+
+
+def _ligne_arrivee(D, o):
+    """Arche d'arrivée avec banderole ARRIVÉE et ligne au sol."""
+    D.rect(8, 14, 18, 92, C["gris"], 2); D.rect(82, 14, 92, 92, C["gris"], 2)
+    D.rect(6, 10, 94, 32, C["orange"], 4); D.text(50, 22, "ARRIVÉE", 11, W_)
+    for i in range(8):
+        D.rect(18 + i * 8, 84, 26 + i * 8, 92, N if i % 2 == 0 else W_, 0)
+
+
+def _photo_finish(D, o):
+    """Photo-finish : bande de photo avec deux coureurs au coude-à-coude sur la ligne."""
+    D.rect(4, 12, 96, 88, (245, 240, 225), 4)
+    for x in range(8, 96, 10):
+        D.rect(x, 14, x + 5, 19, N, 1, False); D.rect(x, 81, x + 5, 86, N, 1, False)
+    D.line([(58, 22), (58, 80)], C["rouge"], 3)
+    for dx, c in ((-6, C["bleu"]), (2, C["rouge"])):
+        D.ell(40 + dx, 26, 52 + dx, 38, (235, 195, 155))
+        D.poly([(38 + dx, 38), (56 + dx, 38), (54 + dx, 62), (40 + dx, 62)], c)
+        D.line([(44 + dx, 62), (40 + dx, 78)], N, 4); D.line([(50 + dx, 62), (56 + dx, 78)], N, 4)
+    D.ell(52, 24, 60, 32, W_, False); D.line([(56, 26), (56, 30)], N, 1.5)
+
+
+def _stethoscope(D, o):
+    D.arc((22, 8, 78, 64), 0, 180, N, 6)
+    D.line([(22, 36), (22, 14)], N, 6); D.line([(78, 36), (78, 14)], N, 6)
+    D.line([(50, 64), (50, 74)], N, 6)
+    D.ell(36, 70, 64, 96, C["gris"]); D.ell(42, 76, 58, 90, (210, 215, 225))
+    D.ell(16, 6, 28, 16, C["gris"]); D.ell(72, 6, 84, 16, C["gris"])
+
+
+def _lit_hopital(D, o):
+    """Lit d'hôpital avec croix rouge (opération), sans personne."""
+    D.rect(8, 48, 92, 66, W_, 4); D.rect(8, 40, 30, 52, (200, 225, 245), 6)
+    D.line([(10, 66), (10, 90)], N, 4); D.line([(90, 66), (90, 90)], N, 4)
+    D.line([(10, 30), (10, 66)], N, 4)
+    D.rect(56, 10, 86, 40, W_, 4)
+    D.poly([(66, 14), (76, 14), (76, 21), (83, 21), (83, 30), (76, 30), (76, 36), (66, 36), (66, 30), (59, 30), (59, 21), (66, 21)], C["rouge"], False)
+
+
+def _carte_europe(D, o):
+    """Europe très simplifiée (taches de terres), point orange sur Belgrade
+    par défaut (point=(x, y) pour un autre lieu, point=None pour aucun)."""
+    D.rect(4, 8, 96, 92, (150, 200, 240), 8)
+    terre = (130, 190, 100)
+    D.poly([(30, 30), (50, 22), (70, 24), (92, 20), (94, 60), (78, 70), (66, 64), (60, 80), (52, 70), (44, 72), (40, 60), (30, 62), (22, 74), (12, 70), (14, 56), (26, 52), (24, 40)], terre)
+    D.poly([(14, 22), (22, 18), (24, 32), (16, 36)], terre)            # îles
+    D.poly([(40, 8), (56, 10), (60, 20), (46, 22)], terre)             # Scandinavie
+    p = o.get("point", (60, 52))
+    if p:
+        D.ell(p[0] - 5, p[1] - 5, p[0] + 5, p[1] + 5, C["orange"])
+
+
+def _deux_coureurs(D, o):
+    """Deux coureurs côte à côte, épaule contre épaule (bleu devant, rouge derrière)."""
+    for dx, c in ((10, C["rouge"]), (-6, C["bleu"])):
+        s = 0.62
+        def T(x, y): return (20 + dx + x * s, 18 + y * s)
+        peau = (235, 195, 155)
+        D.line([T(46, 64), T(30, 78), T(18, 76)], N, 7); D.line([T(50, 64), T(66, 76), T(62, 94)], N, 7)
+        D.poly([T(44, 30), T(62, 28), T(60, 60), T(42, 62)], c)
+        D.line([T(56, 34), T(72, 44), T(80, 36)], N, 6)
+        x0, y0 = T(50, 8); x1, y1 = T(68, 27)
+        D.ell(x0, y0, x1, y1, peau)
+
+
+DESSINS.update(coureur=_coureur, drapeau_espagne=_drapeau_espagne, drapeau_serbie=_drapeau_serbie, boue=_boue,
+               ligne_arrivee=_ligne_arrivee, photo_finish=_photo_finish, stethoscope=_stethoscope,
+               lit_hopital=_lit_hopital, carte_europe=_carte_europe, deux_coureurs=_deux_coureurs)
+NOMS = sorted(DESSINS)

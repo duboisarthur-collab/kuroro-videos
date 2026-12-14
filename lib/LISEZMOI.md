@@ -84,3 +84,7 @@ Astuce (13/12) : pour une unité collée à un nombre (« 35 km », « 21 h »),
 Ajoutés le 14/12 (Amundsen, pôle Sud) : chien (husky de traîneau), traineau, skis, tente_polaire(drapeau=True, tente Polheim avec drapeau norvégien), drapeau_norvege, drapeau_uk, explorateur(couleur, anorak à capuche fourrée, silhouette neutre), parka (habit en fourrure), carte_antarctique(point=True, routes=False), poteau_pole (poteau rayé du pôle Sud), manchot, base_polaire (base scientifique sur pilotis), couronne, lettre (feuille avec sceau), neige (paysage de glace).
 
 Astuce (14/12) : les mots lus dans timing.json sont des listes : les convertir en tuples avant `image_complete` (sinon `taille_sous_titres` plante). Pour une séquence Manim, construire son `fond_scene` sans filigrane, sinon des bouts de filigrane restent visibles sous le bandeau collé (0 à 265 px).
+
+Ajoutés le 14/12 (actu cross-country) : coureur(couleur, num : coureur neutre de profil avec dossard), deux_coureurs (épaule contre épaule), drapeau_espagne, drapeau_serbie, boue (parcours de cross avec fanions), ligne_arrivee (arche ARRIVÉE), photo_finish, stethoscope, lit_hopital (opération), carte_europe(point=(x, y), Belgrade par défaut, Bruxelles vers (46, 40), None pour aucun).
+
+Astuce (14/12) : séquence Manim « même temps » = deux barres et deux compteurs (ValueTracker) qui montent ensemble, drapeaux posés en `Element` par-dessus à gauche. Avec 1 037 caractères, Lisa donne 57 s de voix et `montage_auto` tient 61,9 s avec 0,5/0,9 sans passer en HORS_REGLE.
