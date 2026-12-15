@@ -39,3 +39,4 @@
 - 2026-12-13 actu : pic des Géminides la nuit du 13 au 14/12/2026, jusqu'à 150 étoiles filantes par heure au maximum (Nasa : environ 50), poussières de l'astéroïde Phaéton
 - 2026-12-14 histoire : Amundsen et 4 compagnons atteignent les premiers le pôle Sud, 52 chiens au départ, Scott arrive 5 semaines plus tard (14 décembre 1911)
 - 2026-12-14 actu : Yann Schrub champion d'Europe de cross à Belgrade sur le fil, même temps que Kwizera (22'42), 2e titre après 2023, retour après opération (13/12/2026)
+- 2026-12-15 histoire : retour des cendres de Napoléon, la Belle Poule ramène son cercueil de Sainte-Hélène aux Invalides, tombeau en 1861 (15 décembre 1840)

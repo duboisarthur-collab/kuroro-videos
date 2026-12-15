@@ -2705,3 +2705,168 @@ DESSINS.update(coureur=_coureur, drapeau_espagne=_drapeau_espagne, drapeau_serbi
                ligne_arrivee=_ligne_arrivee, photo_finish=_photo_finish, stethoscope=_stethoscope,
                lit_hopital=_lit_hopital, carte_europe=_carte_europe, deux_coureurs=_deux_coureurs)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-15 (retour des cendres de Napoléon, 1840) ----------
+def _empereur(D, o):
+    """Silhouette neutre d'officier vers 1810 : chapeau bicorne posé en travers,
+    manteau gris, gilet blanc. Pas de visage (comme les autres silhouettes)."""
+    c = o.get("couleur", (120, 125, 140))
+    D.poly([(16, 96), (22, 58), (36, 46), (64, 46), (78, 58), (84, 96)], c)
+    D.poly([(42, 46), (58, 46), (56, 80), (44, 80)], W_)
+    D.line([(36, 50), (30, 94)], N, 2.5); D.line([(64, 50), (70, 94)], N, 2.5)
+    D.ell(36, 20, 64, 48, (240, 210, 180))
+    D.poly([(14, 24), (30, 10), (50, 6), (70, 10), (86, 24), (66, 22), (50, 26), (34, 22)], N)
+    D.ell(46, 11, 54, 19, (40, 80, 200), False); D.ell(48, 13, 52, 17, (230, 60, 60), False)
+
+
+def _roi(D, o):
+    """Silhouette neutre de roi vers 1840 : redingote, petite couronne dorée."""
+    c = o.get("couleur", (70, 80, 140))
+    D.poly([(18, 96), (24, 58), (38, 46), (62, 46), (76, 58), (82, 96)], c)
+    D.poly([(44, 46), (56, 46), (53, 62), (47, 62)], W_)
+    D.line([(30, 58), (70, 92)], (220, 50, 60), 5)
+    D.ell(35, 20, 65, 50, (240, 210, 180))
+    D.poly([(34, 22), (36, 6), (43, 14), (50, 4), (57, 14), (64, 6), (66, 22)], C["jaune"])
+
+
+def _fregate(D, o):
+    """Grand voilier de guerre à trois mâts, coque sombre avec bande blanche,
+    sabords, drapeau français en haut du mât."""
+    D.poly([(6, 64), (94, 64), (84, 86), (16, 86)], (45, 50, 70))
+    D.rect(12, 68, 88, 74, W_, 1, False)
+    for x in range(18, 86, 10):
+        D.rect(x, 69, x + 4, 73, N, 0.5, False)
+    for xm, h in ((28, 22), (50, 10), (72, 22)):
+        D.line([(xm, 64), (xm, h)], N, 3)
+        D.poly([(xm - 12, h + 6), (xm + 12, h + 6), (xm + 14, h + 20), (xm - 14, h + 20)], C["creme"])
+        D.poly([(xm - 13, h + 24), (xm + 13, h + 24), (xm + 15, h + 38), (xm - 15, h + 38)], C["creme"])
+    D.rect(50, 2, 56, 8, (50, 90, 200), 0.5, False); D.rect(56, 2, 62, 8, W_, 0.5, False)
+    D.rect(62, 2, 68, 8, (230, 60, 60), 0.5, False)
+    D.rect(50, 2, 68, 8, None, 0.5)
+    D.line([(4, 90), (96, 90)], (60, 140, 220), 3)
+
+
+def _cercueil(D, o):
+    """Cercueil de bois vu de dessus (forme hexagonale), croix dorée retirée :
+    simple plaque et poignées."""
+    c = o.get("couleur", (120, 70, 40))
+    D.poly([(36, 6), (64, 6), (76, 30), (68, 94), (32, 94), (24, 30)], c)
+    D.poly([(40, 14), (60, 14), (68, 32), (62, 86), (38, 86), (32, 32)], tuple(min(255, v + 30) for v in c), False)
+    D.rect(42, 40, 58, 50, C["jaune"], 1)
+    for y in (30, 60, 80):
+        D.rect(18, y, 24, y + 6, C["gris"], 1); D.rect(76, y, 82, y + 6, C["gris"], 1)
+
+
+def _ile(D, o):
+    """Petite île rocheuse et escarpée au milieu de l'océan (île isolée)."""
+    D.ell(4, 58, 96, 96, (70, 140, 230))
+    D.poly([(18, 76), (28, 48), (40, 30), (52, 22), (64, 34), (76, 50), (84, 76)], (130, 110, 90))
+    D.poly([(40, 32), (52, 24), (62, 34), (50, 40)], (100, 170, 90), False)
+    D.line([(14, 82), (86, 82)], W_, 2)
+    for x in (12, 70):
+        D.arc((x, 64, x + 14, 74), 200, 340, W_, 2)
+
+
+def _tombe(D, o):
+    """Tombe simple : dalle de pierre sans nom, entourée d'une grille, sous un saule."""
+    D.line([(20, 88), (20, 30)], C["brun"], 5)
+    for i in range(6):
+        D.line([(20, 30), (6 + i * 6, 60 + (i % 2) * 8)], (90, 160, 80), 3)
+    D.rect(32, 60, 90, 88, (190, 190, 195), 3)
+    D.rect(36, 64, 86, 84, (215, 215, 220), 2, False)
+    for x in range(30, 94, 8):
+        D.line([(x, 92), (x, 54)], N, 2)
+    D.line([(28, 54), (94, 54)], N, 2); D.line([(28, 92), (94, 92)], N, 2)
+
+
+def _invalides(D, o):
+    """Grand bâtiment à dôme doré (style église à coupole du 17e siècle) :
+    colonnes, coupole dorée côtelée, lanterne et flèche."""
+    D.rect(10, 70, 90, 94, C["creme"], 1)
+    for x in range(16, 88, 10):
+        D.rect(x, 72, x + 4, 92, W_, 0.5)
+    D.poly([(10, 70), (50, 58), (90, 70)], C["creme"])
+    D.rect(26, 46, 74, 60, C["creme"], 1)
+    D.d.pieslice(D.p(26, 18, 74, 74), 180, 360, fill=(240, 190, 60), outline=N, width=D.lw)
+    for x in (34, 42, 50, 58, 66):
+        D.line([(x, 46), (50 + (x - 50) * 0.3, 20)], (190, 140, 30), 1.8)
+    D.rect(45, 10, 55, 20, (240, 190, 60), 1)
+    D.line([(50, 10), (50, 2)], N, 2.5)
+
+
+def _sarcophage(D, o):
+    """Grand tombeau de pierre rouge-brun sur un socle vert sombre, couvercle bombé."""
+    D.rect(10, 74, 90, 92, (40, 80, 70), 2)
+    D.rect(18, 46, 82, 76, (150, 60, 55), 4)
+    D.poly([(14, 48), (22, 32), (78, 32), (86, 48)], (170, 75, 65))
+    D.ell(42, 52, 58, 68, None)
+    for x in (24, 76):
+        D.arc((x - 6, 54, x + 6, 70), 90, 270, (110, 40, 35), 3)
+
+
+def _poupees(D, o):
+    """Poupées gigognes (trois tailles), motif simple, visage neutre en point."""
+    for x0, s, c in ((4, 1.0, (215, 60, 60)), (44, 0.8, (60, 120, 215)), (74, 0.6, (70, 170, 90))):
+        h = 80 * s; w = 34 * s; y0 = 96 - h
+        D.ell(x0, y0 + h * 0.36, x0 + w, 96, c)
+        D.ell(x0 + w * 0.12, y0, x0 + w * 0.88, y0 + h * 0.5, c)
+        D.ell(x0 + w * 0.26, y0 + h * 0.08, x0 + w * 0.74, y0 + h * 0.38, (250, 225, 200))
+        D.ell(x0 + w * 0.3, y0 + h * 0.62, x0 + w * 0.7, y0 + h * 0.86, C["jaune"], False)
+
+
+def _emboites(D, o):
+    """Coupe de cercueils emboîtés : quatre contours les uns dans les autres."""
+    cols = [(120, 70, 40), (150, 150, 160), (160, 95, 55), (200, 200, 210)]
+    for i, c in enumerate(cols):
+        m = i * 8
+        D.poly([(34 + m * 0.5, 4 + m), (66 - m * 0.5, 4 + m), (80 - m, 30), (70 - m * 0.8, 96 - m),
+                (30 + m * 0.8, 96 - m), (20 + m, 30)], c)
+
+
+def _char_funebre(D, o):
+    """Grand char de cérémonie doré tiré par deux chevaux stylisés, cercueil drapé."""
+    D.rect(40, 50, 94, 70, (240, 190, 60), 3)
+    D.poly([(46, 50), (88, 50), (82, 30), (52, 30)], (110, 60, 150))
+    D.rect(56, 22, 78, 30, (240, 190, 60), 2)
+    D.ell(46, 64, 62, 80, N); D.ell(76, 64, 92, 80, N)
+    D.ell(50, 68, 58, 76, C["gris"], False); D.ell(80, 68, 88, 76, C["gris"], False)
+    for x0, c in ((14, (90, 80, 85)), (4, (60, 55, 60))):
+        for lx in (x0 + 5, x0 + 9, x0 + 20, x0 + 24):
+            D.line([(lx, 56), (lx, 80)], N, 3.5)
+        D.ell(x0, 44, x0 + 30, 62, c)
+        D.poly([(x0 + 2, 52), (x0 - 2, 34), (x0 + 6, 30), (x0 + 10, 48)], c)
+        D.ell(x0 - 8, 28, x0 + 6, 38, c)
+        D.ell(x0 - 1, 30, x0 + 2, 33, N, False)
+    D.line([(40, 56), (44, 58)], N, 3)
+
+
+def _fleuve(D, o):
+    """Fleuve qui serpente entre deux rives vertes, avec un petit bateau."""
+    D.rect(4, 10, 96, 90, (130, 195, 110), 6)
+    D.d.line([(x * D.k, y * D.k) for x, y in ((14, 86), (30, 66), (24, 46), (50, 34), (74, 26), (88, 14))],
+             fill=(70, 140, 230), width=int(14 * D.k), joint="curve")
+    D.poly([(44, 38), (60, 34), (58, 40), (46, 42)], C["brun"])
+    D.rect(4, 10, 96, 90, None, 6)
+
+
+def _foule_froid(D, o):
+    """Foule serrée en manteaux, avec écharpes et flocons qui tombent."""
+    import random as _r
+    g = _r.Random(3)
+    for rang, (y, n, s) in enumerate(((22, 6, 13), (42, 5, 15), (62, 4, 18))):
+        for i in range(n):
+            x = 8 + (84 / max(1, n - 1)) * i + (rang % 2) * 6
+            c = g.choice([(70, 80, 120), (110, 70, 60), (80, 110, 90), (90, 90, 100)])
+            D.d.pieslice(D.p(x - s * 0.9, y + s * 0.9, x + s * 0.9, y + s * 2.6), 180, 360, fill=c, outline=N,
+                         width=D.lw)
+            D.ell(x - s * 0.5, y, x + s * 0.5, y + s, (240, 210, 180))
+            D.rect(x - s * 0.55, y + s * 0.95, x + s * 0.55, y + s * 1.2, (220, 60, 60), 1, False)
+    for x, y in ((12, 8), (40, 4), (70, 10), (88, 30), (26, 34)):
+        D.line([(x - 3, y), (x + 3, y)], W_, 2); D.line([(x, y - 3), (x, y + 3)], W_, 2)
+
+
+DESSINS.update(empereur=_empereur, roi=_roi, fregate=_fregate, cercueil=_cercueil, ile=_ile, tombe=_tombe,
+               invalides=_invalides, sarcophage=_sarcophage, poupees=_poupees, emboites=_emboites,
+               char_funebre=_char_funebre, fleuve=_fleuve, foule_froid=_foule_froid)
+NOMS = sorted(DESSINS)
