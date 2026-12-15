@@ -2870,3 +2870,175 @@ DESSINS.update(empereur=_empereur, roi=_roi, fregate=_fregate, cercueil=_cercuei
                invalides=_invalides, sarcophage=_sarcophage, poupees=_poupees, emboites=_emboites,
                char_funebre=_char_funebre, fleuve=_fleuve, foule_froid=_foule_froid)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-15 (actu : épée viking copiée, Ulfberht) ----------
+def _epee(D, o):
+    """Épée viking en diagonale : lame d'acier avec gouttière, garde droite,
+    poignée enroulée, pommeau à trois lobes. couleur = teinte de la lame,
+    cassee=True : lame brisée avec un éclat qui tombe."""
+    c = o.get("couleur", (200, 210, 225))
+    import math as _m
+    a = _m.radians(-45)
+    def R(x, y):
+        # axe de l'épée : x le long de la lame (0 pointe, 100 pommeau), y en travers
+        cx, cy = 50, 50
+        u, v = x - 50, y
+        return (cx + u * _m.cos(a) - v * _m.sin(a), cy + u * _m.sin(a) + v * _m.cos(a))
+    if o.get("cassee"):
+        D.poly([R(30, -6), R(70, -6), R(70, 6), R(30, 6), R(36, 0)], c)
+        D.poly([R(-2, 0), R(8, -6), R(24, -6), R(30, 2), R(26, 6), R(8, 6)], c)
+        D.line([R(34, -3), R(38, 2)], (220, 60, 60), 2)
+    else:
+        D.poly([R(-2, 0), R(8, -6), R(70, -6), R(70, 6), R(8, 6)], c)
+        D.line([R(10, 0), R(68, 0)], tuple(max(0, v - 50) for v in c), 2)
+    D.poly([R(70, -18), R(76, -18), R(76, 18), R(70, 18)], (120, 90, 60))
+    D.poly([R(76, -4), R(92, -4), R(92, 4), R(76, 4)], (90, 60, 40))
+    for x in (79, 83, 87):
+        D.line([R(x, -4), R(x + 2, 4)], (60, 40, 25), 1.5)
+    D.poly([R(92, -10), R(100, -8), R(102, 0), R(100, 8), R(92, 10)], (200, 160, 70))
+
+
+def _lame(D, o):
+    """Gros plan horizontal d'une lame avec une inscription incrustée.
+    texte = l'inscription ; faute=True : lettres brouillées en rouge (sans
+    inventer de lettres précises), avec un point d'interrogation."""
+    D.poly([(2, 50), (10, 38), (90, 38), (90, 62), (10, 62)], (205, 212, 225))
+    D.rect(90, 32, 96, 68, (120, 90, 60), 1)
+    t = o.get("texte", "+ULFBERH+T")
+    if o.get("faute"):
+        for i, x in enumerate(range(18, 86, 9)):
+            col = (220, 60, 60) if i in (3, 5) else (70, 75, 90)
+            D.d.rounded_rectangle(D.p(x, 44, x + 6, 56), radius=1 * D.k, fill=col)
+        D.text(52, 26, "?", 18, (220, 60, 60))
+    else:
+        D.text(48, 51, t, 11, (70, 75, 90))
+
+
+def _viking(D, o):
+    """Silhouette neutre de guerrier viking : casque rond à nasal (sans cornes),
+    tunique, cape, bouclier rond. Pas de visage."""
+    c = o.get("couleur", (60, 110, 160))
+    D.poly([(18, 96), (24, 56), (38, 46), (62, 46), (76, 56), (82, 96)], c)
+    D.poly([(24, 56), (38, 46), (34, 96), (18, 96)], (170, 60, 50))
+    D.rect(30, 74, 70, 80, (120, 80, 50), 1)
+    D.ell(36, 20, 64, 48, (240, 210, 180))
+    D.d.pieslice(D.p(34, 14, 66, 46), 180, 360, fill=(160, 165, 175), outline=N, width=D.lw)
+    D.rect(48, 28, 52, 40, (160, 165, 175), 1)
+    D.ell(58, 58, 92, 92, (200, 70, 60))
+    D.ell(70, 70, 80, 80, (200, 200, 210))
+    D.line([(75, 59), (75, 91)], (240, 200, 120), 2); D.line([(59, 75), (91, 75)], (240, 200, 120), 2)
+
+
+def _drakkar(D, o):
+    """Bateau viking : coque longue, proue et poupe recourbées, voile rayée,
+    boucliers ronds sur le bord, vagues."""
+    D.poly([(6, 40), (12, 62), (24, 72), (76, 72), (88, 62), (94, 40), (84, 58), (16, 58)], (150, 95, 55))
+    D.ell(2, 32, 12, 42, (150, 95, 55))
+    D.line([(50, 58), (50, 10)], N, 3)
+    D.rect(30, 14, 70, 46, (240, 230, 210), 1)
+    for x in (34, 46, 58):
+        D.rect(x, 14, x + 6, 46, (220, 60, 60), 0, False)
+    D.rect(30, 14, 70, 46, None, 1)
+    for x in range(22, 82, 12):
+        D.ell(x - 5, 56, x + 5, 66, C["jaune"])
+    D.arc((4, 74, 30, 88), 200, 340, (60, 140, 220), 3); D.arc((36, 74, 62, 88), 200, 340, (60, 140, 220), 3)
+    D.arc((68, 74, 94, 88), 200, 340, (60, 140, 220), 3)
+
+
+def _drapeau_finlande(D, o):
+    D.rect(6, 22, 94, 78, W_, 3)
+    D.rect(30, 22, 44, 78, (0, 53, 128), 0, False)
+    D.rect(6, 43, 94, 57, (0, 53, 128), 0, False)
+    D.rect(6, 22, 94, 78, None, 3)
+
+
+def _drapeau_allemagne(D, o):
+    D.rect(6, 22, 94, 41, N, 0, False)
+    D.rect(6, 41, 94, 60, (221, 0, 0), 0, False)
+    D.rect(6, 60, 94, 78, (255, 206, 0), 0, False)
+    D.rect(6, 22, 94, 78, None, 3)
+
+
+def _forge(D, o):
+    """Atelier de forgeron : enclume, marteau, petit feu de forge, lame rouge."""
+    D.poly([(30, 92), (38, 74), (62, 74), (70, 92)], (80, 80, 90))
+    D.poly([(14, 56), (84, 56), (78, 64), (64, 66), (62, 74), (38, 74), (36, 66), (24, 64)], (110, 110, 120))
+    D.rect(22, 50, 70, 56, (240, 90, 40), 1)
+    D.line([(56, 8), (78, 40)], (140, 95, 55), 5)
+    D.rect(40, 6, 66, 20, (120, 120, 130), 2)
+    for x, h in ((80, 26), (88, 18), (94, 30)):
+        D.poly([(x - 6, 50), (x, 50 - h), (x + 6, 50)], C["orange"], False)
+    D.poly([(84, 50), (88, 38), (92, 50)], C["jaune"], False)
+
+
+def _fer(D, o):
+    """Morceau de fer brut (loupe de fer) gris foncé, avec reflets et
+    petites bulles de scories."""
+    D.poly([(14, 60), (22, 36), (44, 24), (70, 28), (88, 46), (84, 70), (60, 82), (30, 80)], (110, 105, 110))
+    D.poly([(30, 44), (46, 34), (60, 36)], None, False)
+    D.line([(30, 46), (46, 36), (62, 38)], (190, 190, 200), 3)
+    for x, y, r in ((40, 60, 4), (58, 56, 3), (68, 66, 4), (30, 66, 3), (54, 70, 2.5)):
+        D.ell(x - r, y - r, x + r, y + r, (70, 60, 60), False)
+
+
+def _carte_finlande(D, o):
+    """Finlande très simplifiée (avec la mer autour), point orange au
+    sud-ouest (Pöytyä). fleches=True : flèches de la côte vers l'intérieur."""
+    D.rect(4, 4, 96, 96, (150, 200, 240), 8)
+    pts = [(40, 6), (52, 8), (54, 22), (62, 30), (66, 46), (72, 58), (70, 74), (60, 86), (44, 92), (30, 90),
+           (26, 80), (32, 68), (36, 54), (40, 40), (36, 26), (42, 18)]
+    D.poly(pts, (130, 190, 100))
+    D.poly([(4, 4), (34, 4), (38, 18), (30, 30), (18, 34), (4, 30)], (170, 205, 140))
+    if o.get("point", True):
+        D.ell(29, 79, 39, 89, C["orange"])
+    if o.get("fleches"):
+        for (x0, y0, x1, y1) in ((34, 84, 50, 70), (46, 88, 60, 72)):
+            D.line([(x0, y0), (x1, y1)], (200, 60, 40), 3)
+            D.poly([(x1, y1), (x1 - 6, y1 + 1), (x1 - 1, y1 + 6)], (200, 60, 40), False)
+
+
+def _tombe_viking(D, o):
+    """Tombe viking : butte d'herbe avec des pierres levées autour, et une
+    épée posée dans la terre (coupe)."""
+    D.rect(4, 56, 96, 94, (150, 110, 75), 4)
+    D.d.pieslice(D.p(8, 30, 92, 84), 180, 360, fill=(110, 175, 90), outline=N, width=D.lw)
+    for x in (10, 26, 74, 90):
+        D.poly([(x - 4, 60), (x - 2, 46), (x + 2, 44), (x + 4, 60)], (170, 170, 175))
+    D.line([(24, 76), (76, 76)], (210, 215, 225), 4)
+    D.line([(70, 70), (70, 82)], (120, 90, 60), 3)
+    D.ell(76, 73, 82, 79, (200, 160, 70), False)
+
+
+def _sac(D, o):
+    """Sac à main générique avec une étiquette de texte (marque inventée)."""
+    c = o.get("couleur", (200, 80, 90))
+    D.arc((30, 8, 70, 48), 180, 360, N, 5)
+    D.rect(14, 28, 86, 92, c, 8)
+    D.rect(30, 50, 70, 68, W_, 2)
+    D.text(50, 59, o.get("texte", "MARQUE"), 8, N)
+
+
+def _croix(D, o):
+    """Grande croix rouge (faux, erreur)."""
+    c = o.get("couleur", (225, 55, 55))
+    D.poly([(16, 26), (26, 16), (50, 40), (74, 16), (84, 26), (60, 50), (84, 74), (74, 84), (50, 60),
+            (26, 84), (16, 74), (40, 50)], c)
+
+
+def _ateliers(D, o):
+    """Plusieurs petits ateliers (maisons à cheminée qui fume) reliés par un chemin."""
+    for x0, y0, s in ((6, 46, 1.0), (54, 30, 0.85), (58, 66, 0.7)):
+        w = 38 * s; h = 26 * s
+        D.rect(x0, y0, x0 + w, y0 + h, (200, 150, 100), 1)
+        D.poly([(x0 - 3, y0), (x0 + w / 2, y0 - 16 * s), (x0 + w + 3, y0)], (170, 70, 50))
+        D.rect(x0 + w * 0.65, y0 - 14 * s, x0 + w * 0.8, y0 - 4 * s, (120, 120, 130), 0.5)
+        D.ell(x0 + w * 0.6, y0 - 26 * s, x0 + w * 0.9, y0 - 16 * s, (210, 210, 215))
+        D.rect(x0 + w * 0.4, y0 + h * 0.45, x0 + w * 0.6, y0 + h, (110, 70, 40), 0.5)
+    D.line([(26, 74), (60, 52), (66, 86)], (170, 140, 100), 2.5)
+
+
+DESSINS.update(epee=_epee, lame=_lame, viking=_viking, drakkar=_drakkar, drapeau_finlande=_drapeau_finlande,
+               drapeau_allemagne=_drapeau_allemagne, forge=_forge, fer=_fer, carte_finlande=_carte_finlande,
+               tombe_viking=_tombe_viking, sac=_sac, croix=_croix, ateliers=_ateliers)
+NOMS = sorted(DESSINS)
