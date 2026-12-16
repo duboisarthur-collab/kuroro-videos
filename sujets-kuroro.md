@@ -41,3 +41,4 @@
 - 2026-12-14 actu : Yann Schrub champion d'Europe de cross à Belgrade sur le fil, même temps que Kwizera (22'42), 2e titre après 2023, retour après opération (13/12/2026)
 - 2026-12-15 histoire : retour des cendres de Napoléon, la Belle Poule ramène son cercueil de Sainte-Hélène aux Invalides, tombeau en 1861 (15 décembre 1840)
 - 2026-12-15 actu : épée viking de Pöytyä (Finlande), copie probable d'une Ulfberht au nom mal écrit, métal différent des 13 autres épées analysées (Université d'Helsinki, 14/12/2026)
+- 2026-12-16 histoire : Boston Tea Party, 342 caisses de thé jetées dans le port de Boston pour protester contre une taxe (16 décembre 1773)

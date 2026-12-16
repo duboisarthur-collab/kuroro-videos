@@ -3042,3 +3042,181 @@ DESSINS.update(epee=_epee, lame=_lame, viking=_viking, drakkar=_drakkar, drapeau
                drapeau_allemagne=_drapeau_allemagne, forge=_forge, fer=_fer, carte_finlande=_carte_finlande,
                tombe_viking=_tombe_viking, sac=_sac, croix=_croix, ateliers=_ateliers)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-16 (Boston Tea Party, 1773) ----------
+def _caisse_the(D, o):
+    """Caisse de thé en bois vue de face (planches, coins renforcés), étiquette THÉ.
+    ouverte=True : couvercle soulevé et feuilles de thé qui dépassent."""
+    D.rect(10, 34, 90, 92, (190, 135, 80), 3)
+    for y in (53, 72):
+        D.line([(12, y), (88, y)], (130, 85, 45), 2.5)
+    for x0 in (10, 80):
+        D.rect(x0, 34, x0 + 10, 92, (150, 100, 55), 1)
+    D.rect(30, 50, 70, 70, C["creme"], 2)
+    D.text(50, 62, o.get("texte", "THÉ"), 13, N)
+    if o.get("ouverte"):
+        D.poly([(8, 30), (92, 30), (98, 8), (14, 14)], (205, 150, 95))
+        for x, y in ((24, 34), (40, 30), (58, 33), (74, 30)):
+            D.ell(x, y - 6, x + 12, y + 2, (70, 120, 60))
+    else:
+        D.rect(8, 26, 92, 36, (205, 150, 95), 2)
+
+
+def _tasse_the(D, o):
+    """Tasse de thé fumante sur sa soucoupe."""
+    D.ell(8, 78, 92, 94, W_)
+    D.poly([(20, 40), (78, 40), (72, 78), (26, 78)], o.get("couleur", W_))
+    D.ell(20, 34, 78, 46, (160, 95, 45))
+    D.arc((70, 46, 94, 70), 270, 90, N, 5)
+    D.rect(30, 56, 68, 62, C["orange"], 1, False)
+    for x in (36, 50, 62):
+        D.arc((x - 6, 8, x + 6, 22), 90, 270, (150, 150, 160), 3)
+        D.arc((x - 6, 20, x + 6, 32), 270, 90, (150, 150, 160), 3)
+
+
+def _theiere(D, o):
+    """Théière ronde avec bec et anse."""
+    D.poly([(80, 50), (96, 30), (92, 28), (76, 44)], o.get("couleur", C["bleu"]))
+    D.arc((2, 38, 26, 72), 90, 270, N, 6)
+    D.ell(14, 32, 84, 92, o.get("couleur", C["bleu"]))
+    D.rect(34, 24, 64, 34, o.get("couleur", C["bleu"]), 3)
+    D.ell(44, 14, 54, 24, C["jaune"])
+    D.arc((24, 50, 74, 80), 20, 160, W_, 3)
+
+
+def _navire_marchand(D, o):
+    """Navire marchand du XVIIIe à deux mâts, sans drapeau national, coque brune."""
+    D.poly([(6, 62), (94, 62), (82, 86), (18, 86)], (130, 85, 50))
+    D.line([(10, 70), (90, 70)], (90, 55, 30), 3)
+    for xm, h in ((34, 12), (66, 18)):
+        D.line([(xm, 62), (xm, h)], N, 3)
+        D.poly([(xm - 14, h + 6), (xm + 14, h + 6), (xm + 16, h + 22), (xm - 16, h + 22)], C["creme"])
+        D.poly([(xm - 15, h + 26), (xm + 15, h + 26), (xm + 17, h + 42), (xm - 17, h + 42)], C["creme"])
+    D.line([(34, 12), (6, 58)], N, 1.5); D.line([(66, 18), (94, 58)], N, 1.5)
+    if o.get("caisses"):
+        for x in (40, 52):
+            D.rect(x, 52, x + 10, 62, (190, 135, 80), 1)
+    D.line([(2, 90), (98, 90)], (60, 140, 220), 3)
+
+
+def _colon(D, o):
+    """Silhouette neutre d'habitant vers 1770 : tricorne, veste longue, foulard blanc. Pas de visage détaillé."""
+    c = o.get("couleur", (90, 110, 150))
+    D.poly([(18, 96), (24, 58), (38, 46), (62, 46), (76, 58), (82, 96)], c)
+    D.poly([(44, 46), (56, 46), (52, 60), (48, 60)], W_)
+    for y in (64, 74, 84):
+        D.ell(48, y, 52, y + 4, C["jaune"], False)
+    D.ell(36, 20, 64, 48, (240, 210, 180))
+    D.poly([(28, 24), (50, 8), (72, 24), (50, 18)], N)
+    D.poly([(32, 22), (68, 22), (64, 26), (36, 26)], N)
+
+
+def _deguise(D, o):
+    """Habitant déguisé pour ne pas être reconnu : silhouette avec capuche,
+    couverture sur les épaules, visage noirci de suie (aucun costume d'un peuple)."""
+    c = o.get("couleur", (110, 80, 60))
+    D.poly([(16, 96), (22, 56), (36, 44), (64, 44), (78, 56), (84, 96)], c)
+    D.line([(20, 70), (80, 70)], C["rouge"], 3); D.line([(18, 80), (82, 80)], C["jaune"], 3)
+    D.ell(34, 14, 66, 50, (60, 55, 55))
+    D.ell(42, 26, 48, 32, W_, False); D.ell(52, 26, 58, 32, W_, False)
+    D.arc((26, 6, 74, 58), 180, 360, c, 8)
+    if o.get("hache", False):
+        D.line([(82, 40), (90, 80)], C["brun"], 4)
+        D.poly([(76, 36), (88, 34), (86, 46)], C["gris"])
+
+
+def _cadenas(D, o):
+    """Cadenas. casse=True : anse ouverte et éclats."""
+    c = o.get("couleur", C["jaune"])
+    if o.get("casse"):
+        D.arc((26, 4, 62, 50), 180, 330, N, 7)
+        for a, b in (((72, 20), (82, 14)), ((74, 30), (86, 30)), ((70, 10), (74, 2))):
+            D.line([a, b], C["rouge"], 3)
+    else:
+        D.arc((28, 8, 72, 54), 180, 360, N, 7)
+        D.line([(28, 31), (28, 46)], N, 7); D.line([(72, 31), (72, 46)], N, 7)
+    D.rect(18, 42, 82, 94, c, 8)
+    D.ell(44, 58, 56, 70, N, False); D.rect(47, 66, 53, 80, N, 1, False)
+
+
+def _etiquette_prix(D, o):
+    """Étiquette de prix (forme de ticket avec trou), texte au choix."""
+    c = o.get("couleur", C["orange"])
+    D.poly([(6, 50), (26, 20), (94, 20), (94, 80), (26, 80)], c)
+    D.ell(16, 44, 28, 56, W_)
+    D.text(60, 52, o.get("texte", "TAXE"), o.get("taille", 18), W_)
+
+
+def _urne(D, o):
+    """Urne de vote avec bulletin. barre=True : grande croix rouge par-dessus (pas de vote)."""
+    D.rect(16, 40, 84, 94, C["ciel"], 4)
+    D.rect(36, 40, 64, 46, N, 1, False)
+    D.rect(38, 8, 62, 42, W_, 2)
+    D.line([(44, 18), (56, 30)], N, 2.5); D.line([(56, 18), (44, 30)], N, 2.5)
+    D.text(50, 72, o.get("texte", "VOTE"), 14, N)
+    if o.get("barre"):
+        D.poly([(10, 20), (20, 10), (50, 40), (80, 10), (90, 20), (60, 50), (90, 80), (80, 90), (50, 60),
+                (20, 90), (10, 80), (40, 50)], (225, 55, 55))
+
+
+def _port_ferme(D, o):
+    """Quai du port barré par une grosse chaîne avec cadenas, eau et un navire au loin."""
+    D.rect(0, 62, 100, 100, (70, 140, 230), 0, False)
+    D.rect(0, 50, 30, 100, (150, 120, 90), 2)
+    D.rect(70, 50, 100, 100, (150, 120, 90), 2)
+    D.poly([(46, 40), (54, 40), (52, 30), (48, 30)], (130, 85, 50))
+    D.line([(50, 30), (50, 14)], N, 2); D.poly([(50, 16), (60, 24), (50, 26)], C["creme"])
+    for i in range(9):
+        x = 28 + i * 5.5
+        D.ell(x, 52 + (i % 2) * 2, x + 8, 60 + (i % 2) * 2, None)
+    D.rect(42, 58, 58, 76, C["jaune"], 3)
+    D.arc((44, 48, 56, 64), 180, 360, N, 3)
+    D.text(50, 90, o.get("texte", "FERMÉ"), 11, W_)
+
+
+def _vagues(D, o):
+    """Mer agitée avec éclaboussures (plouf) et feuilles de thé qui flottent."""
+    D.rect(2, 50, 98, 96, (70, 140, 230), 6)
+    for y in (60, 72, 84):
+        for x in range(6, 92, 18):
+            D.arc((x, y - 6, x + 18, y + 6), 200, 340, W_, 2.5)
+    D.poly([(40, 50), (34, 22), (44, 38), (50, 10), (56, 38), (66, 22), (60, 50)], (180, 220, 250))
+    for x, y in ((18, 66), (70, 76), (30, 88), (82, 62)):
+        D.ell(x, y, x + 8, y + 5, (90, 70, 40), False)
+
+
+def _poing(D, o):
+    """Bulle de colère : nuage rouge avec éclair (colère qui monte), sans personne."""
+    D.ell(10, 24, 50, 64, C["rouge"]); D.ell(36, 14, 80, 58, C["rouge"]); D.ell(50, 38, 92, 78, C["rouge"])
+    D.ell(16, 44, 62, 86, C["rouge"])
+    D.poly([(52, 26), (38, 54), (50, 54), (42, 80), (66, 46), (54, 46), (62, 26)], C["jaune"])
+
+
+def _canon(D, o):
+    """Petit canon ancien sur roues (début de guerre), sans fumée violente."""
+    D.poly([(14, 40), (80, 26), (84, 40), (20, 58)], (70, 70, 80))
+    D.ell(78, 24, 90, 42, (50, 50, 60))
+    D.rect(20, 54, 60, 66, C["brun"], 2)
+    D.ell(14, 54, 42, 82, C["brun"]); D.ell(24, 64, 32, 72, N, False)
+    D.ell(44, 54, 72, 82, C["brun"]); D.ell(54, 64, 62, 72, N, False)
+
+
+def _carte_boston(D, o):
+    """Carte simplifiée de la côte Est de l'Amérique du Nord avec l'océan Atlantique,
+    point orange sur Boston, et l'Angleterre à droite si angleterre=True."""
+    D.rect(2, 2, 98, 98, (120, 180, 240), 6)
+    D.poly([(2, 4), (40, 4), (46, 14), (44, 24), (52, 30), (44, 40), (40, 54), (34, 66), (30, 80), (26, 96), (2, 96)],
+           (130, 190, 100))
+    D.ell(43, 23, 51, 31, C["orange"])
+    if o.get("angleterre", True):
+        D.poly([(84, 14), (90, 10), (94, 22), (92, 36), (86, 40), (82, 30)], (130, 190, 100))
+        D.ell(85, 28, 91, 34, C["rouge"])
+        D.line([(54, 28), (80, 30)], N, 1.5)
+    D.text(26, 58, "AMÉRIQUE", 8, N)
+
+
+DESSINS.update(caisse_the=_caisse_the, tasse_the=_tasse_the, theiere=_theiere, navire_marchand=_navire_marchand,
+               colon=_colon, deguise=_deguise, cadenas=_cadenas, etiquette_prix=_etiquette_prix, urne=_urne,
+               port_ferme=_port_ferme, vagues=_vagues, colere=_poing, canon=_canon, carte_boston=_carte_boston)
+NOMS = sorted(DESSINS)
