@@ -3220,3 +3220,119 @@ DESSINS.update(caisse_the=_caisse_the, tasse_the=_tasse_the, theiere=_theiere, n
                colon=_colon, deguise=_deguise, cadenas=_cadenas, etiquette_prix=_etiquette_prix, urne=_urne,
                port_ferme=_port_ferme, vagues=_vagues, colere=_poing, canon=_canon, carte_boston=_carte_boston)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-16 (actu nouvelle musaraigne du Colorado) ----------
+def _musaraigne(D, o):
+    """Musaraigne originale de profil : petit corps brun gris, tête ronde
+    prolongée par un long museau pointu, minuscules yeux et oreilles, queue fine.
+    couleur = pelage."""
+    c = o.get("couleur", (150, 120, 95))
+    v = tuple(min(255, x + 55) for x in c)
+    f = tuple(max(0, x - 35) for x in c)
+    D.line([(22, 68), (10, 66), (4, 58)], N, 5.5); D.line([(22, 68), (10, 66), (4, 58)], (215, 170, 160), 2.5)
+    D.rect(30, 76, 37, 87, (215, 170, 160), 3); D.rect(54, 76, 61, 87, (215, 170, 160), 3)
+    D.ell(16, 44, 68, 82, c)
+    D.ell(24, 64, 60, 81, v, False)
+    D.poly([(70, 52), (97, 64), (95, 69), (70, 72)], c)
+    D.ell(54, 42, 80, 74, c)
+    D.ell(94, 62, 100, 70, (240, 130, 150))
+    D.ell(58, 44, 65, 51, f, False)
+    D.ell(71, 54, 75, 58, N, False)
+    D.line([(90, 70), (99, 76)], N, 1.2); D.line([(90, 66), (99, 61)], N, 1.2)
+
+
+def _crane_mini(D, o):
+    """Petit crâne de musaraigne vu de profil : boîte crânienne ronde, long
+    museau, petites dents. etoile=True ajoute un éclat (trouvaille)."""
+    os_ = (245, 238, 220)
+    D.ell(8, 30, 52, 70, os_)
+    D.poly([(40, 36), (94, 52), (94, 58), (42, 66)], os_)
+    D.ell(24, 40, 38, 54, (200, 190, 170))
+    for x in range(50, 92, 7):
+        D.poly([(x, 59), (x + 5, 59), (x + 2.5, 66)], W_)
+    D.line([(10, 52), (46, 54)], (190, 180, 160), 1.5)
+    if o.get("etoile"):
+        p = []
+        for i in range(8):
+            r = 12 if i % 2 == 0 else 4
+            a = i * math.pi / 4
+            p.append((82 + r * math.cos(a), 22 + r * math.sin(a)))
+        D.poly(p, C["jaune"])
+
+
+def _carte_usa(D, o):
+    """Carte simplifiée des États-Unis (48 États) avec le Colorado en orange
+    (colorado=True) et un point sur le Texas (texas=True)."""
+    D.rect(2, 14, 98, 86, C["ciel"], 5)
+    D.poly([(6, 24), (30, 22), (56, 24), (72, 22), (80, 28), (90, 24), (94, 30), (88, 40), (86, 52), (78, 60),
+            (74, 72), (66, 64), (56, 66), (50, 78), (44, 70), (34, 64), (22, 62), (12, 54), (6, 40)], C["vert"])
+    if o.get("colorado", True):
+        D.rect(32, 36, 46, 48, C["orange"], 0)
+    if o.get("texas"):
+        D.ell(41, 58, 49, 66, C["rouge"])
+
+
+def _piege(D, o):
+    """Petit piège-boîte en métal pour attraper sans blesser (porte ouverte)."""
+    D.poly([(10, 46), (70, 46), (90, 34), (30, 34)], (205, 210, 220))
+    D.poly([(10, 46), (70, 46), (70, 78), (10, 78)], (180, 186, 198))
+    D.poly([(70, 46), (90, 34), (90, 66), (70, 78)], (150, 156, 170))
+    D.poly([(10, 46), (10, 78), (2, 84), (2, 52)], (220, 225, 235))
+    D.ell(30, 56, 46, 68, (200, 160, 90))
+
+
+def _scanner(D, o):
+    """Appareil de scanner (micro-scanner) : anneau, plateau, petit écran."""
+    D.rect(6, 70, 94, 90, (160, 170, 185), 4)
+    D.ell(22, 10, 78, 66, (230, 235, 245)); D.ell(36, 24, 64, 52, (60, 70, 90))
+    D.rect(10, 40, 90, 46, (200, 205, 215), 2)
+    D.rect(70, 74, 88, 86, C["turquoise"], 2)
+    D.arc((30, 18, 70, 58), 200, 340, C["turquoise"], 3)
+
+
+def _vache(D, o):
+    """Vache de troupeau stylisée de profil (pâturage)."""
+    D.ell(14, 36, 74, 72, W_)
+    D.ell(24, 42, 40, 56, N, False); D.ell(50, 56, 64, 68, N, False)
+    D.ell(66, 28, 92, 54, W_); D.ell(78, 44, 96, 58, (255, 180, 190))
+    D.ell(76, 34, 81, 39, N, False)
+    D.poly([(70, 30), (66, 20), (74, 28)], C["beige"]); D.poly([(84, 28), (90, 20), (88, 30)], C["beige"])
+    for x in (20, 32, 56, 66):
+        D.rect(x, 68, x + 6, 90, W_, 2)
+    D.line([(14, 46), (6, 60)], N, 3)
+
+
+def _piece(D, o):
+    """Petite pièce de monnaie dorée générique (sans motif réel). texte optionnel."""
+    D.ell(10, 10, 90, 90, (230, 185, 70)); D.ell(20, 20, 80, 80, (250, 210, 90))
+    if o.get("texte"):
+        D.text(50, 52, o["texte"], 22, (150, 105, 30))
+
+
+def _balance(D, o):
+    """Balance à deux plateaux, penchée à droite (droite plus lourde) si
+    penche=1, à gauche si -1, équilibre si 0."""
+    p = o.get("penche", 0)
+    D.rect(46, 30, 54, 86, C["brun"], 2); D.rect(30, 84, 70, 94, C["brun"], 3)
+    yl, yr = 30 + 8 * p, 30 - 8 * p
+    yl, yr = 30 - 8 * p, 30 + 8 * p
+    D.line([(10, yl), (90, yr)], N, 4)
+    D.ell(46, 24, 54, 32, C["orange"])
+    for x, y in ((14, yl), (86, yr)):
+        D.line([(x, y), (x - 10, y + 24)], N, 2); D.line([(x, y), (x + 10, y + 24)], N, 2)
+        D.d.chord(D.p(x - 14, y + 16, x + 14, y + 34), 0, 180, fill=(200, 205, 215), outline=N, width=D.lw)
+
+
+def _troupeau(D, o):
+    """Prairie de montagne : herbe et clôture (pâturage)."""
+    D.rect(4, 30, 96, 94, (130, 190, 100), 5)
+    D.poly([(4, 40), (30, 14), (52, 34), (74, 10), (96, 36), (96, 44), (4, 48)], (105, 125, 160), False)
+    for x in range(10, 96, 16):
+        D.rect(x, 62, x + 4, 86, C["brun"], 1)
+    D.line([(8, 68), (94, 68)], C["brun"], 3); D.line([(8, 78), (94, 78)], C["brun"], 3)
+
+
+DESSINS.update(musaraigne=_musaraigne, crane_mini=_crane_mini, carte_usa=_carte_usa, piege=_piege,
+               scanner=_scanner, vache=_vache, piece=_piece, balance=_balance, troupeau=_troupeau)
+NOMS = sorted(DESSINS)
