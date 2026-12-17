@@ -3502,3 +3502,130 @@ DESSINS.update(flyer=_flyer, velo=_velo, dune=_dune, manche_a_air=_manche_a_air,
                moteur=_moteur, oiseau=_oiseau, aile_tordue=_aile_tordue, pilote_allonge=_pilote_allonge,
                frere=_frere, toile=_toile)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-17 (actu rat-taupe nu qui respire par la peau) ----------
+ROSE_PEAU = (246, 178, 170)
+
+
+def _rat_taupe(D, o):
+    """Rat-taupe nu original de profil : corps rose ridé sans poils, petite tête,
+    minuscules yeux, deux grandes incisives qui dépassent, courtes pattes.
+    bebe=True : plus petit, plus rond, plus rose. rides=False : sans plis."""
+    bebe = o.get("bebe")
+    c = (250, 196, 190) if bebe else ROSE_PEAU
+    f = tuple(max(0, v - 45) for v in c)
+    if bebe:
+        D.line([(26, 70), (16, 72)], N, 4.5); D.line([(26, 70), (16, 72)], c, 2)
+        D.rect(36, 72, 44, 82, c, 3); D.rect(58, 72, 66, 82, c, 3)
+        D.ell(22, 38, 76, 78, c)
+        D.ell(60, 36, 90, 66, c)
+        D.ell(77, 46, 81, 50, N, False)
+        D.ell(86, 52, 93, 58, (235, 120, 130))
+        D.rect(84, 58, 89, 66, W_, 1)
+    else:
+        D.line([(14, 64), (4, 66)], N, 5); D.line([(14, 64), (4, 66)], c, 2.5)
+        for x in (22, 38, 58, 72):
+            D.rect(x, 70, x + 9, 84, c, 3)
+        D.ell(10, 40, 82, 78, c)
+        D.ell(66, 38, 96, 70, c)
+        D.ell(84, 47, 87, 50, N, False)
+        D.ell(92, 54, 99, 60, (235, 120, 130))
+        D.rect(88, 60, 93, 72, (255, 250, 225), 1); D.rect(93, 60, 97, 71, (255, 250, 225), 1)
+    if o.get("rides", True):
+        xs = (34, 44, 54) if bebe else (24, 34, 44, 54, 64)
+        for x in xs:
+            D.arc((x - 6, 44 if not bebe else 42, x + 6, 74 if not bebe else 72), 250, 290, f, 1.6)
+        D.arc((52, 50, 66, 70) if not bebe else (54, 44, 66, 66), 260, 300, f, 1.4)
+
+
+def _terrier(D, o):
+    """Coupe du sol : herbe en haut, terre brune, tunnels creusés et une
+    chambre ronde. o2=True ajoute de rares bulles « O2 » (air pauvre)."""
+    D.rect(4, 10, 96, 94, (165, 115, 75), 6)
+    D.rect(4, 10, 96, 22, (110, 185, 90), 4)
+    tun = (225, 190, 150)
+    D.line([(20, 22), (24, 40), (40, 52), (66, 52), (80, 66), (90, 66)], N, 12)
+    D.line([(20, 22), (24, 40), (40, 52), (66, 52), (80, 66), (90, 66)], tun, 8.5)
+    D.ell(30, 60, 56, 84, tun)
+    D.line([(40, 52), (42, 62)], N, 12); D.line([(40, 52), (42, 62)], tun, 8.5)
+    for x, y in ((12, 34), (60, 34), (86, 40), (16, 80), (70, 84), (84, 82)):
+        D.ell(x - 2.5, y - 2, x + 2.5, y + 2, (130, 90, 55), False)
+    if o.get("o2"):
+        D.ell(60, 45, 70, 55, W_); D.text(65, 51, "O2", 5)
+
+
+def _respirometre(D, o):
+    """Appareil à deux boîtes : la tête du rat-taupe dans la boîte de gauche,
+    le corps dans celle de droite, séparées par un collier souple au cou.
+    Petits tuyaux et cadrans sur chaque boîte."""
+    verre = (210, 235, 250)
+    D.rect(4, 28, 44, 82, verre, 6)
+    D.rect(44, 22, 96, 88, verre, 6)
+    c = ROSE_PEAU
+    D.ell(52, 44, 90, 76, c)
+    D.ell(18, 44, 46, 70, c)
+    D.ell(24, 52, 27, 55, N, False)
+    D.ell(13, 58, 19, 63, (235, 120, 130))
+    D.rect(16, 63, 20, 70, (255, 250, 225), 1)
+    D.rect(40, 40, 50, 74, (255, 205, 60), 3)
+    for xx, col in ((24, C["bleu"]), (70, C["orange"])):
+        D.line([(xx, 28), (xx, 12)], N, 5); D.line([(xx, 28), (xx, 12)], col, 3)
+        D.ell(xx - 8, 2, xx + 8, 16, W_)
+        D.line([(xx, 9), (xx + 4, 5)], N, 1.6)
+
+
+def _peau_coupe(D, o):
+    """Coupe de peau fine : surface rose ridée, petits vaisseaux rouges juste
+    dessous, bulles « O2 » bleues qui entrent par le haut (fleches=True)."""
+    D.rect(4, 40, 96, 92, (250, 200, 190), 6)
+    D.line([(6, 44), (18, 38), (30, 46), (42, 38), (54, 46), (66, 38), (78, 46), (94, 40)], N, 3)
+    for y, a in ((60, 0), (76, 7)):
+        pts = [(6 + i * 4, y + 4 * math.sin(i * 0.8 + a)) for i in range(23)]
+        D.line(pts, N, 6); D.line(pts, (220, 60, 70), 3.6)
+    if o.get("fleches", True):
+        for x in (24, 50, 76):
+            D.ell(x - 9, 4, x + 9, 22, (120, 180, 245)); D.text(x, 14, "O2", 6.5, W_)
+            D.line([(x, 24), (x, 36)], C["bleu"], 3.2)
+            D.poly([(x - 4, 33), (x + 4, 33), (x, 39)], C["bleu"], False)
+
+
+def _molecule_o2(D, o):
+    """Molécule d'oxygène : deux boules bleues collées, écrit « O2 »."""
+    D.ell(10, 26, 58, 74, (110, 170, 245)); D.ell(42, 26, 90, 74, (110, 170, 245))
+    D.text(50, 54, "O2", 22, W_)
+
+
+def _drapeau_canada(D, o):
+    """Drapeau du Canada simplifié : bandes rouges, feuille d'érable stylisée."""
+    D.line([(10, 10), (10, 92)], N, 4)
+    D.rect(12, 18, 92, 64, W_, 2)
+    D.d.rectangle(D.p(13, 19, 32, 63), fill=(225, 40, 45)); D.d.rectangle(D.p(72, 19, 91, 63), fill=(225, 40, 45))
+    pts = [(52, 26), (55, 33), (60, 31), (58, 40), (64, 37), (62, 44), (66, 46), (56, 50), (53, 50), (53, 58),
+           (51, 58), (51, 50), (48, 50), (38, 46), (42, 44), (40, 37), (46, 40), (44, 31), (49, 33)]
+    D.poly(pts, (225, 40, 45), False)
+    D.rect(12, 18, 92, 64, None, 2)
+
+
+def _carte_afrique(D, o):
+    """Afrique simplifiée, la Corne de l'Afrique en orange (est=True)."""
+    afr = [(30, 8), (52, 6), (62, 14), (70, 26), (84, 32), (94, 36), (82, 48), (74, 60), (72, 72), (62, 86),
+           (52, 94), (46, 84), (42, 66), (36, 54), (24, 50), (10, 44), (8, 30), (18, 16)]
+    D.poly(afr, (240, 215, 160))
+    if o.get("est", True):
+        D.poly([(66, 30), (84, 32), (94, 36), (82, 48), (74, 58), (64, 54), (62, 40)], C["orange"])
+    D.poly([(80, 70), (86, 66), (86, 78), (80, 82)], (240, 215, 160))
+
+
+def _goutte_humide(D, o):
+    """Trois gouttes d'eau et un petit nuage : air humide."""
+    D.ell(20, 8, 80, 40, (225, 235, 245))
+    for x, y in ((30, 52), (52, 62), (72, 50)):
+        D.poly([(x, y - 14), (x + 9, y + 4), (x - 9, y + 4)], (110, 175, 245), False)
+        D.ell(x - 9, y - 4, x + 9, y + 14, (110, 175, 245))
+
+
+DESSINS.update(rat_taupe=_rat_taupe, terrier=_terrier, respirometre=_respirometre, peau_coupe=_peau_coupe,
+               molecule_o2=_molecule_o2, drapeau_canada=_drapeau_canada, carte_afrique=_carte_afrique,
+               goutte_humide=_goutte_humide)
+NOMS = sorted(DESSINS)
