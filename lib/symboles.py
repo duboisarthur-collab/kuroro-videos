@@ -3271,6 +3271,9 @@ def _carte_usa(D, o):
         D.rect(32, 36, 46, 48, C["orange"], 0)
     if o.get("texas"):
         D.ell(41, 58, 49, 66, C["rouge"])
+    if o.get("point"):
+        px, py = o["point"]
+        D.ell(px - 5, py - 5, px + 5, py + 5, C["orange"])
 
 
 def _piege(D, o):
@@ -3335,4 +3338,167 @@ def _troupeau(D, o):
 
 DESSINS.update(musaraigne=_musaraigne, crane_mini=_crane_mini, carte_usa=_carte_usa, piege=_piege,
                scanner=_scanner, vache=_vache, piece=_piece, balance=_balance, troupeau=_troupeau)
+NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-17 (premier vol des frères Wright, 1903) ----------
+TOILE = (246, 236, 210)
+BOIS_C = (190, 140, 90)
+
+
+def _flyer(D, o):
+    """Avion de 1903 de type Flyer, vu de trois quarts : deux ailes de toile
+    claire reliées par des mâts, gouvernail de profondeur à l'avant, double
+    dérive à l'arrière, deux hélices. pilote=True : pilote allongé sur l'aile
+    du bas. vol=True : traits de vitesse. rail=True : rail de départ en bois."""
+    if o.get("rail"):
+        D.poly([(4, 84), (96, 70), (96, 74), (4, 88)], BOIS_C)
+    if o.get("vol"):
+        for y in (40, 52, 64):
+            D.line([(84, y + 4), (98, y + 2)], (120, 170, 220), 2.5)
+    # hélices (derrière)
+    D.ell(62, 30, 70, 62, (215, 220, 230, 170)); D.ell(76, 28, 84, 58, (215, 220, 230, 170))
+    # aile du bas
+    D.poly([(8, 56), (74, 46), (90, 52), (24, 62)], TOILE)
+    # mâts
+    for x0, y0 in ((16, 37), (32, 35), (48, 32), (64, 30), (80, 28)):
+        D.line([(x0 + 1, y0 + 4), (x0 + 1, y0 + 22)], BOIS_C, 2.2)
+    # pilote allongé
+    if o.get("pilote", True):
+        D.ell(36, 46, 58, 54, (60, 70, 95)); D.ell(30, 44, 38, 52, (235, 200, 170))
+        D.ell(30, 42, 38, 47, N, False)
+    # aile du haut
+    D.poly([(8, 34), (74, 24), (90, 30), (24, 40)], TOILE)
+    for x in (24, 40, 56, 72):
+        D.line([(x - 6, 35 - (x - 24) * 0.15), (x + 6, 38 - (x - 24) * 0.15)], (200, 185, 150), 1.2)
+    # gouvernail avant (à gauche)
+    D.line([(10, 48), (2, 46)], BOIS_C, 2); D.line([(10, 54), (2, 52)], BOIS_C, 2)
+    D.poly([(-2, 42), (10, 40), (14, 43), (2, 45)], TOILE)
+    D.poly([(-2, 49), (10, 47), (14, 50), (2, 52)], TOILE)
+    # double dérive arrière (à droite)
+    D.line([(88, 44), (94, 42)], BOIS_C, 2)
+    D.rect(92, 30, 96, 50, TOILE, 1); D.rect(96, 29, 100, 49, TOILE, 1)
+
+
+def _velo(D, o):
+    """Bicyclette ancienne (vers 1900), roues égales, cadre rouge, selle."""
+    c = o.get("couleur", C["rouge"])
+    for cx in (26, 74):
+        D.ell(cx - 20, 50, cx + 20, 90, None); D.ell(cx - 3, 67, cx + 3, 73, N, False)
+        for a in range(0, 180, 30):
+            r = math.radians(a)
+            D.line([(cx - 18 * math.cos(r), 70 - 18 * math.sin(r)), (cx + 18 * math.cos(r), 70 + 18 * math.sin(r))],
+                   (120, 120, 130), 1)
+    D.line([(26, 70), (46, 70), (38, 44), (26, 70)], c, 4.5)
+    D.line([(46, 70), (66, 44), (38, 44)], c, 4.5)
+    D.line([(66, 44), (74, 70)], c, 4.5)
+    D.line([(66, 44), (64, 34), (74, 32)], N, 3.5)
+    D.line([(38, 44), (36, 36)], N, 3); D.rect(28, 32, 44, 37, (80, 60, 45), 2)
+    D.ell(42, 66, 50, 74, (90, 90, 100))
+
+
+def _dune(D, o):
+    """Dunes de sable au bord de la mer, quelques herbes, ciel clair."""
+    D.rect(2, 10, 98, 92, C["ciel"], 6)
+    D.ell(66, 16, 84, 34, C["jaune"])
+    D.poly([(2, 72), (98, 66), (98, 92), (2, 92)], (80, 150, 210), False)
+    D.poly([(2, 72), (20, 46), (40, 40), (60, 54), (78, 44), (98, 58), (98, 82), (2, 86)], (240, 210, 150))
+    D.poly([(40, 40), (60, 54), (52, 70), (34, 58)], (222, 188, 125), False)
+    for x in (22, 28, 70, 76, 82):
+        D.line([(x, 56), (x - 3, 46)], (110, 150, 70), 1.8); D.line([(x, 56), (x + 3, 47)], (110, 150, 70), 1.8)
+
+
+def _manche_a_air(D, o):
+    """Manche à air gonflée par le vent sur un mât, traits de vent."""
+    D.line([(16, 92), (16, 14)], (120, 120, 130), 4)
+    D.poly([(18, 18), (88, 28), (88, 40), (18, 46)], C["orange"])
+    for x in (36, 54, 72):
+        D.poly([(x, 20.5 + (x - 18) * 0.143), (x + 9, 22 + (x - 18) * 0.143),
+                (x + 9, 44 - (x - 18) * 0.084), (x, 45 - (x - 18) * 0.084)], W_, False)
+    for y, x0 in ((60, 30), (72, 44), (84, 24)):
+        D.line([(x0, y), (x0 + 50, y)], (110, 170, 230), 3)
+        D.arc((x0 + 44, y - 8, x0 + 58, y + 2), 270, 120, (110, 170, 230), 3)
+
+
+def _helice(D, o):
+    """Hélice en bois à deux pales, avec un cercle de rotation."""
+    D.ell(8, 8, 92, 92, None, True, 2)
+    D.arc((8, 8, 92, 92), 200, 330, C["orange"], 4)
+    D.arc((8, 8, 92, 92), 20, 150, C["orange"], 4)
+    D.poly([(50, 50), (40, 14), (50, 10), (58, 16)], BOIS_C)
+    D.poly([(50, 50), (60, 86), (50, 90), (42, 84)], BOIS_C)
+    D.ell(43, 43, 57, 57, (120, 120, 130))
+
+
+def _moteur(D, o):
+    """Petit moteur à essence ancien à quatre cylindres, avec volant."""
+    D.rect(14, 48, 76, 82, (130, 135, 150), 4)
+    for x in (18, 32, 46, 60):
+        D.rect(x, 22, x + 12, 50, (175, 180, 195), 2)
+        for y in (28, 34, 40):
+            D.line([(x + 1, y), (x + 11, y)], N, 1.5)
+    D.ell(70, 40, 96, 90, (90, 95, 110)); D.ell(79, 59, 87, 67, N, False)
+    D.rect(20, 82, 34, 90, (90, 95, 110), 2); D.rect(56, 82, 70, 90, (90, 95, 110), 2)
+    for x, y in ((8, 20), (4, 34)):
+        D.line([(x, y), (x + 8, y - 4)], (150, 150, 160), 2)
+
+
+def _oiseau(D, o):
+    """Oiseau de mer qui plane et penche ses ailes pour tourner."""
+    D.poly([(50, 50), (8, 26), (18, 22), (40, 38)], W_)
+    D.poly([(50, 50), (90, 62), (86, 70), (62, 60)], (230, 235, 245))
+    D.ell(36, 40, 70, 60, W_)
+    D.ell(62, 38, 80, 54, W_); D.ell(70, 42, 74, 46, N, False)
+    D.poly([(78, 46), (92, 48), (78, 51)], C["orange"])
+    D.poly([(36, 50), (22, 56), (36, 56)], W_)
+    D.arc((10, 10, 90, 90), 200, 260, C["orange"], 3)
+
+
+def _aile_tordue(D, o):
+    """Aile de toile dont le bout se tord (gauchissement), flèches de torsion."""
+    D.poly([(6, 46), (50, 40), (94, 26), (96, 38), (52, 56), (8, 60)], TOILE)
+    D.line([(50, 40), (52, 56)], BOIS_C, 2)
+    for x in (20, 34, 66, 80):
+        D.line([(x, 44 - (x > 50) * (x - 50) * 0.25), (x + 1, 58 - (x > 50) * (x - 50) * 0.38)], (200, 185, 150), 1.2)
+    D.arc((72, 6, 98, 32), 180, 330, C["orange"], 4)
+    D.poly([(94, 12), (100, 20), (91, 21)], C["orange"], False)
+    D.arc((72, 50, 98, 76), 30, 180, C["orange"], 4)
+    D.poly([(93, 74), (100, 66), (90, 64)], C["orange"], False)
+
+
+def _pilote_allonge(D, o):
+    """Pilote de 1903 allongé à plat ventre sur l'aile, hanches dans un berceau
+    (flèches : il bouge les hanches pour tordre les ailes)."""
+    D.poly([(4, 70), (96, 62), (96, 70), (4, 78)], TOILE)
+    D.ell(26, 52, 74, 66, (60, 70, 95))
+    D.rect(52, 50, 70, 66, BOIS_C, 3)
+    D.ell(10, 46, 28, 62, (235, 200, 170)); D.ell(10, 44, 28, 53, N, False)
+    D.line([(74, 60), (92, 58)], (60, 70, 95), 5)
+    D.line([(56, 40), (46, 40)], C["orange"], 3); D.poly([(46, 36), (40, 40), (46, 44)], C["orange"], False)
+    D.line([(66, 40), (76, 40)], C["orange"], 3); D.poly([(76, 36), (82, 40), (76, 44)], C["orange"], False)
+
+
+def _frere(D, o):
+    """Silhouette neutre d'un homme vers 1900 : casquette plate, veste et col
+    blanc. couleur = veste."""
+    c = o.get("couleur", (90, 100, 130))
+    D.poly([(20, 96), (24, 56), (36, 46), (64, 46), (76, 56), (80, 96)], c)
+    D.poly([(42, 46), (50, 60), (58, 46)], W_)
+    D.ell(34, 14, 66, 46, (235, 205, 175))
+    D.poly([(30, 22), (40, 10), (62, 10), (70, 22), (74, 26), (30, 26)], (110, 100, 90))
+
+
+def _toile(D, o):
+    """Petit morceau de toile claire aux bords effilochés (bout d'aile)."""
+    D.poly([(16, 24), (84, 18), (88, 78), (20, 84)], TOILE)
+    for x in (30, 44, 58, 72):
+        D.line([(x, 22 - (x - 16) * 0.08), (x + 2, 82 - (x - 16) * 0.08)], (220, 205, 170), 1.2)
+    for i in range(7):
+        x = 20 + i * 10
+        D.line([(x, 84 - i * 0.9), (x + 1, 91 - i * 0.9)], (200, 185, 150), 1.4)
+
+
+DESSINS.update(flyer=_flyer, velo=_velo, dune=_dune, manche_a_air=_manche_a_air, helice=_helice,
+               moteur=_moteur, oiseau=_oiseau, aile_tordue=_aile_tordue, pilote_allonge=_pilote_allonge,
+               frere=_frere, toile=_toile)
 NOMS = sorted(DESSINS)

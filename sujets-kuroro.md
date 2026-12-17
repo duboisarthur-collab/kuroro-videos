@@ -43,3 +43,4 @@
 - 2026-12-15 actu : épée viking de Pöytyä (Finlande), copie probable d'une Ulfberht au nom mal écrit, métal différent des 13 autres épées analysées (Université d'Helsinki, 14/12/2026)
 - 2026-12-16 histoire : Boston Tea Party, 342 caisses de thé jetées dans le port de Boston pour protester contre une taxe (16 décembre 1773)
 - 2026-12-16 actu : Sorex miipuvuchi, nouvelle musaraigne des montagnes San Juan (Colorado), premier nouveau mammifère terrestre des États-Unis depuis 1938, 9 individus connus (Journal of Mammalogy, CU Boulder, 14-15/12/2026)
+- 2026-12-17 histoire : premier vol des frères Wright à Kitty Hawk, Orville vole 12 secondes, Wilbur 59 secondes le même jour (17 décembre 1903)
