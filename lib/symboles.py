@@ -3754,3 +3754,128 @@ DESSINS.update(voiture_1898=_voiture_1898, jamais_contente=_jamais_contente, voi
                batterie=_batterie, drapeau_belgique=_drapeau_belgique, borne_km=_borne_km, compteur=_compteur,
                route_droite=_route_droite)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 18/12 (actu galaxie primitive UMP-DLA-1) ----------
+def _quasar(D, o):
+    """Quasar : disque de matière orange autour d'un cœur très brillant, deux jets bleus."""
+    D.ell(4, 4, 96, 96, (18, 20, 48))
+    D.poly([(46, 48), (54, 48), (60, 6), (40, 6)], (120, 190, 255), False)
+    D.poly([(46, 52), (54, 52), (60, 94), (40, 94)], (120, 190, 255), False)
+    D.ell(14, 40, 86, 60, C["orange"])
+    D.ell(24, 44, 76, 56, C["jaune"], False)
+    D.ell(38, 38, 62, 62, (255, 250, 220), False)
+    D.ell(43, 43, 57, 57, W_, False)
+    for a in range(8):
+        import math as _m
+        r0, r1 = 14, 22 + (a % 2) * 6
+        ang = _m.radians(a * 45 + 22)
+        D.line([(50 + r0 * _m.cos(ang), 50 + r0 * _m.sin(ang)), (50 + r1 * _m.cos(ang), 50 + r1 * _m.sin(ang))], W_, 2.5)
+
+
+def _trou_noir(D, o):
+    """Trou noir géant : sphère noire entourée d'un anneau de matière brillante."""
+    D.ell(4, 4, 96, 96, (18, 20, 48))
+    D.ell(10, 36, 90, 64, C["orange"])
+    D.ell(18, 40, 82, 60, C["jaune"], False)
+    D.ell(28, 28, 72, 72, (5, 5, 8))
+    D.arc((24, 24, 76, 76), 190, 350, (255, 200, 120), 3)
+    D.poly([(14, 50), (28, 46), (28, 54)], C["orange"], False)
+    D.poly([(86, 50), (72, 46), (72, 54)], C["orange"], False)
+
+
+def _spectre(D, o):
+    """Bande de lumière arc-en-ciel ; raies=True ajoute des raies sombres (absorption)."""
+    cols = [(150, 80, 220), (70, 110, 235), (60, 190, 230), (90, 200, 95), (250, 220, 60), (255, 150, 40), (235, 70, 70)]
+    w = 84 / len(cols)
+    for i, c in enumerate(cols):
+        D.rect(8 + i * w, 34, 8 + (i + 1) * w + 0.5, 66, c, 0, False)
+    D.rect(8, 34, 92, 66, None, 3)
+    if o.get("raies", True):
+        for x in o.get("pos", (22, 37, 58, 71)):
+            D.line([(x, 34), (x, 66)], (15, 15, 20), 3.2)
+
+
+def _atome(D, o):
+    """Atome stylisé : boule de couleur avec une lettre (H, He, C, O) et une orbite.
+    barre=True le barre d'une croix rouge."""
+    c = o.get("couleur", C["bleu"])
+    D.arc((6, 30, 94, 70), 0, 360, (90, 90, 110), 2.5)
+    D.ell(24, 24, 76, 76, c)
+    t = o.get("texte", "H")
+    D.text(50, 54, t, 40 if len(t) == 1 else 30, W_)
+    D.ell(84, 46, 92, 54, C["jaune"])
+    if o.get("barre"):
+        D.line([(16, 16), (84, 84)], (225, 55, 55), 9)
+
+
+def _galaxie_naine(D, o):
+    """Petite galaxie irrégulière (naine), nuage bleuté avec quelques étoiles."""
+    import random as _r
+    g = _r.Random(o.get("graine", 5))
+    D.ell(4, 4, 96, 96, (18, 20, 48))
+    D.ell(22, 30, 80, 72, (90, 120, 200), False)
+    D.ell(30, 24, 70, 62, (120, 160, 230), False)
+    D.ell(38, 36, 64, 60, (170, 200, 250), False)
+    for _ in range(o.get("n", 22)):
+        x, y = g.uniform(26, 76), g.uniform(28, 70)
+        s = g.choice((1.0, 1.4, 2.0))
+        D.ell(x - s, y - s, x + s, y + s, (255, 255, 235), False)
+
+
+def _nuage_gaz(D, o):
+    """Nuage de gaz léger ; pur=True le dessine bleu clair (gaz presque pur)."""
+    c = (175, 215, 255) if o.get("pur", True) else (200, 170, 140)
+    for x0, y0, x1, y1 in ((10, 40, 54, 80), (34, 26, 80, 70), (50, 44, 92, 82), (20, 30, 52, 58)):
+        D.ell(x0, y0, x1, y1, c)
+    for x0, y0, x1, y1 in ((14, 44, 50, 76), (38, 30, 76, 66), (54, 48, 88, 78), (24, 34, 48, 54)):
+        D.ell(x0, y0, x1, y1, c, False)
+    for x, y in ((30, 58), (60, 52), (72, 66)):
+        D.ell(x - 4, y - 4, x + 4, y + 4, W_, False)
+
+
+def _big_bang(D, o):
+    """Éclat du tout début de l'univers (étoile de lumière sur fond sombre)."""
+    import math as _m
+    D.ell(4, 4, 96, 96, (30, 20, 60))
+    for r, c in ((44, C["orange"]), (32, C["jaune"]), (18, (255, 250, 230))):
+        pts = []
+        for i in range(24):
+            rr = r if i % 2 == 0 else r * 0.55
+            a = i * _m.pi / 12
+            pts.append((50 + rr * _m.cos(a), 50 + rr * _m.sin(a)))
+        D.poly(pts, c, r == 44)
+
+
+def _phare(D, o):
+    """Phare rayé rouge et blanc avec faisceau lumineux."""
+    D.poly([(56, 22), (98, 4), (98, 40)], (255, 240, 150), False)
+    D.poly([(38, 30), (62, 30), (68, 90), (32, 90)], W_)
+    for y0, y1 in ((42, 54), (66, 78)):
+        x0a, x1a = 38 - (y0 - 30) * 0.1, 62 + (y0 - 30) * 0.1
+        x0b, x1b = 38 - (y1 - 30) * 0.1, 62 + (y1 - 30) * 0.1
+        D.poly([(x0a, y0), (x1a, y0), (x1b, y1), (x0b, y1)], C["rouge"], False)
+    D.rect(36, 16, 64, 30, C["jaune"], 2)
+    D.poly([(34, 16), (66, 16), (50, 6)], C["rouge"])
+    D.rect(26, 88, 74, 96, C["gris"], 2)
+
+
+def _drapeau_chili(D, o):
+    """Drapeau du Chili."""
+    D.line([(12, 10), (12, 94)], N, 4)
+    D.rect(14, 18, 90, 70, W_, 2)
+    D.rect(14, 44, 90, 70, (215, 40, 50), 0, False)
+    D.rect(14, 18, 40, 44, (30, 70, 170), 0, False)
+    D.rect(14, 18, 90, 70, None, 2)
+    import math as _m
+    pts = []
+    for i in range(10):
+        r = 9 if i % 2 == 0 else 4
+        a = -_m.pi / 2 + i * _m.pi / 5
+        pts.append((27 + r * _m.cos(a), 31 + r * _m.sin(a)))
+    D.poly(pts, W_, False)
+
+
+DESSINS.update(quasar=_quasar, trou_noir=_trou_noir, spectre=_spectre, atome=_atome, galaxie_naine=_galaxie_naine,
+               nuage_gaz=_nuage_gaz, big_bang=_big_bang, phare=_phare, drapeau_chili=_drapeau_chili)
+NOMS = sorted(DESSINS)
