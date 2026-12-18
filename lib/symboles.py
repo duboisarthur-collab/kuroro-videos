@@ -3629,3 +3629,128 @@ DESSINS.update(rat_taupe=_rat_taupe, terrier=_terrier, respirometre=_respirometr
                molecule_o2=_molecule_o2, drapeau_canada=_drapeau_canada, carte_afrique=_carte_afrique,
                goutte_humide=_goutte_humide)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-18 (premier record de vitesse auto, 1898) ----------
+def _roue_ancienne(D, cx, cy, r, jante=(60, 60, 70)):
+    D.ell(cx - r, cy - r, cx + r, cy + r, (40, 40, 45))
+    ri = r * 0.72
+    D.ell(cx - ri, cy - ri, cx + ri, cy + ri, (235, 225, 200))
+    for k in range(8):
+        a = k * math.pi / 4
+        D.line([(cx, cy), (cx + ri * math.cos(a), cy + ri * math.sin(a))], jante, 1.6)
+    D.ell(cx - 3, cy - 3, cx + 3, cy + 3, N)
+
+
+def _pilote_1898(D, x, y, veste=(90, 100, 130)):
+    """Petite silhouette neutre assise (casquette plate, veste), centrée en x, y = haut des épaules."""
+    D.poly([(x - 9, y + 16), (x - 8, y + 2), (x - 4, y - 1), (x + 4, y - 1), (x + 8, y + 2), (x + 9, y + 16)], veste)
+    D.ell(x - 6, y - 13, x + 6, y - 1, (235, 205, 175))
+    D.poly([(x - 8, y - 9), (x - 4, y - 15), (x + 5, y - 15), (x + 9, y - 9)], (110, 100, 90))
+
+
+def _voiture_1898(D, o):
+    """Voiture électrique vers 1898 vue de profil : caisse de calèche haute,
+    caisse à batteries, grandes roues à rayons, siège et volant-barre.
+    couleur = caisse, pilote=True ajoute une silhouette neutre."""
+    c = o.get("couleur", (40, 90, 160))
+    # châssis bas (batteries) puis caisse
+    D.rect(14, 52, 86, 66, (70, 70, 80), 3)
+    D.poly([(18, 52), (22, 36), (50, 36), (54, 44), (84, 44), (86, 52)], c)
+    D.rect(56, 46, 82, 52, (255, 210, 80), 2)  # trappe batteries
+    D.line([(60, 49), (78, 49)], N, 1.5)
+    # siège
+    D.rect(22, 26, 36, 38, (150, 60, 50), 3)
+    # colonne de direction
+    D.line([(46, 36), (52, 24)], N, 3); D.line([(48, 24), (56, 24)], N, 3)
+    if o.get("pilote", True):
+        _pilote_1898(D, 40, 26, o.get("veste", (90, 100, 130)))
+    _roue_ancienne(D, 28, 70, 17)
+    _roue_ancienne(D, 74, 72, 15)
+
+
+def _jamais_contente(D, o):
+    """Voiture-record de 1899 en forme d'obus (torpille) sur 4 roues, pilote
+    assis au-dessus (silhouette neutre). Métal gris clair."""
+    met = (200, 205, 215)
+    D.poly([(10, 50), (16, 40), (30, 34), (70, 34), (84, 38), (94, 46), (84, 54), (70, 58), (30, 58), (16, 56)], met)
+    D.line([(24, 46), (84, 46)], (160, 165, 180), 2)
+    D.line([(40, 36), (40, 56)], (160, 165, 180), 1.5); D.line([(62, 36), (62, 56)], (160, 165, 180), 1.5)
+    if o.get("pilote", True):
+        _pilote_1898(D, 50, 24, o.get("veste", (190, 50, 50)))
+        D.poly([(36, 36), (64, 36), (60, 32), (40, 32)], met)
+    _roue_ancienne(D, 24, 70, 13); _roue_ancienne(D, 78, 70, 13)
+    D.line([(24, 58), (24, 60)], N, 2); D.line([(78, 58), (78, 60)], N, 2)
+
+
+def _voiture_reaction(D, o):
+    """Voiture-fusée moderne générique (record de vitesse) : long fuseau, deux
+    réacteurs, dérive, flamme bleue. Aucune marque."""
+    D.poly([(4, 52), (20, 44), (70, 42), (84, 46), (84, 58), (20, 60)], (245, 245, 250))
+    D.rect(56, 30, 92, 42, (60, 65, 80), 4); D.rect(56, 58, 92, 70, (60, 65, 80), 4)
+    D.poly([(70, 42), (80, 18), (90, 18), (86, 44)], (235, 90, 60))
+    D.ell(34, 44, 46, 52, (90, 170, 230))
+    if o.get("flamme", True):
+        D.poly([(92, 32), (100, 36), (92, 40)], (110, 190, 255), False)
+        D.poly([(92, 60), (100, 64), (92, 68)], (110, 190, 255), False)
+    D.ell(22, 60, 32, 70, N); D.ell(66, 70, 76, 80, N)
+
+
+def _batterie(D, o):
+    """Batterie : boîte avec bornes + et -, éclair jaune."""
+    D.rect(10, 28, 90, 84, (60, 150, 90), 6)
+    D.rect(20, 18, 34, 28, C["gris"], 2); D.rect(66, 18, 80, 28, C["gris"], 2)
+    D.text(27, 40, "+", 16, W_); D.text(73, 40, "-", 18, W_)
+    D.poly([(54, 34), (38, 60), (50, 60), (44, 80), (64, 52), (52, 52), (60, 34)], C["jaune"])
+
+
+def _drapeau_belgique(D, o):
+    """Drapeau belge : bandes verticales noire, jaune, rouge."""
+    D.line([(10, 10), (10, 92)], N, 4)
+    D.d.rectangle(D.p(12, 18, 39, 64), fill=(30, 30, 30))
+    D.d.rectangle(D.p(39, 18, 66, 64), fill=(253, 218, 36))
+    D.d.rectangle(D.p(66, 18, 92, 64), fill=(239, 51, 64))
+    D.rect(12, 18, 92, 64, None, 2)
+
+
+def _borne_km(D, o):
+    """Borne kilométrique : pierre blanche au chapeau rouge, texte (ex. « 1 km »)."""
+    D.poly([(24, 94), (24, 40), (30, 22), (50, 12), (70, 22), (76, 40), (76, 94)], W_)
+    D.poly([(24, 40), (30, 22), (50, 12), (70, 22), (76, 40)], (220, 50, 50))
+    t = o.get("texte", "1 km")
+    D.text(50, 62, t, 18 if len(t) <= 4 else 13, N)
+
+
+def _compteur(D, o):
+    """Compteur de vitesse : cadran demi-cercle, graduations, aiguille sur
+    valeur (0 à maxi), texte au centre."""
+    v, mx = o.get("valeur", 63), o.get("maxi", 120)
+    D.ell(6, 14, 94, 102, (40, 45, 60))
+    D.d.rectangle(D.p(0, 66, 100, 100), fill=(0, 0, 0, 0))
+    D.line([(8, 64), (92, 64)], N, 3.2)
+    for k in range(7):
+        a = math.pi + k * math.pi / 6
+        D.line([(50 + 36 * math.cos(a), 58 + 36 * math.sin(a)), (50 + 42 * math.cos(a), 58 + 42 * math.sin(a))], W_, 2.5)
+    a = math.pi + math.pi * min(1, v / mx)
+    D.line([(50, 58), (50 + 34 * math.cos(a), 58 + 34 * math.sin(a))], C["orange"], 5)
+    D.ell(45, 53, 55, 63, C["orange"])
+    if o.get("texte"):
+        D.rect(22, 70, 78, 92, W_, 4)
+        D.text(50, 82, o["texte"], 13 if len(o["texte"]) > 6 else 15, N)
+
+
+def _route_droite(D, o):
+    """Route droite et plate vue en perspective, bas-côtés d'herbe, peupliers."""
+    D.poly([(0, 40), (100, 40), (100, 100), (0, 100)], (150, 200, 110), False)
+    D.poly([(44, 40), (56, 40), (92, 100), (8, 100)], (120, 120, 130))
+    for y0, y1 in ((46, 54), (62, 72), (80, 94)):
+        D.line([(50, y0), (50, y1)], W_, 1.5 + (y0 - 40) / 20)
+    for x, h in ((14, 26), (28, 18), (78, 20), (90, 28)):
+        D.ell(x - 5, 40 - h, x + 5, 42, (60, 140, 70))
+    D.ell(36, 8, 52, 20, C["jaune"], False)
+
+
+DESSINS.update(voiture_1898=_voiture_1898, jamais_contente=_jamais_contente, voiture_reaction=_voiture_reaction,
+               batterie=_batterie, drapeau_belgique=_drapeau_belgique, borne_km=_borne_km, compteur=_compteur,
+               route_droite=_route_droite)
+NOMS = sorted(DESSINS)

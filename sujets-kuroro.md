@@ -45,3 +45,4 @@
 - 2026-12-16 actu : Sorex miipuvuchi, nouvelle musaraigne des montagnes San Juan (Colorado), premier nouveau mammifère terrestre des États-Unis depuis 1938, 9 individus connus (Journal of Mammalogy, CU Boulder, 14-15/12/2026)
 - 2026-12-17 histoire : premier vol des frères Wright à Kitty Hawk, Orville vole 12 secondes, Wilbur 59 secondes le même jour (17 décembre 1903)
 - 2026-12-17 actu : bébés rats-taupes nus qui respirent en partie par la peau, jusqu'à 23,7 % de leur oxygène, moins de 1 % chez l'adulte (Proceedings of the Royal Society B, 16/12/2026)
+- 2026-12-18 histoire : premier record de vitesse auto à Achères, le comte de Chasseloup-Laubat en voiture électrique Jeantaud, 1 km en 57 s, environ 63 km/h, puis duel avec Jenatzy et La Jamais Contente à plus de 100 km/h en 1899 (18 décembre 1898)
