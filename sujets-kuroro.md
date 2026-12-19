@@ -47,3 +47,4 @@
 - 2026-12-17 actu : bébés rats-taupes nus qui respirent en partie par la peau, jusqu'à 23,7 % de leur oxygène, moins de 1 % chez l'adulte (Proceedings of the Royal Society B, 16/12/2026)
 - 2026-12-18 histoire : premier record de vitesse auto à Achères, le comte de Chasseloup-Laubat en voiture électrique Jeantaud, 1 km en 57 s, environ 63 km/h, puis duel avec Jenatzy et La Jamais Contente à plus de 100 km/h en 1899 (18 décembre 1898)
 - 2026-12-18 actu : UMP-DLA-1, galaxie presque pure trouvée par hasard devant un quasar, carbone 11 000 fois plus rare que dans le Soleil, moins de 10 000 étoiles (Nature, MPIA, 16/12/2026)
+- 2026-12-19 histoire : Dickens publie Un chant de Noël à Londres, 6 000 exemplaires vendus avant le 24 décembre, écrit en 6 semaines (19 décembre 1843)

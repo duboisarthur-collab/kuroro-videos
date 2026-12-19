@@ -3879,3 +3879,140 @@ def _drapeau_chili(D, o):
 DESSINS.update(quasar=_quasar, trou_noir=_trou_noir, spectre=_spectre, atome=_atome, galaxie_naine=_galaxie_naine,
                nuage_gaz=_nuage_gaz, big_bang=_big_bang, phare=_phare, drapeau_chili=_drapeau_chili)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-19 (Un chant de Noël, Dickens, 1843) ----------
+def _fantome(D, o):
+    """Petit fantôme gentil (drap flottant). couleur = teinte du drap."""
+    c = o.get("couleur", (245, 248, 255))
+    D.poly([(22, 46), (24, 30), (34, 14), (50, 8), (66, 14), (76, 30), (78, 46), (80, 88), (70, 80), (60, 92),
+            (50, 82), (40, 92), (30, 80), (20, 88)], c)
+    D.ell(36, 30, 46, 44, N, False); D.ell(54, 30, 64, 44, N, False)
+    D.ell(39, 32, 42, 36, W_, False); D.ell(57, 32, 60, 36, W_, False)
+    D.ell(45, 50, 55, 58, N, False)
+
+
+def _sapin(D, o):
+    """Sapin de Noël décoré avec une étoile."""
+    D.rect(44, 80, 56, 94, C["brun"], 1)
+    vert = (50, 150, 80)
+    D.poly([(50, 14), (78, 46), (64, 46), (86, 72), (66, 72), (90, 84), (10, 84), (34, 72), (14, 72), (36, 46),
+            (22, 46)], vert)
+    for x, y, c in [(40, 52, C["rouge"]), (60, 60, C["jaune"]), (34, 76, C["bleu"]), (56, 78, C["rouge"]),
+                    (70, 74, C["jaune"]), (48, 38, C["bleu"])]:
+        D.ell(x - 4, y - 4, x + 4, y + 4, c)
+    pts = []
+    for i in range(10):
+        r = 11 if i % 2 == 0 else 5
+        a = -math.pi / 2 + i * math.pi / 5
+        pts.append((50 + r * math.cos(a), 12 + r * math.sin(a)))
+    D.poly(pts, C["jaune"])
+
+
+def _cadeau(D, o):
+    """Paquet cadeau avec ruban. couleur = papier."""
+    c = o.get("couleur", C["rouge"])
+    D.rect(16, 40, 84, 90, c, 3)
+    D.rect(12, 30, 88, 44, c, 3)
+    D.rect(44, 30, 56, 90, C["jaune"], 0)
+    D.rect(16, 40, 84, 90, None, 3); D.rect(12, 30, 88, 44, None, 3)
+    D.ell(30, 12, 50, 32, C["jaune"]); D.ell(50, 12, 70, 32, C["jaune"])
+
+
+def _enfant(D, o):
+    """Silhouette neutre d'enfant du 19e siècle avec casquette. couleur = veste."""
+    c = o.get("couleur", (120, 100, 80))
+    D.poly([(30, 96), (32, 66), (40, 58), (60, 58), (68, 66), (70, 96)], c)
+    D.ell(36, 30, 64, 58, (240, 210, 180))
+    D.poly([(34, 36), (38, 26), (62, 26), (66, 36)], (80, 80, 90))
+    D.rect(30, 33, 72, 38, (80, 80, 90), 1)
+
+
+def _livre_titre(D, o):
+    """Livre fermé vu de face, couverture colorée avec un titre court sur 1 à 3
+    lignes (titre="Un chant|de Noël"), houx en bas. couleur = couverture."""
+    c = o.get("couleur", (190, 40, 50))
+    D.rect(18, 8, 86, 92, c, 4)
+    D.rect(18, 8, 28, 92, tuple(max(0, v - 50) for v in c), 2)
+    D.rect(34, 16, 80, 84, None, 3)
+    lignes = o.get("titre", "Un chant|de Noël").split("|")
+    y0 = 40 - (len(lignes) - 1) * 6
+    for i, l in enumerate(lignes):
+        D.text(57, y0 + i * 13, l, 9 if max(len(x) for x in lignes) > 7 else 11, C["jaune"])
+    D.ell(46, 66, 58, 74, (40, 130, 70)); D.ell(56, 66, 68, 74, (40, 130, 70))
+    D.ell(54, 70, 60, 76, C["rouge"])
+    if o.get("copie"):
+        D.text(57, 82, "COPIE", 9, W_)
+
+
+def _reverbere(D, o):
+    """Réverbère à gaz ancien."""
+    D.rect(46, 34, 54, 92, (60, 60, 70), 1)
+    D.rect(36, 88, 64, 96, (60, 60, 70), 1)
+    D.poly([(34, 14), (66, 14), (60, 36), (40, 36)], (255, 225, 120))
+    D.poly([(30, 14), (70, 14), (50, 4)], (60, 60, 70))
+    D.line([(54, 46), (70, 46)], N, 3)
+
+
+def _presse(D, o):
+    """Presse d'imprimerie ancienne avec une feuille imprimée."""
+    D.rect(18, 10, 82, 22, (120, 80, 50), 2)
+    D.rect(20, 22, 30, 88, (120, 80, 50), 1); D.rect(70, 22, 80, 88, (120, 80, 50), 1)
+    D.rect(46, 22, 54, 44, C["gris"], 1)
+    D.rect(30, 44, 70, 56, C["gris"], 2)
+    D.line([(50, 30), (90, 22)], N, 4); D.ell(86, 16, 96, 26, C["rouge"])
+    D.rect(12, 72, 88, 82, (120, 80, 50), 2)
+    D.rect(30, 62, 70, 72, W_, 1)
+    for x in (36, 46, 56):
+        D.line([(x, 66), (x + 8, 66)], C["gris"], 2)
+
+
+def _coffre(D, o):
+    """Coffre en bois. vide=True : ouvert et vide avec une toile d'araignée ;
+    sinon plein de pièces d'or."""
+    bois = (150, 95, 55)
+    if o.get("vide"):
+        D.poly([(14, 22), (86, 22), (80, 46), (20, 46)], (110, 70, 40))
+        D.rect(14, 46, 86, 90, bois, 3)
+        D.line([(20, 50), (36, 66)], (200, 200, 210), 1.5); D.line([(36, 50), (20, 66)], (200, 200, 210), 1.5)
+        D.line([(28, 50), (28, 66)], (200, 200, 210), 1.5)
+    else:
+        for x, y in [(28, 40), (40, 34), (52, 38), (64, 34), (74, 40), (34, 30), (58, 28), (46, 26)]:
+            D.ell(x - 9, y - 6, x + 9, y + 6, C["jaune"])
+        D.rect(14, 44, 86, 90, bois, 3)
+    D.rect(14, 60, 86, 66, (90, 60, 35), 0)
+    D.rect(44, 54, 56, 70, C["jaune"], 2)
+
+
+def _graphe_baisse(D, o):
+    """Petit graphique de ventes qui baisse (barres et flèche rouge)."""
+    D.rect(8, 10, 92, 92, W_, 4)
+    for i, h in enumerate((60, 46, 32, 18)):
+        D.rect(18 + i * 18, 84 - h, 30 + i * 18, 84, C["bleu"], 1)
+    D.line([(16, 22), (84, 58)], C["rouge"], 5)
+    D.poly([(88, 62), (74, 62), (84, 50)], C["rouge"], False)
+
+
+def _pellicule(D, o):
+    """Bobine de film."""
+    D.ell(10, 10, 90, 90, (70, 75, 90))
+    for a in range(0, 360, 60):
+        x = 50 + 24 * math.cos(math.radians(a)); y = 50 + 24 * math.sin(math.radians(a))
+        D.ell(x - 9, y - 9, x + 9, y + 9, (230, 230, 235))
+    D.ell(43, 43, 57, 57, (230, 230, 235))
+
+
+def _maison_noel(D, o):
+    """Maison éclairée avec couronne de Noël sur la porte et de la neige."""
+    D.rect(16, 44, 84, 92, (200, 90, 70), 2)
+    D.poly([(10, 46), (50, 12), (90, 46)], (120, 60, 50))
+    D.poly([(10, 46), (50, 12), (90, 46), (82, 46), (50, 20), (18, 46)], W_, False)
+    D.rect(24, 54, 40, 70, (255, 220, 110), 1); D.rect(60, 54, 76, 70, (255, 220, 110), 1)
+    D.rect(42, 66, 58, 92, (110, 70, 40), 1)
+    D.ell(44, 70, 56, 82, (40, 130, 70)); D.ell(47, 73, 53, 79, (110, 70, 40), False)
+
+
+DESSINS.update(fantome=_fantome, sapin=_sapin, cadeau=_cadeau, enfant=_enfant, livre_titre=_livre_titre,
+               reverbere=_reverbere, presse=_presse, coffre=_coffre, graphe_baisse=_graphe_baisse,
+               pellicule=_pellicule, maison_noel=_maison_noel)
+NOMS = sorted(DESSINS)
