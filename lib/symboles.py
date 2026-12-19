@@ -4016,3 +4016,128 @@ DESSINS.update(fantome=_fantome, sapin=_sapin, cadeau=_cadeau, enfant=_enfant, l
                reverbere=_reverbere, presse=_presse, coffre=_coffre, graphe_baisse=_graphe_baisse,
                pellicule=_pellicule, maison_noel=_maison_noel)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-19 (actu jumelles pandas de Beauval) ----------
+def _panda(D, o):
+    """Panda géant générique assis (sans foulard, différent de Kuroro).
+    bambou=True : tient une tige. petit=True : plus rond (jeune). noeud=couleur : petit noeud sur l'oreille."""
+    B = (250, 250, 250); K = (35, 35, 40)
+    D.ell(22, 44, 78, 96, B)                       # corps
+    D.ell(14, 56, 34, 82, K); D.ell(66, 56, 86, 82, K)   # bras
+    D.ell(22, 82, 42, 98, K); D.ell(58, 82, 78, 98, K)   # pieds
+    D.ell(36, 62, 64, 90, (240, 240, 240), False)
+    hy = 4 if o.get("petit") else 0
+    D.ell(18 + hy, 10 + hy, 36, 28 + hy, K); D.ell(64, 10 + hy, 82 - hy, 28 + hy, K)   # oreilles
+    D.ell(22, 14, 78, 60, B)                       # tête
+    D.ell(32, 30, 46, 46, K); D.ell(54, 30, 68, 46, K)   # taches
+    D.ell(37, 34, 43, 40, W_, False); D.ell(59, 34, 65, 40, W_, False)
+    D.ell(46, 44, 54, 50, K)
+    D.arc((44, 46, 50, 54), 20, 160, K, 2.4); D.arc((50, 46, 56, 54), 20, 160, K, 2.4)
+    D.ell(28, 44, 34, 50, (255, 190, 200), False); D.ell(66, 44, 72, 50, (255, 190, 200), False)
+    if o.get("noeud"):
+        c = o.get("noeud")
+        c = C.get(c, c) if isinstance(c, str) else c
+        D.poly([(70, 8), (80, 14), (70, 20)], c); D.poly([(90, 8), (80, 14), (90, 20)], c)
+        D.ell(77, 11, 83, 17, c)
+    if o.get("bambou"):
+        D.rect(78, 30, 86, 92, C["vert"], 3)
+        D.line([(77, 50), (87, 50)], (50, 110, 50), 3); D.line([(77, 72), (87, 72)], (50, 110, 50), 3)
+        D.poly([(86, 34), (98, 22), (88, 40)], C["vert"])
+        D.ell(70, 60, 88, 76, K)
+
+
+def _bebe_panda(D, o):
+    """Bébé panda nouveau-né, tout petit, rose avec un léger duvet (comme à la naissance)."""
+    R = (250, 190, 195)
+    D.ell(20, 40, 80, 78, R)
+    D.ell(64, 34, 90, 60, R)
+    D.ell(76, 44, 80, 48, N, False)
+    D.ell(26, 70, 36, 82, R); D.ell(56, 70, 66, 82, R)
+    D.ell(10, 50, 24, 60, R)
+    D.ell(82, 30, 88, 38, (235, 160, 170))
+
+
+def _camion(D, o):
+    """Camion de transport à caisse fermée, sans marque."""
+    D.rect(6, 30, 66, 78, o.get("couleur") and C.get(o["couleur"], o["couleur"]) or (235, 235, 240), 3)
+    D.poly([(66, 44), (84, 44), (94, 60), (94, 78), (66, 78)], C["bleu"])
+    D.poly([(70, 48), (82, 48), (89, 60), (70, 60)], C["ciel"])
+    D.ell(14, 70, 32, 88, N); D.ell(19, 75, 27, 83, C["gris"], False)
+    D.ell(70, 70, 88, 88, N); D.ell(75, 75, 83, 83, C["gris"], False)
+    D.ell(42, 70, 58, 86, N); D.ell(46, 74, 54, 82, C["gris"], False)
+
+
+def _caisse_panda(D, o):
+    """Caisse de transport en bois avec trous d'aération et une fenêtre grillagée."""
+    D.rect(8, 18, 92, 88, (205, 150, 95), 3)
+    for x in (8, 50, 92):
+        D.line([(x, 18), (x, 88)], (140, 95, 55), 3)
+    D.rect(26, 34, 74, 66, (60, 60, 70), 2)
+    for x in (34, 42, 50, 58, 66):
+        D.line([(x, 34), (x, 66)], C["gris"], 2)
+    for x in (18, 82):
+        for y in (28, 78):
+            D.ell(x - 3, y - 3, x + 3, y + 3, N, False)
+    if o.get("panda"):
+        D.ell(36, 40, 64, 64, (250, 250, 250), False)
+        D.ell(40, 46, 47, 53, N, False); D.ell(53, 46, 60, 53, N, False)
+
+
+def _zoo(D, o):
+    """Entrée de zoo générique (arche « ZOO », arbres)."""
+    D.ell(2, 40, 26, 70, C["vert"]); D.ell(74, 40, 98, 70, C["vert"])
+    D.rect(12, 30, 24, 94, (150, 100, 60), 2); D.rect(76, 30, 88, 94, (150, 100, 60), 2)
+    D.rect(8, 14, 92, 34, C["orange"], 6)
+    D.text(50, 25, "ZOO", 15, W_)
+    for x in range(28, 74, 8):
+        D.line([(x, 40), (x, 94)], (90, 90, 100), 3)
+    D.line([(24, 40), (76, 40)], (90, 90, 100), 4)
+
+
+def _coeur(D, o):
+    """Coeur (couleur), casse=True : coeur fendu."""
+    c = o.get("couleur", "rouge"); c = C.get(c, c) if isinstance(c, str) else c
+    D.poly([(50, 90), (12, 50), (10, 30), (22, 14), (40, 14), (50, 26), (60, 14), (78, 14), (90, 30), (88, 50)], c)
+    if o.get("casse"):
+        D.line([(50, 26), (42, 44), (56, 56), (46, 72), (50, 88)], N, 3.5)
+
+
+def _repas_bambou(D, o):
+    """Assiette de fête : bambou, fruits et petite bougie (repas d'adieu)."""
+    D.ell(6, 58, 94, 90, W_)
+    D.ell(16, 64, 84, 84, (235, 235, 240), False)
+    for i, x in enumerate((26, 40, 54)):
+        D.rect(x, 26 + i * 4, x + 9, 74, C["vert"], 3)
+    D.ell(62, 56, 78, 72, C["rouge"]); D.ell(70, 62, 86, 78, C["orange"])
+    D.rect(66, 30, 72, 56, C["jaune"], 1)
+    D.poly([(69, 18), (74, 28), (64, 28)], C["orange"])
+
+
+def _carte_chine(D, o):
+    """Contour simplifié de la Chine, point orange (point=(x, y)) ; Chengdu vers (44, 60)."""
+    D.poly([(14, 40), (26, 26), (40, 22), (52, 10), (66, 14), (80, 10), (92, 24), (84, 36), (80, 50), (88, 62),
+            (76, 78), (60, 88), (46, 84), (34, 78), (24, 66), (10, 56)], (240, 120, 110))
+    if o.get("point"):
+        x, y = o.get("point")
+        D.ell(x - 6, y - 6, x + 6, y + 6, C["orange"])
+
+
+def _famille_panda(D, o):
+    """Deux grands pandas et un petit (famille), silhouettes simples."""
+    B = (250, 250, 250); K = (35, 35, 40)
+    for cx, s in ((26, 1.0), (74, 1.0), (50, 0.62)):
+        cy = 58 if s == 1 else 74
+        r = 18 * s
+        D.ell(cx - r, cy - r * 0.4, cx + r, cy + r * 1.8 if cy + r * 1.8 < 98 else 98, B)
+        D.ell(cx - r * 0.95, cy - r * 1.55, cx - r * 0.35, cy - r * 0.95, K)
+        D.ell(cx + r * 0.35, cy - r * 1.55, cx + r * 0.95, cy - r * 0.95, K)
+        D.ell(cx - r, cy - r * 1.3, cx + r, cy + r * 0.4, B)
+        D.ell(cx - r * 0.55, cy - r * 0.7, cx - r * 0.15, cy - r * 0.2, K, False)
+        D.ell(cx + r * 0.15, cy - r * 0.7, cx + r * 0.55, cy - r * 0.2, K, False)
+        D.ell(cx - r * 0.12, cy - r * 0.15, cx + r * 0.12, cy + r * 0.08, K, False)
+
+
+DESSINS.update(panda=_panda, bebe_panda=_bebe_panda, camion=_camion, caisse_panda=_caisse_panda, zoo=_zoo,
+               coeur=_coeur, repas_bambou=_repas_bambou, carte_chine=_carte_chine, famille_panda=_famille_panda)
+NOMS = sorted(DESSINS)
