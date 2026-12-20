@@ -4141,3 +4141,174 @@ def _famille_panda(D, o):
 DESSINS.update(panda=_panda, bebe_panda=_bebe_panda, camion=_camion, caisse_panda=_caisse_panda, zoo=_zoo,
                coeur=_coeur, repas_bambou=_repas_bambou, carte_chine=_carte_chine, famille_panda=_famille_panda)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-20 (EBR-I, première électricité nucléaire, 1951) ----------
+def _batiment_brique(D, o):
+    """Petit bâtiment en briques (années 1950), toit plat. eclaire=True : fenêtres jaunes allumées."""
+    br = (190, 90, 60)
+    D.rect(8, 34, 92, 90, br, 2)
+    for y in range(42, 90, 8):
+        D.line([(10, y), (90, y)], (150, 65, 45), 1.4)
+    D.rect(4, 28, 96, 36, (120, 120, 130), 1)
+    D.rect(66, 10, 76, 30, (150, 70, 50), 1)
+    fen = C["jaune"] if o.get("eclaire") else (120, 160, 200)
+    for x in (16, 36, 76):
+        D.rect(x, 46, x + 12, 60, fen, 1)
+    D.rect(52, 62, 66, 90, (110, 80, 60), 1)
+    if o.get("eclaire"):
+        for x in (22, 42, 82):
+            D.line([(x, 40), (x, 34)], C["jaune"], 2)
+
+
+def _reacteur(D, o):
+    """Réacteur expérimental générique : grande cuve grise, cœur jaune-orange visible, tuyaux."""
+    D.rect(26, 14, 74, 90, (150, 160, 175), 10)
+    D.rect(20, 8, 80, 20, (120, 130, 145), 4)
+    D.ell(36, 38, 64, 66, C["orange"])
+    D.ell(42, 44, 58, 60, C["jaune"], False)
+    D.rect(4, 70, 26, 78, (110, 120, 135), 2); D.rect(74, 30, 96, 38, (110, 120, 135), 2)
+    for y in (26, 80):
+        D.line([(30, y), (70, y)], (100, 105, 120), 2)
+
+
+def _ampoules(D, o):
+    """Fil détendu avec 4 ampoules. allumees=True : jaunes avec rayons."""
+    n = o.get("n", 4)
+    on = o.get("allumees", True)
+    D.line([(4, 22), (30, 30), (50, 32), (70, 30), (96, 22)], N, 2.4)
+    xs = [12 + i * 76 / max(1, n - 1) for i in range(n)]
+    for x in xs:
+        y0 = 22 + 10 * math.sin(math.pi * (x - 4) / 92)
+        D.line([(x, y0), (x, 44)], N, 2)
+        D.rect(x - 4, 42, x + 4, 50, C["gris"], 1)
+        if on:
+            for a in range(0, 360, 45):
+                r0, r1 = 14, 20
+                ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+                D.line([(x + r0 * ca, 60 + r0 * sa), (x + r1 * ca, 60 + r1 * sa)], C["orange"], 2.2)
+            D.ell(x - 9, 48, x + 9, 70, C["jaune"])
+        else:
+            D.ell(x - 9, 48, x + 9, 70, (225, 228, 235))
+
+
+def _interrupteur(D, o):
+    """Grand interrupteur à levier sur un panneau. on=True : levier en haut, voyant vert."""
+    D.rect(18, 8, 82, 92, (90, 100, 115), 6)
+    D.rect(30, 30, 70, 76, (60, 65, 75), 4)
+    on = o.get("on", True)
+    D.ell(42, 48, 58, 64, C["gris"])
+    if on:
+        D.line([(50, 56), (50, 20)], N, 9); D.line([(50, 56), (50, 22)], C["rouge"], 6)
+        D.ell(44, 12, 56, 24, C["rouge"])
+    else:
+        D.line([(50, 56), (50, 90)], N, 9); D.line([(50, 56), (50, 88)], C["rouge"], 6)
+        D.ell(44, 84, 56, 96, C["rouge"])
+    D.ell(62, 14, 74, 26, C["vert"] if on else (80, 60, 60))
+
+
+def _noyau(D, o):
+    """Noyau d'atome (boules) ; casse=True : deux morceaux qui s'écartent, petits neutrons et chaleur."""
+    import random as _r
+    g = _r.Random(3)
+
+    def boule(cx, cy, r):
+        for _ in range(int(r * 0.9)):
+            a = g.uniform(0, 2 * math.pi); d = g.uniform(0, r - 6)
+            x, y = cx + d * math.cos(a), cy + d * math.sin(a)
+            D.ell(x - 6, y - 6, x + 6, y + 6, C["rouge"] if g.random() < 0.5 else C["bleu"], True, max(1, int(1.2 * D.k)))
+
+    if not o.get("casse"):
+        boule(50, 50, 34)
+    else:
+        boule(26, 50, 22); boule(74, 50, 22)
+        for x, y in ((50, 16), (50, 84), (54, 50)):
+            D.ell(x - 4, y - 4, x + 4, y + 4, C["gris"])
+        for x0 in (8, 92):
+            D.arc((x0 - 8, 8, x0 + 8, 24), 0, 360, C["orange"], 2)
+        D.poly([(46, 30), (40, 44), (48, 44), (42, 58), (58, 40), (50, 40), (54, 30)], C["jaune"])
+
+
+def _generateur(D, o):
+    """Machine qui fait du courant : turbine (hélice) dans un carter, câble et éclair."""
+    D.rect(8, 30, 66, 80, (120, 130, 150), 8)
+    D.ell(16, 34, 58, 76, (200, 205, 215))
+    for a in range(0, 360, 60):
+        ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+        D.poly([(37, 55), (37 + 18 * ca - 6 * sa, 55 + 18 * sa + 6 * ca), (37 + 18 * ca + 6 * sa, 55 + 18 * sa - 6 * ca)], C["bleu"])
+    D.ell(32, 50, 42, 60, N)
+    D.line([(66, 56), (80, 56)], N, 4)
+    D.poly([(84, 30), (72, 58), (82, 58), (76, 84), (96, 50), (86, 50), (92, 30)], C["jaune"])
+
+
+def _centrale(D, o):
+    """Centrale nucléaire générique : tour de refroidissement avec vapeur blanche et bâtiment à dôme."""
+    D.ell(6, 2, 40, 22, (245, 245, 250)); D.ell(20, 0, 54, 18, (245, 245, 250))
+    D.poly([(14, 22), (44, 22), (40, 50), (48, 90), (10, 90), (18, 50)], (200, 205, 215))
+    D.line([(16, 70), (44, 70)], (170, 175, 185), 2)
+    D.rect(54, 56, 96, 90, (170, 180, 195), 2)
+    D.ell(58, 38, 92, 72, (225, 230, 240))
+    D.rect(54, 66, 96, 90, (170, 180, 195), 2)
+    D.line([(4, 92), (98, 92)], N, 3)
+
+
+def _mur_craie(D, o):
+    """Mur clair avec des signatures à la craie (gribouillis illisibles, pas de vrais noms).
+    patte=True ajoute une empreinte de patte noire."""
+    D.rect(4, 8, 96, 92, (95, 110, 100), 3)
+    import random as _r
+    g = _r.Random(11)
+    for i in range(7):
+        y = 20 + i * 10
+        x = g.uniform(10, 40)
+        pts = []
+        for k in range(10):
+            pts.append((x + k * g.uniform(3, 5), y + g.uniform(-3, 3)))
+        D.line(pts, (245, 245, 240), 1.8)
+    if o.get("patte"):
+        D.ell(58, 48, 86, 78, N, False)
+        for x, y in ((56, 42), (66, 34), (78, 34), (88, 42)):
+            D.ell(x - 5, y - 5, x + 5, y + 5, N, False)
+
+
+def _craie(D, o):
+    """Bâton de craie blanche avec une trace."""
+    D.poly([(20, 70), (70, 20), (84, 34), (34, 84)], (250, 250, 245))
+    D.poly([(70, 20), (78, 12), (92, 26), (84, 34)], (225, 225, 220))
+    D.line([(8, 92), (30, 88), (50, 92), (70, 88)], (200, 200, 195), 3)
+
+
+def _combustible(D, o):
+    """Barre de combustible : tube métallique avec pastilles orange visibles."""
+    D.rect(36, 6, 64, 94, (180, 185, 195), 6)
+    for y in range(14, 88, 12):
+        D.rect(40, y, 60, y + 10, C["orange"], 2)
+
+
+def _equipe(D, o):
+    """Trois savants en blouse blanche (silhouettes neutres, années 1950)."""
+    for cx, cy, s in ((24, 46, 0.62), (76, 46, 0.62), (50, 40, 0.7)):
+        D.ell(cx - 14 * s / 0.7, cy - 30 * s / 0.7, cx + 14 * s / 0.7, cy - 2 * s / 0.7, C["gris"])
+        D.poly([(cx - 26 * s / 0.7, 96), (cx - 22 * s / 0.7, cy + 8), (cx + 22 * s / 0.7, cy + 8), (cx + 26 * s / 0.7, 96)], W_)
+        D.line([(cx, cy + 8), (cx, 96)], C["gris"], 1.6)
+
+
+def _patte(D, o):
+    """Empreinte de patte de panda (noire)."""
+    D.ell(26, 42, 74, 90, (35, 35, 40), False)
+    for x, y in ((20, 32), (38, 16), (62, 16), (80, 32)):
+        D.ell(x - 9, y - 9, x + 9, y + 9, (35, 35, 40), False)
+
+
+def _camembert(D, o):
+    """Camembert : part pct (0..100) en orange, reste en gris."""
+    p = o.get("pct", 68)
+    D.ell(6, 6, 94, 94, (210, 214, 222))
+    D.d.pieslice(D.p(6, 6, 94, 94), -90, -90 + 360 * p / 100, fill=C["orange"], outline=N, width=D.lw)
+    D.ell(6, 6, 94, 94, None)
+
+
+DESSINS.update(batiment_brique=_batiment_brique, reacteur=_reacteur, ampoules=_ampoules, interrupteur=_interrupteur,
+               noyau=_noyau, generateur=_generateur, centrale=_centrale, mur_craie=_mur_craie, craie=_craie,
+               combustible=_combustible, equipe=_equipe, patte=_patte, camembert=_camembert)
+NOMS = sorted(DESSINS)

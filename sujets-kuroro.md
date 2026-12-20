@@ -49,3 +49,4 @@
 - 2026-12-18 actu : UMP-DLA-1, galaxie presque pure trouvée par hasard devant un quasar, carbone 11 000 fois plus rare que dans le Soleil, moins de 10 000 étoiles (Nature, MPIA, 16/12/2026)
 - 2026-12-19 histoire : Dickens publie Un chant de Noël à Londres, 6 000 exemplaires vendus avant le 24 décembre, écrit en 6 semaines (19 décembre 1843)
 - 2026-12-19 actu : départ des jumelles pandas Huanlili et Yuandudu de Beauval vers la Chine, plus aucun panda en France pour la première fois depuis 2012, nouveau couple attendu en janvier 2027 (17/12/2026)
+- 2026-12-20 histoire : EBR-I dans le désert de l'Idaho, 4 ampoules allumées par la première électricité nucléaire utile, surgénération prouvée en 1953 (20 décembre 1951)
