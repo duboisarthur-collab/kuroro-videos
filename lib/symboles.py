@@ -4312,3 +4312,156 @@ DESSINS.update(batiment_brique=_batiment_brique, reacteur=_reacteur, ampoules=_a
                noyau=_noyau, generateur=_generateur, centrale=_centrale, mur_craie=_mur_craie, craie=_craie,
                combustible=_combustible, equipe=_equipe, patte=_patte, camembert=_camembert)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-20 (actu fourmis légionnaires qui soignent leurs blessées) ----------
+FOURMI = (150, 72, 38)
+
+
+def _fourmi_corps(D, dx=0, dy=0, s=1.0, c=FOURMI, blessee=False, replie=False, soldat=False, leche=False):
+    """Fourmi de profil tournée vers la droite, dans la boîte (dx, dy) à l'échelle s."""
+    P = lambda x, y: (dx + x * s, dy + y * s)
+    f = tuple(max(0, v - 40) for v in c)
+    w = 3.0 * s
+    # pattes (3 paires vues de profil)
+    for x0, x1 in ((44, 34), (52, 54), (58, 72)):
+        D.line([P(x0, 54), P((x0 + x1) / 2, 64), P(x1, 76)], N, w)
+    if replie:   # abdomen replié sous le corps (signal d'alerte)
+        D.ell(*P(26, 50), *P(52, 78), c)
+    else:
+        D.ell(*P(6, 36), *P(44, 64), c)
+        D.arc((*P(14, 40), *P(36, 60)), 200, 260, (255, 255, 255, 130), 2 * s)
+    D.ell(*P(40, 42), *P(48, 52), c)          # pétiole
+    D.ell(*P(46, 38), *P(64, 58), c)          # thorax
+    D.ell(*P(62, 30), *P(86, 54), c)          # tête
+    D.ell(*P(76, 36), *P(80, 40), N, False)   # oeil
+    D.line([P(70, 32), P(74, 16), P(86, 10)], N, w * 0.8)  # antenne
+    D.line([P(76, 32), P(84, 20), P(96, 18)], N, w * 0.8)
+    if soldat:
+        D.line([P(84, 46), P(96, 42), P(98, 52), P(92, 56)], N, w * 1.3)
+    else:
+        D.line([P(84, 48), P(94, 50), P(92, 56)], N, w)
+    if replie:   # mâchoires grandes ouvertes
+        D.line([P(84, 40), P(96, 30)], N, w); D.line([P(84, 50), P(97, 60)], N, w)
+    if blessee:
+        bx, by = (30, 58) if replie else (14, 42)
+        D.ell(*P(bx, by), *P(bx + 14, by + 12), (220, 40, 50), False)
+        D.line([P(bx + 2, by + 2), P(bx + 12, by + 10)], (255, 235, 235), 1.6 * s)
+    if leche:
+        D.line([P(92, 52), P(99, 56)], (240, 120, 150), 2.4 * s)
+
+
+def _fourmi(D, o):
+    """Fourmi légionnaire originale de profil (brun-rouge). blessee=True : plaie
+    rouge sur l'abdomen. replie=True : abdomen replié dessous, mâchoires ouvertes
+    (signal). soldat=True : grandes mâchoires en crochet. couleur : teinte."""
+    _fourmi_corps(D, 0, 10, 1.0, o.get("couleur", FOURMI), o.get("blessee"), o.get("replie"), o.get("soldat"))
+
+
+def _soin(D, o):
+    """Deux fourmis : la blessée (plaie rouge) et une petite soigneuse qui lèche
+    la plaie, petit coeur au-dessus."""
+    _fourmi_corps(D, 34, 34, 0.66, FOURMI, blessee=True)
+    _fourmi_corps(D, 6, 48, 0.42, (185, 105, 60), leche=True)
+    D.poly([(40, 22), (44, 16), (50, 18), (50, 24), (40, 34), (30, 24), (30, 18), (36, 16)], (235, 72, 110))
+
+
+def _colonne(D, o):
+    """Colonne de fourmis en marche sur une branche (raid)."""
+    D.line([(2, 80), (98, 70)], (120, 85, 55), 8)
+    for i, x in enumerate((-6, 16, 38, 60)):
+        _fourmi_corps(D, x, 30 + i * -2.5, 0.36 + 0.0 * i, FOURMI, soldat=(i == 2))
+    for i, x in enumerate((4, 28, 50, 72)):
+        _fourmi_corps(D, x, 52 - i * 2.5, 0.3, (175, 95, 50))
+
+
+def _colonie(D, o):
+    """Grosse masse ronde de fourmis (bivouac, nid vivant fait de leurs corps)."""
+    import random as _r
+    g = _r.Random(o.get("graine", 3))
+    D.ell(8, 14, 92, 94, (120, 60, 30))
+    for _ in range(70):
+        x, y = g.uniform(16, 82), g.uniform(22, 86)
+        if (x - 50) ** 2 / 40 ** 2 + (y - 54) ** 2 / 38 ** 2 < 1:
+            D.ell(x - 4, y - 2.4, x + 4, y + 2.4, (180, 95, 50), False)
+            D.ell(x + 3, y - 1.6, x + 6, y + 1.6, (60, 30, 15), False)
+    D.ell(8, 14, 92, 94, None)
+
+
+def _microbe(D, o):
+    """Microbe vert générique avec petits poils, yeux méchants."""
+    c = o.get("couleur", (120, 200, 90))
+    for a in range(0, 360, 30):
+        r = math.radians(a)
+        D.line([(50 + 30 * math.cos(r), 50 + 30 * math.sin(r)), (50 + 42 * math.cos(r), 50 + 42 * math.sin(r))], N, 3)
+    D.ell(18, 18, 82, 82, c)
+    D.ell(32, 36, 44, 48, W_); D.ell(56, 36, 68, 48, W_)
+    D.ell(36, 40, 42, 46, N, False); D.ell(60, 40, 66, 46, N, False)
+    D.line([(30, 32), (44, 38)], N, 3); D.line([(70, 32), (56, 38)], N, 3)
+    D.arc((36, 54, 64, 72), 200, 340, N, 3)
+    if o.get("barre"):
+        D.line([(10, 10), (90, 90)], C["rouge"], 8); D.line([(90, 10), (10, 90)], C["rouge"], 8)
+
+
+def _goutte_soin(D, o):
+    """Gouttelette de produit qui tue les microbes, avec une croix de soin."""
+    D.poly([(50, 6), (74, 46), (78, 62), (70, 80), (50, 90), (30, 80), (22, 62), (26, 46)], (120, 200, 240))
+    D.rect(42, 50, 58, 78, W_, 2, False); D.rect(36, 56, 64, 72, W_, 2, False)
+    D.rect(44, 52, 56, 76, C["rouge"], 1, False); D.rect(38, 58, 62, 70, C["rouge"], 1, False)
+
+
+def _jungle(D, o):
+    """Forêt tropicale : grands arbres ronds, palmier, lianes, fleur."""
+    D.rect(4, 70, 96, 96, (70, 140, 70), 4)
+    for x, y, r, c in ((22, 34, 20, (40, 130, 70)), (74, 30, 22, (30, 115, 60)), (50, 22, 18, (60, 160, 80))):
+        D.rect(x - 4, y + 10, x + 4, 84, (120, 80, 50), 2)
+        D.ell(x - r, y - r, x + r, y + r, c)
+    D.line([(36, 38), (40, 60), (34, 74)], (40, 110, 50), 2.6); D.line([(62, 40), (60, 58)], (40, 110, 50), 2.6)
+    for x in (12, 86):
+        D.poly([(x - 8, 84), (x, 66), (x + 8, 84)], (90, 185, 95))
+    D.ell(44, 74, 54, 84, C["rose"]); D.ell(47, 77, 51, 81, C["jaune"], False)
+
+
+def _drapeau_costa_rica(D, o):
+    """Drapeau rayé bleu, blanc, rouge, blanc, bleu (sans armoiries)."""
+    D.line([(12, 10), (12, 94)], N, 4)
+    bandes = [((0, 40, 140), 0, 1), (W_, 1, 2), ((215, 30, 50), 2, 4), (W_, 4, 5), ((0, 40, 140), 5, 6)]
+    for col, a, b in bandes:
+        D.rect(14, 14 + a * 8.5, 90, 14 + b * 8.5, col, 0, False)
+    D.rect(14, 14, 90, 65, None, 2)
+
+
+def _carte_costa_rica(D, o):
+    """Amérique centrale simplifiée, le Costa Rica en orange avec un point."""
+    D.rect(4, 4, 96, 96, (170, 215, 245), 6)
+    D.poly([(4, 10), (40, 18), (46, 34), (34, 40), (22, 34), (4, 30)], (200, 220, 170))   # Mexique
+    D.poly([(34, 40), (46, 34), (56, 44), (62, 54), (54, 58), (44, 52)], (200, 220, 170))  # Am. centrale
+    D.poly([(54, 58), (62, 54), (70, 62), (66, 70), (58, 66)], C["orange"])                # Costa Rica
+    D.poly([(66, 70), (70, 62), (84, 66), (90, 74), (80, 78)], (200, 220, 170))             # Panama
+    D.poly([(80, 78), (90, 74), (96, 80), (96, 96), (78, 96)], (200, 220, 170))             # Am. du Sud
+    D.ell(60, 58, 66, 64, C["rouge"])
+
+
+def _sablier_12h(D, o):
+    """Horloge avec deux tours de cadran (12 heures) et un petit soleil/lune."""
+    D.ell(10, 10, 90, 90, W_)
+    for a in range(0, 360, 30):
+        r = math.radians(a)
+        D.line([(50 + 34 * math.cos(r), 50 + 34 * math.sin(r)), (50 + 38 * math.cos(r), 50 + 38 * math.sin(r))], N, 2.6)
+    D.d.pieslice(D.p(18, 18, 82, 82), -90, 270, fill=(255, 200, 120, 160))
+    D.line([(50, 50), (50, 22)], N, 4); D.line([(50, 50), (68, 50)], N, 4)
+    D.ell(46, 46, 54, 54, N, False)
+
+
+def _graphe_croissance(D, o):
+    """Deux barres de croissance : avec soins (grande, verte) et sans soins
+    (32 % plus basse, grise), sur la même base."""
+    D.line([(10, 90), (92, 90)], N, 3)
+    D.rect(18, 20, 44, 90, C["vert"], 2)
+    D.rect(56, 20 + 70 * 0.32, 82, 90, C["gris"], 2)
+
+
+DESSINS.update(fourmi=_fourmi, soin=_soin, colonne=_colonne, colonie=_colonie, microbe=_microbe,
+               goutte_soin=_goutte_soin, jungle=_jungle, drapeau_costa_rica=_drapeau_costa_rica,
+               carte_costa_rica=_carte_costa_rica, horloge_12h=_sablier_12h, graphe_croissance=_graphe_croissance)
+NOMS = sorted(DESSINS)
