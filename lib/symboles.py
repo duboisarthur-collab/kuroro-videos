@@ -4465,3 +4465,162 @@ DESSINS.update(fourmi=_fourmi, soin=_soin, colonne=_colonne, colonie=_colonie, m
                goutte_soin=_goutte_soin, jungle=_jungle, drapeau_costa_rica=_drapeau_costa_rica,
                carte_costa_rica=_carte_costa_rica, horloge_12h=_sablier_12h, graphe_croissance=_graphe_croissance)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 21/12 (premier match de basket, 1891) ----------
+OSIER = (205, 150, 85)
+
+
+def _ballon_rond(D, cx, cy, r):
+    """Ballon de basket orange avec ses lignes noires (dessin générique)."""
+    D.ell(cx - r, cy - r, cx + r, cy + r, (240, 120, 40))
+    D.line([(cx - r, cy), (cx + r, cy)], N, 2.6)
+    D.line([(cx, cy - r), (cx, cy + r)], N, 2.6)
+    D.arc((cx - r * 1.5, cy - r * 0.95, cx - r * 0.35, cy + r * 0.95), -55, 55, N, 2.6)
+    D.arc((cx + r * 0.35, cy - r * 0.95, cx + r * 1.5, cy + r * 0.95), 125, 235, N, 2.6)
+
+
+def _ballon_basket(D, o):
+    """Ballon de basket orange moderne."""
+    _ballon_rond(D, 50, 50, 40)
+
+
+def _ballon_foot(D, o):
+    """Ballon de foot ancien en cuir brun, panneaux et lacet."""
+    D.ell(10, 10, 90, 90, (175, 115, 60))
+    D.arc((10, 30, 90, 110), 200, 340, (110, 70, 35), 2.6)
+    D.arc((10, -10, 90, 70), 20, 160, (110, 70, 35), 2.6)
+    D.line([(50, 12), (50, 88)], (110, 70, 35), 2.6)
+    for y in (36, 44, 52, 60):
+        D.line([(44, y), (56, y + 4)], (240, 225, 190), 2.2)
+        D.line([(56, y), (44, y + 4)], (240, 225, 190), 2.2)
+    D.ell(10, 10, 90, 90, None)
+
+
+def _peche(D, o):
+    """Une pêche (fruit) avec sa feuille."""
+    D.ell(16, 24, 84, 90, (255, 170, 110))
+    D.d.pieslice(D.p(16, 24, 84, 90), 200, 320, fill=(240, 110, 90))
+    D.arc((40, 26, 70, 90), 100, 200, (220, 100, 80), 2.6)
+    D.ell(16, 24, 84, 90, None)
+    D.line([(50, 26), (52, 12)], (120, 80, 50), 4)
+    D.poly([(52, 16), (74, 6), (80, 16), (62, 24)], C["vert"])
+
+
+def _panier_peche(D, o):
+    """Panier à pêches en osier (fond fermé). ballon=True : un ballon dedans.
+    bambou=True : des tiges de bambou dedans. peches=True : des pêches."""
+    if o.get("ballon"):
+        _ballon_rond(D, 50, 36, 22)
+    if o.get("bambou"):
+        for x, a in ((36, -6), (50, 0), (64, 6)):
+            D.rect(x - 4 + a, 4, x + 4 + a, 50, (122, 190, 80), 2)
+            D.line([(x - 4 + a, 20), (x + 4 + a, 20)], N, 2)
+    if o.get("peches"):
+        for x in (34, 52, 68):
+            D.ell(x - 12, 30, x + 12, 54, (255, 160, 100))
+    D.poly([(12, 40), (88, 40), (78, 92), (22, 92)], OSIER)
+    for i in range(1, 6):
+        y = 40 + i * 9
+        D.line([(12 + i * 1.8, y), (88 - i * 1.8, y)], (150, 100, 50), 2)
+    for x in (26, 38, 50, 62, 74):
+        D.line([(x, 41), (x + (50 - x) * 0.2, 91)], (150, 100, 50), 2)
+    D.rect(8, 34, 92, 44, (225, 175, 110), 3)
+    D.poly([(12, 40), (88, 40), (78, 92), (22, 92)], None)
+
+
+def _panier_moderne(D, o):
+    """Panier de basket moderne : planche, cercle orange, filet ouvert."""
+    D.rect(14, 6, 86, 50, W_, 3)
+    D.rect(36, 22, 64, 44, None, 1)
+    D.rect(30, 46, 70, 52, (240, 110, 40), 2)
+    for i in range(5):
+        x = 32 + i * 9
+        D.line([(x, 52), (38 + i * 6, 88)], (120, 120, 130), 2)
+    for y, a, b in ((64, 34, 66), (76, 37, 63), (88, 38, 62)):
+        D.line([(a, y), (b, y)], (120, 120, 130), 2)
+    D.rect(46, 4, 54, 8, C["gris"], 1, False)
+
+
+def _gymnase(D, o):
+    """Gymnase de 1891 vu de face : parquet, balcon avec garde-corps, un panier
+    à pêches cloué au balcon de chaque côté, fenêtres hautes."""
+    D.rect(2, 4, 98, 96, (235, 215, 185), 3)
+    for x in (16, 42, 58, 84):
+        D.rect(x - 7, 8, x + 7, 26, (170, 210, 240), 2)
+    D.rect(2, 36, 98, 44, (150, 95, 55), 1)
+    for x in range(6, 98, 8):
+        D.line([(x, 28), (x, 36)], (120, 75, 40), 2)
+    D.line([(2, 28), (98, 28)], (120, 75, 40), 2.4)
+    D.rect(2, 76, 98, 96, (215, 165, 105), 2)
+    for x in range(10, 98, 12):
+        D.line([(x, 76), (x - 4, 96)], (180, 130, 80), 1.4)
+    for cx in (14, 86):
+        D.poly([(cx - 9, 44), (cx + 9, 44), (cx + 7, 58), (cx - 7, 58)], OSIER)
+        D.line([(cx - 8, 50), (cx + 8, 50)], (150, 100, 50), 1.6)
+    if o.get("ballon", True):
+        _ballon_rond(D, 50, 62, 6)
+
+
+def _equipe9(D, o):
+    """Neuf petits joueurs neutres (3 rangs de 3) avec maillot de couleur."""
+    c = o.get("couleur", C["rouge"])
+    for i in range(3):
+        for j in range(3):
+            x, y = 20 + j * 30, 10 + i * 30
+            D.ell(x - 6, y, x + 6, y + 12, (235, 205, 175))
+            D.poly([(x - 10, y + 26), (x - 8, y + 13), (x + 8, y + 13), (x + 10, y + 26)], c)
+
+
+def _marteau(D, o):
+    """Marteau et clou."""
+    D.poly([(30, 88), (40, 92), (66, 34), (56, 30)], (170, 115, 70))
+    D.poly([(40, 20), (82, 38), (76, 50), (34, 32)], C["gris"])
+    D.rect(14, 54, 20, 86, C["gris"], 1)
+    D.rect(8, 50, 26, 56, C["gris"], 1)
+
+
+def _regle_v(D, o):
+    """Grande règle verticale graduée avec une flèche double « 3 m »."""
+    D.rect(36, 4, 64, 96, (255, 220, 90), 3)
+    for i in range(1, 12):
+        y = 4 + i * 92 / 12
+        D.line([(36, y), (46 if i % 4 else 54, y)], N, 2)
+
+
+def _joueur(D, o):
+    """Joueur neutre vers 1890 (maillot long, pantalon), bras levés."""
+    c = o.get("couleur", C["bleu"])
+    D.line([(40, 44), (28, 14)], (235, 205, 175), 5); D.line([(60, 44), (72, 14)], (235, 205, 175), 5)
+    D.ell(38, 14, 62, 38, (235, 205, 175))
+    D.poly([(34, 40), (66, 40), (64, 70), (36, 70)], c)
+    D.rect(36, 70, 48, 96, (80, 80, 90), 2); D.rect(52, 70, 64, 96, (80, 80, 90), 2)
+
+
+def _balcon_recup(D, o):
+    """Un homme sur le balcon se penche pour récupérer le ballon dans le panier."""
+    D.rect(2, 40, 98, 52, (150, 95, 55), 2)
+    for x in range(8, 98, 10):
+        D.line([(x, 20), (x, 40)], (120, 75, 40), 2)
+    D.line([(2, 20), (98, 20)], (120, 75, 40), 3)
+    D.poly([(30, 52), (56, 52), (54, 92), (32, 92)], OSIER)
+    for y in (62, 72, 82):
+        D.line([(31, y), (55, y)], (150, 100, 50), 2)
+    _ballon_rond(D, 43, 50, 11)
+    D.ell(66, 4, 84, 22, (235, 205, 175))
+    D.poly([(62, 22), (88, 22), (90, 40), (60, 40)], (90, 100, 130))
+    D.line([(64, 28), (50, 46)], (235, 205, 175), 5)
+
+
+def _flambeau(D, o):
+    """Flambeau générique (flamme sur une poignée), sans logo."""
+    D.poly([(40, 44), (60, 44), (54, 94), (46, 94)], C["gris"])
+    D.rect(36, 38, 64, 46, (200, 170, 60), 2)
+    D.poly([(50, 4), (66, 26), (62, 38), (38, 38), (34, 26)], C["orange"])
+    D.poly([(50, 16), (58, 30), (54, 36), (46, 36), (42, 30)], C["jaune"], False)
+
+
+DESSINS.update(ballon_basket=_ballon_basket, ballon_foot=_ballon_foot, peche=_peche, panier_peche=_panier_peche,
+               panier_moderne=_panier_moderne, gymnase=_gymnase, equipe9=_equipe9, marteau=_marteau,
+               regle_v=_regle_v, joueur=_joueur, balcon_recup=_balcon_recup, flambeau=_flambeau)
+NOMS = sorted(DESSINS)

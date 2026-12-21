@@ -51,3 +51,4 @@
 - 2026-12-19 actu : départ des jumelles pandas Huanlili et Yuandudu de Beauval vers la Chine, plus aucun panda en France pour la première fois depuis 2012, nouveau couple attendu en janvier 2027 (17/12/2026)
 - 2026-12-20 histoire : EBR-I dans le désert de l'Idaho, 4 ampoules allumées par la première électricité nucléaire utile, surgénération prouvée en 1953 (20 décembre 1951)
 - 2026-12-20 actu : les fourmis légionnaires du Costa Rica soignent leurs blessées en plein raid, 1 chasseuse sur 9 blessée, croissance -32 % sans soins (PNAS 16/12/2026, université de Wurtzbourg, communiqué du 18/12)
+- 2026-12-21 histoire : premier match de basket à Springfield, James Naismith, 2 paniers à pêches à environ 3 m, 18 élèves (21 décembre 1891)
