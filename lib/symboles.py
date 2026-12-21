@@ -4624,3 +4624,160 @@ DESSINS.update(ballon_basket=_ballon_basket, ballon_foot=_ballon_foot, peche=_pe
                panier_moderne=_panier_moderne, gymnase=_gymnase, equipe9=_equipe9, marteau=_marteau,
                regle_v=_regle_v, joueur=_joueur, balcon_recup=_balcon_recup, flambeau=_flambeau)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-21 (actu solstice d'hiver) ----------
+def _globe_penche(D, x, y, r, angle=23.4, nuit="gauche", axe=True):
+    """Petite Terre penchée centrée (x, y), rayon r : océan, continents simples,
+    moitié nuit assombrie, axe incliné de `angle` degrés avec pôle Nord en haut."""
+    a = math.radians(angle)
+    D.ell(x - r, y - r, x + r, y + r, (40, 110, 215))
+    ux, uy = math.sin(a), -math.cos(a)  # direction du pôle Nord
+    # continents : deux taches qui suivent l'inclinaison
+    for (cx, cy, rr) in ((-0.25, -0.35, 0.32), (0.3, 0.25, 0.28), (-0.1, 0.45, 0.2)):
+        px = x + r * (cx * math.cos(a) - cy * math.sin(a)); py = y + r * (cx * math.sin(a) + cy * math.cos(a))
+        D.ell(px - r * rr, py - r * rr * 0.8, px + r * rr, py + r * rr * 0.8, (110, 180, 85), False)
+    # calotte nord
+    D.ell(x + ux * r * 0.78 - r * 0.28, y + uy * r * 0.78 - r * 0.2, x + ux * r * 0.78 + r * 0.28,
+          y + uy * r * 0.78 + r * 0.2, (250, 252, 255), False)
+    if nuit:
+        ov = Image.new("RGBA", D.im.size, (0, 0, 0, 0)); dd = ImageDraw.Draw(ov)
+        box = D.p(x - r, y - r, x + r, y + r)
+        if nuit == "gauche":
+            dd.pieslice(box, 90, 270, fill=(10, 15, 50, 150))
+        else:
+            dd.pieslice(box, 270, 450, fill=(10, 15, 50, 150))
+        D.im.alpha_composite(ov)
+    # équateur
+    D.line([(x - r * math.cos(a), y - r * math.sin(a)), (x + r * math.cos(a), y + r * math.sin(a))],
+           (255, 220, 120), 1.6)
+    D.ell(x - r, y - r, x + r, y + r, None)
+    if axe:
+        D.line([(x - ux * r * 1.35, y - uy * r * 1.35), (x + ux * r * 1.35, y + uy * r * 1.35)], N, 2.6)
+        D.ell(x + ux * r * 1.35 - 1.8, y + uy * r * 1.35 - 1.8, x + ux * r * 1.35 + 1.8, y + uy * r * 1.35 + 1.8,
+              C["rouge"], False)
+
+
+def _terre_penchee(D, o):
+    """Grande Terre penchée (axe incliné d'environ 23,4°), verticale en pointillés,
+    arc de l'angle en orange. soleil=True ajoute des rayons venant de gauche et
+    la moitié droite dans la nuit : le pôle Nord (penché à droite) est loin du Soleil, c'est décembre."""
+    soleil = o.get("soleil", False)
+    _globe_penche(D, 50, 54, 32, 23.4, "droite" if soleil else None, True)
+    for yy in range(8, 96, 7):
+        D.line([(50, yy), (50, yy + 3.5)], (90, 90, 100), 1.6)
+    D.arc((38, 6, 62, 30), 270, 293, C["orange"], 3.5)
+    D.text(50, 6, "N", 9, C["rouge"])
+    if soleil:
+        for yy in (30, 44, 58, 72):
+            D.line([(2, yy), (12, yy)], C["jaune"], 3)
+            D.poly([(14, yy), (10, yy - 2.5), (10, yy + 2.5)], C["jaune"], False)
+
+
+def _orbite_saisons(D, o):
+    """Soleil au centre, orbite vue de biais, Terre penchée à gauche (décembre :
+    pôle Nord tourné loin du Soleil) et à droite (juin). Le même axe garde sa direction."""
+    D.rect(2, 2, 98, 98, (20, 24, 52), 8)
+    D.d.ellipse(D.p(10, 34, 90, 70), outline=(140, 170, 230), width=max(1, int(1.6 * D.k)))
+    for i in range(8):
+        a = math.radians(45 * i)
+        D.line([(50 + 10 * math.cos(a), 52 + 10 * math.sin(a)), (50 + 15 * math.cos(a), 52 + 15 * math.sin(a))],
+               C["orange"], 2.6)
+    D.ell(41, 43, 59, 61, C["jaune"])
+    quoi = o.get("quoi", "les_deux")
+    if quoi in ("les_deux", "dec"):
+        _globe_penche(D, 14, 52, 9, -23.4, "gauche", True)
+    if quoi in ("les_deux", "juin"):
+        _globe_penche(D, 86, 52, 9, -23.4, "droite", True)
+
+
+def _soleil_bas(D, o):
+    """Paysage : horizon, chemin du Soleil dans le ciel. hiver=True : arc bas
+    (Soleil bas, jour court). ete=True ajoute l'arc haut de l'été en pointillés."""
+    D.rect(2, 2, 98, 98, (150, 205, 245), 8)
+    if o.get("ete", True):
+        for i in range(0, 180, 12):
+            D.arc((8, 14, 92, 134), 180 + i, 186 + i, (255, 255, 255), 2.4)
+    D.arc((26, 46, 74, 110), 180, 360, C["orange"], 3.2)
+    D.ell(44, 40, 56, 52, C["jaune"])
+    D.poly([(2, 76), (30, 70), (60, 74), (98, 68), (98, 98), (2, 98)], (110, 170, 90))
+    D.rect(2, 76, 98, 98, (110, 170, 90), 6, False)
+    D.line([(2, 77), (98, 77)], N, 2.4)
+
+
+def _horizon_soleil(D, o):
+    """Soleil à moitié sur l'horizon. sens='lever' (flèche vers le haut, ciel
+    orangé) ou 'coucher' (flèche vers le bas, ciel violet)."""
+    lever = o.get("sens", "lever") == "lever"
+    D.rect(2, 2, 98, 98, (255, 190, 130) if lever else (150, 110, 190), 8)
+    for i in range(8):
+        a = math.radians(180 + 22.5 * i + 11)
+        D.line([(50 + 26 * math.cos(a), 66 + 26 * math.sin(a)), (50 + 38 * math.cos(a), 66 + 38 * math.sin(a))],
+               C["jaune"], 4)
+    D.d.pieslice(D.p(30, 46, 70, 86), 180, 360, fill=C["jaune"], outline=N, width=D.lw)
+    D.rect(2, 66, 98, 98, (70, 120, 80) if lever else (60, 70, 110), 6)
+    D.line([(2, 66), (98, 66)], N, 3)
+    if lever:
+        D.line([(84, 40), (84, 16)], N, 5); D.poly([(76, 22), (84, 10), (92, 22)], C["orange"])
+    else:
+        D.line([(84, 12), (84, 36)], N, 5); D.poly([(76, 30), (84, 42), (92, 30)], C["orange"])
+
+
+def _nuit_lune(D, o):
+    """Ciel de nuit : grande Lune en croissant, étoiles, toits d'une ville endormie."""
+    import random as _r
+    g = _r.Random(3)
+    D.rect(2, 2, 98, 98, (18, 22, 60), 8)
+    for _ in range(40):
+        x, y = g.uniform(6, 94), g.uniform(6, 60)
+        s = g.choice((0.7, 1.0, 1.4)); D.ell(x - s, y - s, x + s, y + s, W_, False)
+    D.ell(54, 12, 84, 42, (245, 238, 200), False)
+    D.ell(46, 8, 76, 38, (18, 22, 60), False)
+    for x0, x1, h in ((2, 22, 70), (20, 40, 62), (38, 60, 74), (58, 78, 66), (76, 98, 72)):
+        D.rect(x0, h, x1, 98, (40, 45, 80), 2, False)
+        D.rect(x0 + 6, h + 8, x0 + 10, h + 13, (255, 220, 120), 1, False)
+
+
+def _plage(D, o):
+    """Été en plein décembre : sable, mer, parasol, Soleil haut."""
+    D.rect(2, 2, 98, 98, (130, 205, 250), 8)
+    D.ell(64, 8, 86, 30, C["jaune"])
+    D.rect(2, 52, 98, 70, (50, 140, 220), 2, False)
+    D.poly([(2, 66), (98, 60), (98, 98), (2, 98)], (245, 215, 140))
+    D.line([(32, 36), (40, 90)], N, 3)
+    D.d.pieslice(D.p(10, 22, 56, 56), 180, 360, fill=C["rouge"], outline=N, width=D.lw)
+    D.d.pieslice(D.p(22, 22, 44, 56), 180, 360, fill=W_, outline=N, width=D.lw)
+
+
+def _distance_soleil(D, o):
+    """Soleil à gauche, petite Terre à droite, flèche double entre les deux."""
+    D.rect(2, 2, 98, 98, (20, 24, 52), 8)
+    D.ell(8, 30, 44, 66, C["jaune"])
+    D.ell(78, 42, 92, 56, (40, 110, 215))
+    D.line([(50, 49), (72, 49)], C["orange"], 3.5)
+    D.poly([(48, 49), (54, 44), (54, 54)], C["orange"], False); D.poly([(74, 49), (68, 44), (68, 54)], C["orange"], False)
+
+
+def _sol_latin(D, o):
+    """Parchemin avec « SOL » et « STITIUM » (latin) et un petit Soleil."""
+    D.rect(10, 12, 90, 88, C["beige"], 4)
+    D.ell(4, 6, 20, 22, C["beige"]); D.ell(80, 78, 96, 94, C["beige"])
+    D.text(50, 40, "SOL", 20, (150, 80, 20))
+    D.text(50, 66, "STITIUM", 14, (150, 80, 20))
+
+
+def _jour_nuit_barre(D, o):
+    """Bande de 24 h : partie jour (jaune, Soleil) et nuit (bleu nuit, Lune).
+    jour = fraction de jour (0..1)."""
+    j = float(o.get("jour", 8.23 / 24))
+    D.rect(4, 34, 96, 66, (30, 35, 90), 6)
+    x0 = 4 + (92 * (1 - j)) / 2
+    D.rect(x0, 34, x0 + 92 * j, 66, C["jaune"], 2)
+    D.ell(x0 + 92 * j / 2 - 7, 43, x0 + 92 * j / 2 + 7, 57, C["orange"])
+    D.ell(10, 42, 22, 56, (245, 238, 200), False); D.ell(7, 40, 19, 54, (30, 35, 90), False)
+
+
+DESSINS.update(terre_penchee=_terre_penchee, orbite_saisons=_orbite_saisons, soleil_bas=_soleil_bas,
+               horizon_soleil=_horizon_soleil, nuit_lune=_nuit_lune, plage=_plage,
+               distance_soleil=_distance_soleil, sol_latin=_sol_latin, jour_nuit_barre=_jour_nuit_barre)
+NOMS = sorted(DESSINS)

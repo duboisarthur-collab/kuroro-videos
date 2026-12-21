@@ -52,3 +52,4 @@
 - 2026-12-20 histoire : EBR-I dans le désert de l'Idaho, 4 ampoules allumées par la première électricité nucléaire utile, surgénération prouvée en 1953 (20 décembre 1951)
 - 2026-12-20 actu : les fourmis légionnaires du Costa Rica soignent leurs blessées en plein raid, 1 chasseuse sur 9 blessée, croissance -32 % sans soins (PNAS 16/12/2026, université de Wurtzbourg, communiqué du 18/12)
 - 2026-12-21 histoire : premier match de basket à Springfield, James Naismith, 2 paniers à pêches à environ 3 m, 18 élèves (21 décembre 1891)
+- 2026-12-21 actu : solstice d'hiver le 21/12/2026 à 21 h 50 (Paris), 8 h 14 de jour à Paris contre 16 h 10 en juin, axe de la Terre penché de 23,4°, périhélie le 3/1/2027 à 147 millions de km
