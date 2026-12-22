@@ -54,3 +54,4 @@
 - 2026-12-21 histoire : premier match de basket à Springfield, James Naismith, 2 paniers à pêches à environ 3 m, 18 élèves (21 décembre 1891)
 - 2026-12-21 actu : solstice d'hiver le 21/12/2026 à 21 h 50 (Paris), 8 h 14 de jour à Paris contre 16 h 10 en juin, axe de la Terre penché de 23,4°, périhélie le 3/1/2027 à 147 millions de km
 - 2026-12-22 histoire : découverte du cœlacanthe vivant à East London par Marjorie Courtenay-Latimer, poisson cru disparu depuis 65 millions d'années, 1,5 m (22 décembre 1938)
+- 2026-12-22 actu : Haumea, planète naine en ballon de rugby, noyau de roche sous environ 160 km de glace, révélé par 20 ans de Hubble via ses 2 lunes (ApJ Letters, Nasa, 21/12/2026)

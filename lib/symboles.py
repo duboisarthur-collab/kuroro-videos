@@ -4947,3 +4947,138 @@ DESSINS.update(coelacanthe=_coelacanthe, tas_poissons=_tas_poissons, chalutier=_
                taxi_ancien=_taxi_ancien, dame=_dame, musee=_musee, danger=_danger, gateau=_gateau,
                filet=_filet, empreinte=_empreinte)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-22 (actu Haumea, planète naine) ----------
+GLACE = (232, 240, 250)
+ROCHE = (150, 105, 75)
+
+
+def _haumea(D, o):
+    """Planète naine allongée comme un ballon de rugby, couverte de glace.
+    anneau=True : fin anneau autour. coupe=True : moitié droite ouverte, noyau de
+    roche au centre sous une couche de glace. ocean=True (avec coupe) : fine
+    couche d'eau bleue entre roche et glace."""
+    if o.get("anneau"):
+        D.arc((2, 34, 98, 66), 180, 360, (120, 130, 150), 2.4)
+    D.ell(8, 30, 92, 70, GLACE)
+    for x, y, r in ((26, 42, 4), (40, 58, 3), (70, 40, 3)):
+        D.ell(x - r, y - r, x + r, y + r, (205, 218, 235), True, max(1, int(1.4 * D.k)))
+    if o.get("coupe"):
+        D.d.pieslice(D.p(8, 30, 92, 70), -90, 90, fill=(170, 205, 240), outline=N, width=D.lw)
+        if o.get("ocean"):
+            D.d.pieslice(D.p(24, 37, 76, 63), -90, 90, fill=(60, 130, 230), outline=N, width=D.lw)
+        D.d.pieslice(D.p(28, 39, 72, 61), -90, 90, fill=ROCHE, outline=N, width=D.lw)
+        D.d.chord(D.p(28, 39, 72, 61), 90, 270, fill=ROCHE, outline=N, width=D.lw)
+        for x, y in ((40, 47), (56, 52), (48, 56), (62, 45)):
+            D.ell(x - 2, y - 2, x + 2, y + 2, (110, 75, 50), False)
+        D.line([(50, 30), (50, 70)], N, 3)
+    if o.get("anneau"):
+        D.arc((2, 34, 98, 66), 0, 180, (120, 130, 150), 2.4)
+        D.arc((2, 34, 98, 66), 0, 180, N, 1.0)
+
+
+def _ballon_rugby(D, o):
+    D.ell(6, 26, 94, 74, (170, 100, 55))
+    D.arc((20, 30, 80, 70), 200, 340, (120, 65, 35), 2)
+    D.line([(36, 40), (64, 40)], W_, 3)
+    for x in (40, 46, 52, 58):
+        D.line([(x, 36), (x, 44)], W_, 2.5)
+
+
+def _neptune(D, o):
+    D.ell(10, 10, 90, 90, (70, 110, 225))
+    D.arc((14, 30, 86, 46), 10, 170, (120, 160, 240), 3)
+    D.arc((14, 52, 86, 70), 190, 350, (45, 80, 190), 3)
+    D.ell(56, 40, 70, 50, (40, 70, 170), False)
+    D.ell(10, 10, 90, 90, None)
+
+
+def _pluton(D, o):
+    D.ell(10, 10, 90, 90, (215, 185, 150))
+    D.poly([(46, 48), (54, 40), (66, 42), (68, 56), (56, 72), (44, 60)], (245, 235, 220), False)
+    for x, y, r in ((26, 34, 5), (30, 64, 4), (72, 30, 3)):
+        D.ell(x - r, y - r, x + r, y + r, (175, 140, 110), False)
+    D.ell(10, 10, 90, 90, None)
+
+
+def _lunes_haumea(D, o):
+    """Haumea au centre, deux orbites en pointillés et deux petites lunes."""
+    import math as _m
+    for (rx, ry, ang, coul) in ((44, 30, 200, (210, 210, 220)), (30, 16, 330, (190, 190, 200))):
+        for i in range(0, 360, 14):
+            a0, a1 = _m.radians(i), _m.radians(i + 7)
+            D.line([(50 + rx * _m.cos(a0), 50 + ry * _m.sin(a0)), (50 + rx * _m.cos(a1), 50 + ry * _m.sin(a1))],
+                   (90, 100, 130), 2)
+        x, y = 50 + rx * _m.cos(_m.radians(ang)), 50 + ry * _m.sin(_m.radians(ang))
+        r = 6 if rx > 40 else 4.5
+        D.ell(x - r, y - r, x + r, y + r, coul)
+    D.ell(36, 43, 64, 57, GLACE)
+
+
+def _loin_neptune(D, o):
+    """Soleil à gauche, petites planètes, Neptune, puis Haumea très loin à droite."""
+    D.ell(-30, 20, 14, 80, C["jaune"])
+    for x, r, c in ((24, 2.5, (200, 120, 80)), (31, 3, (90, 150, 230)), (40, 6, (220, 180, 120)), (52, 5, (130, 200, 230))):
+        D.ell(x - r, 50 - r, x + r, 50 + r, c, True, max(1, int(1.4 * D.k)))
+    D.ell(60, 44, 72, 56, (70, 110, 225))
+    for x in range(74, 86, 4):
+        D.line([(x, 50), (x + 2, 50)], N, 2)
+    D.ell(86, 46, 98, 54, GLACE)
+
+
+def _coupe_glace(D, o):
+    """Tranche : glace en haut (épaisse, flèche double), roche en bas."""
+    D.rect(8, 10, 92, 58, (190, 220, 245), 3)
+    for x in (20, 44, 70):
+        D.line([(x, 18), (x + 8, 28)], W_, 2.5)
+    D.rect(8, 58, 92, 92, ROCHE, 3)
+    for x, y in ((22, 70), (46, 80), (70, 68), (82, 84)):
+        D.ell(x - 3, y - 3, x + 3, y + 3, (110, 75, 50), False)
+    D.line([(50, 14), (50, 54)], C["orange"], 4)
+    D.poly([(44, 20), (50, 12), (56, 20)], C["orange"], False)
+    D.poly([(44, 48), (50, 56), (56, 48)], C["orange"], False)
+
+
+def _ocean_cache(D, o):
+    """Tranche : glace en haut, océan bleu avec vagues, roche en bas."""
+    D.rect(8, 8, 92, 36, (200, 228, 248), 3)
+    D.rect(8, 36, 92, 66, (60, 130, 230), 0)
+    for y in (46, 56):
+        D.d.line([(x * D.k, (y + (2 if (x // 8) % 2 else -2)) * D.k) for x in range(10, 92, 4)],
+                 fill=(150, 200, 250), width=int(2.4 * D.k), joint="curve")
+    D.rect(8, 66, 92, 92, ROCHE, 3)
+    D.rect(8, 8, 92, 92, None, 3)
+
+
+def _mondes_glaces(D, o):
+    """Trois petits mondes glacés avec un océan bleu à l'intérieur."""
+    for cx, cy, r in ((24, 34, 16), (72, 30, 14), (48, 72, 18)):
+        D.ell(cx - r, cy - r, cx + r, cy + r, GLACE)
+        D.ell(cx - r * 0.65, cy - r * 0.65, cx + r * 0.65, cy + r * 0.65, (60, 130, 230))
+        D.ell(cx - r * 0.38, cy - r * 0.38, cx + r * 0.38, cy + r * 0.38, ROCHE)
+
+
+def _pluton_charon(D, o):
+    """Pluton et son orbite ronde avec Charon."""
+    import math as _m
+    for i in range(0, 360, 12):
+        a0, a1 = _m.radians(i), _m.radians(i + 6)
+        D.line([(50 + 40 * _m.cos(a0), 50 + 40 * _m.sin(a0)), (50 + 40 * _m.cos(a1), 50 + 40 * _m.sin(a1))],
+               (90, 100, 130), 2)
+    _pl = (215, 185, 150)
+    D.ell(32, 32, 68, 68, _pl)
+    D.poly([(48, 50), (52, 44), (60, 46), (60, 54), (54, 62), (48, 56)], (245, 235, 220), False)
+    D.ell(78, 34, 96, 52, (175, 170, 170))
+
+
+def _cible_ronde(D, o):
+    """Cercle parfait avec une coche : une orbite toute ronde."""
+    D.ell(12, 12, 88, 88, None, True, int(5 * D.k))
+    D.ell(46, 46, 54, 54, N)
+
+
+DESSINS.update(haumea=_haumea, ballon_rugby=_ballon_rugby, neptune=_neptune, pluton=_pluton,
+               lunes_haumea=_lunes_haumea, loin_neptune=_loin_neptune, coupe_glace=_coupe_glace,
+               ocean_cache=_ocean_cache, mondes_glaces=_mondes_glaces, pluton_charon=_pluton_charon, cible_ronde=_cible_ronde)
+NOMS = sorted(DESSINS)
