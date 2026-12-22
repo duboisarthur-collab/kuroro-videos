@@ -3615,6 +3615,10 @@ def _carte_afrique(D, o):
     if o.get("est", True):
         D.poly([(66, 30), (84, 32), (94, 36), (82, 48), (74, 58), (64, 54), (62, 40)], C["orange"])
     D.poly([(80, 70), (86, 66), (86, 78), (80, 82)], (240, 215, 160))
+    for pt in ([o["point"]] if o.get("point") else []) + list(o.get("points", ())):
+        # point orange (x, y sur la grille 100) : East London vers (58, 90), Comores vers (77, 66)
+        x, y = pt
+        D.ell(x - 5, y - 5, x + 5, y + 5, C["orange"])
 
 
 def _goutte_humide(D, o):
@@ -4780,4 +4784,166 @@ def _jour_nuit_barre(D, o):
 DESSINS.update(terre_penchee=_terre_penchee, orbite_saisons=_orbite_saisons, soleil_bas=_soleil_bas,
                horizon_soleil=_horizon_soleil, nuit_lune=_nuit_lune, plage=_plage,
                distance_soleil=_distance_soleil, sol_latin=_sol_latin, jour_nuit_barre=_jour_nuit_barre)
+NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-22 (cœlacanthe, poisson « fossile vivant », 1938) ----------
+def _nageoire_lobe(D, x, y, dx, dy, c, c2):
+    """Nageoire charnue « en patte » : un lobe (moignon) puis un éventail."""
+    import math as _m
+    L = _m.hypot(dx, dy); ux, uy = dx / L, dy / L; nx, ny = -uy, ux
+    bx, by = x + dx * 0.55, y + dy * 0.55
+    D.poly([(x + nx * 4, y + ny * 4), (bx + nx * 3, by + ny * 3), (bx - nx * 3, by - ny * 3), (x - nx * 4, y - ny * 4)], c)
+    ex, ey = x + dx, y + dy
+    D.poly([(bx + nx * 3, by + ny * 3), (ex + nx * 7, ey + ny * 7), (ex + ux * 3, ey + uy * 3),
+            (ex - nx * 7, ey - ny * 7), (bx - nx * 3, by - ny * 3)], c2)
+
+
+def _coelacanthe(D, o):
+    """Cœlacanthe de profil (tête à gauche) : corps bleu à taches blanches, grosses
+    écailles, nageoires charnues en « pattes », queue à trois lobes.
+    socle=True : poisson empaillé sur un socle de bois. fossile=True : empreinte
+    dans une dalle de pierre (gris)."""
+    fos = o.get("fossile")
+    if fos:
+        D.rect(2, 14, 98, 88, (200, 180, 150), 10)
+        for x, y in ((10, 22), (90, 80), (14, 80), (88, 22), (50, 82)):
+            D.ell(x - 3, y - 2, x + 3, y + 2, (170, 150, 120), False)
+    c = (150, 135, 110) if fos else o.get("couleur", (40, 85, 175))
+    c2 = (120, 105, 85) if fos else (30, 60, 140)
+    oy = -6 if o.get("socle") else 0
+    # nageoires charnues (sous et sur le corps)
+    _nageoire_lobe(D, 30, 62 + oy, -4, 16, c, c2)
+    _nageoire_lobe(D, 52, 64 + oy, 2, 16, c, c2)
+    _nageoire_lobe(D, 62, 38 + oy, 4, -16, c, c2)
+    _nageoire_lobe(D, 66, 62 + oy, 6, 14, c, c2)
+    D.poly([(36, 38 + oy), (42, 24 + oy), (50, 26 + oy), (48, 38 + oy)], c2)  # 1re dorsale
+    # queue à trois lobes
+    D.poly([(76, 44 + oy), (94, 30 + oy), (90, 50 + oy), (94, 70 + oy), (76, 58 + oy)], c2)
+    D.poly([(88, 47 + oy), (99, 46 + oy), (99, 54 + oy), (88, 53 + oy)], c)
+    # corps
+    D.poly([(4, 50 + oy), (10, 40 + oy), (22, 34 + oy), (44, 32 + oy), (66, 38 + oy), (80, 46 + oy),
+            (80, 54 + oy), (66, 62 + oy), (44, 66 + oy), (22, 64 + oy), (10, 58 + oy)], c)
+    if not fos:
+        for x, y, r in ((26, 44, 2.6), (36, 54, 2.2), (46, 42, 2.8), (56, 54, 2.4), (64, 46, 2.2), (40, 60, 1.8),
+                        (72, 52, 1.8), (30, 58, 1.6), (54, 36, 1.8)):
+            D.ell(x - r, y - r + oy, x + r, y + r + oy, W_, False)
+        D.line([(20, 38 + oy), (18, 50 + oy), (21, 60 + oy)], (20, 45, 110), 2.2)  # opercule
+    else:
+        D.line([(20, 38 + oy), (18, 50 + oy), (21, 60 + oy)], (110, 95, 75), 2.2)
+        for x in (30, 40, 50, 60, 70):
+            D.line([(x, 38 + oy), (x - 2, 62 + oy)], (130, 115, 95), 1.6)
+    D.ell(9, 43 + oy, 17, 51 + oy, (250, 210, 60) if not fos else (180, 165, 140))
+    D.ell(11.5, 45.5 + oy, 15, 49 + oy, N, False)
+    D.line([(4, 52 + oy), (10, 54 + oy)], N, 2)
+    if o.get("socle"):
+        D.rect(28, 74, 72, 82, C["brun"], 2); D.rect(46, 60, 54, 74, (120, 80, 50), 1)
+        D.rect(20, 82, 80, 92, (140, 95, 60), 3)
+
+
+def _tas_poissons(D, o):
+    """Tas de poissons gris sur le pont, un poisson bleu dépasse (couleur)."""
+    D.ell(4, 56, 96, 96, (120, 90, 60))
+    gris = [(170, 180, 190), (150, 160, 175), (190, 195, 200)]
+    for i, (x, y) in enumerate(((14, 60), (40, 66), (62, 58), (24, 74), (52, 78), (72, 72))):
+        D.ell(x, y, x + 24, y + 10, gris[i % 3]); D.poly([(x + 24, y + 5), (x + 30, y), (x + 30, y + 10)], gris[i % 3])
+        D.ell(x + 3, y + 3, x + 6, y + 6, N, False)
+    c = o.get("couleur", (40, 85, 175))
+    D.poly([(20, 44), (40, 34), (66, 36), (80, 46), (66, 54), (40, 56)], c)
+    D.poly([(80, 46), (94, 36), (90, 46), (94, 56)], (30, 60, 140))
+    for x, y in ((40, 42), (54, 48), (64, 42)):
+        D.ell(x - 2, y - 2, x + 2, y + 2, W_, False)
+    D.ell(25, 41, 31, 47, (250, 210, 60))
+
+
+def _chalutier(D, o):
+    """Bateau de pêche (chalutier) des années 1930 : coque, cabine, cheminée,
+    mât avec filet, petites vagues."""
+    D.rect(2, 78, 98, 96, (70, 140, 230), 4, False)
+    D.poly([(6, 62), (94, 62), (86, 82), (14, 82)], (60, 70, 90))
+    D.rect(6, 60, 94, 66, C["rouge"], 1)
+    D.rect(20, 40, 46, 62, W_, 2); D.rect(24, 45, 31, 52, C["ciel"], 1); D.rect(35, 45, 42, 52, C["ciel"], 1)
+    D.rect(30, 26, 38, 40, (30, 30, 35), 1); D.rect(30, 26, 38, 30, C["rouge"], 1, False)
+    D.line([(68, 62), (68, 14)], N, 3.5)
+    D.line([(68, 18), (88, 40)], N, 2.5)
+    D.poly([(80, 34), (92, 40), (90, 58), (80, 56)], (200, 180, 120))
+    for i in range(4):
+        D.line([(80, 38 + i * 5), (91, 42 + i * 5)], (150, 120, 70), 1.4)
+    for x in range(6, 96, 16):
+        D.arc((x, 84, x + 16, 92), 200, 340, W_, 2)
+
+
+def _taxi_ancien(D, o):
+    """Voiture taxi des années 1930, de profil : carrosserie noire, gros
+    garde-boue, panneau TAXI sur le toit."""
+    D.rect(34, 12, 70, 25, C["jaune"], 3); D.text(52, 19.5, "TAXI", 8, N)
+    D.poly([(30, 50), (36, 28), (70, 28), (78, 50)], (40, 42, 55))
+    D.rect(39, 32, 52, 48, C["ciel"], 2); D.rect(56, 32, 70, 48, C["ciel"], 2)
+    D.rect(6, 48, 94, 70, (40, 42, 55), 8)
+    D.poly([(6, 58), (14, 50), (30, 50), (34, 62), (6, 66)], (30, 30, 40))
+    D.poly([(70, 52), (88, 50), (94, 60), (94, 66), (66, 66)], (30, 30, 40))
+    D.ell(2, 52, 10, 60, C["jaune"])
+    for cx in (22, 76):
+        D.ell(cx - 12, 60, cx + 12, 84, N); D.ell(cx - 6, 66, cx + 6, 78, (200, 200, 205))
+    D.line([(36, 58), (62, 58)], (120, 120, 130), 2)
+
+
+def _dame(D, o):
+    """Silhouette neutre de femme des années 1930 : chapeau cloche, robe, col
+    blanc. couleur = robe."""
+    c = o.get("couleur", (60, 130, 120))
+    D.poly([(22, 96), (28, 58), (38, 46), (62, 46), (72, 58), (78, 96)], c)
+    D.poly([(42, 46), (58, 46), (54, 56), (46, 56)], W_)
+    D.ell(36, 18, 64, 48, (240, 210, 180))
+    D.d.pieslice(D.p(32, 8, 68, 40), 180, 360, fill=(120, 60, 80), outline=N, width=D.lw)
+    D.rect(30, 22, 70, 27, (120, 60, 80), 2)
+
+
+def _musee(D, o):
+    """Petit musée : fronton, colonnes, panneau MUSÉE."""
+    D.poly([(6, 32), (50, 8), (94, 32)], (245, 235, 215)); D.rect(8, 32, 92, 45, (245, 235, 215), 1)
+    D.text(50, 39.5, o.get("texte", "MUSÉE"), 7, N)
+    for x in (14, 32, 60, 78):
+        D.rect(x, 46, x + 8, 82, (245, 235, 215), 1)
+    D.rect(42, 56, 58, 82, C["brun"], 2)
+    D.rect(4, 82, 96, 92, (245, 235, 215), 1)
+
+
+def _danger(D, o):
+    """Panneau triangle rouge avec point d'exclamation."""
+    D.poly([(50, 6), (96, 88), (4, 88)], C["rouge"])
+    D.poly([(50, 24), (80, 78), (20, 78)], W_, False)
+    D.rect(46, 38, 54, 62, N, 2); D.ell(45.5, 66, 54.5, 75, N, False)
+
+
+def _gateau(D, o):
+    """Gâteau d'anniversaire avec bougies et un nombre (texte)."""
+    D.rect(14, 50, 86, 90, (250, 200, 210), 6)
+    D.rect(14, 50, 86, 62, W_, 6)
+    D.rect(6, 88, 94, 94, (210, 210, 220), 2)
+    for x in (30, 50, 70):
+        D.rect(x - 3, 30, x + 3, 50, C["ciel"], 1)
+        D.poly([(x, 18), (x + 4, 26), (x, 30), (x - 4, 26)], C["orange"], False)
+    D.text(50, 76, o.get("texte", "100"), 18, (190, 40, 80))
+
+
+def _filet(D, o):
+    """Filet de pêche relevé, plein de poissons."""
+    D.line([(50, 4), (50, 20)], N, 3)
+    D.poly([(50, 20), (86, 46), (74, 90), (26, 90), (14, 46)], (230, 215, 170))
+    for i in range(6):
+        D.line([(20 + i * 12, 34 + (i % 2) * 2), (30 + i * 8, 90)], (160, 130, 80), 1.5)
+        D.line([(16, 46 + i * 8), (86, 46 + i * 8)], (160, 130, 80), 1.5)
+    for x, y in ((34, 60), (56, 70), (44, 80)):
+        D.ell(x, y, x + 18, y + 8, (170, 180, 190)); D.ell(x + 2, y + 2, x + 5, y + 5, N, False)
+
+
+def _empreinte(D, o):
+    """Dalle de pierre avec une empreinte de cœlacanthe (fossile)."""
+    _coelacanthe(D, dict(fossile=True))
+
+
+DESSINS.update(coelacanthe=_coelacanthe, tas_poissons=_tas_poissons, chalutier=_chalutier,
+               taxi_ancien=_taxi_ancien, dame=_dame, musee=_musee, danger=_danger, gateau=_gateau,
+               filet=_filet, empreinte=_empreinte)
 NOMS = sorted(DESSINS)
