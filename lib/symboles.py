@@ -5082,3 +5082,115 @@ DESSINS.update(haumea=_haumea, ballon_rugby=_ballon_rugby, neptune=_neptune, plu
                lunes_haumea=_lunes_haumea, loin_neptune=_loin_neptune, coupe_glace=_coupe_glace,
                ocean_cache=_ocean_cache, mondes_glaces=_mondes_glaces, pluton_charon=_pluton_charon, cible_ronde=_cible_ronde)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-23 (transistor, 1947) ----------
+def _tube_vide(D, o):
+    """Tube à vide (lampe radio) : ampoule de verre allongée, filament orange,
+    culot noir à broches. chaud=True ajoute des vagues de chaleur, casse=True
+    une fêlure et de la fumée."""
+    if o.get("chaud"):
+        for x in (22, 78):
+            D.line([(x, 30), (x - 4, 22), (x + 2, 14), (x - 3, 6)], C["rouge"], 3)
+    D.d.rounded_rectangle(D.p(30, 10, 70, 74), radius=18 * D.k, fill=(215, 235, 250, 255), outline=N, width=D.lw)
+    D.rect(38, 34, 62, 58, (150, 155, 165), 2)
+    D.line([(42, 46), (46, 40), (50, 52), (54, 40), (58, 46)], C["orange"] if not o.get("casse") else (120, 120, 120), 3)
+    D.line([(36, 18), (44, 14)], W_, 3)
+    D.rect(32, 72, 68, 84, N, 2)
+    for x in (38, 46, 54, 62):
+        D.line([(x, 84), (x, 94)], (120, 120, 120), 3)
+    if o.get("casse"):
+        D.line([(40, 12), (48, 24), (44, 30), (52, 40)], N, 2.5)
+        for cx, cy in ((60, 6), (68, 2)):
+            D.ell(cx - 6, cy - 4, cx + 6, cy + 6, (160, 160, 165), False)
+
+
+def _germanium(D, o):
+    """Petit bloc gris métallique avec le symbole « Ge »."""
+    D.poly([(20, 40), (50, 26), (84, 38), (84, 72), (52, 86), (20, 72)], (165, 170, 180))
+    D.poly([(20, 40), (50, 26), (84, 38), (54, 52)], (205, 210, 220))
+    D.line([(54, 52), (52, 86)], N, 3)
+    D.text(37, 64, "Ge", 18, N)
+
+
+def _transistor_1947(D, o):
+    """Premier transistor (contact à pointes) : triangle en plastique bordé
+    d'une feuille d'or, posé sur un bloc de germanium, avec un ressort."""
+    D.rect(18, 72, 82, 90, (165, 170, 180), 2)
+    D.text(50, 82, "Ge", 11, N)
+    D.line([(50, 8), (50, 18), (44, 22), (56, 26), (44, 30), (56, 34), (50, 38)], (120, 120, 120), 3)
+    D.poly([(30, 38), (70, 38), (51, 72), (49, 72)], (200, 225, 240))
+    D.line([(30, 38), (49, 72)], (240, 190, 40), 5)
+    D.line([(70, 38), (51, 72)], (240, 190, 40), 5)
+    D.line([(30, 38), (12, 30)], N, 2.5); D.line([(70, 38), (88, 30)], N, 2.5)
+    D.ell(8, 26, 16, 34, C["orange"]); D.ell(84, 26, 92, 34, C["orange"])
+
+
+def _puce(D, o):
+    """Puce électronique générique (carré noir à pattes, motif doré)."""
+    for i in range(6):
+        y = 24 + i * 10.5
+        D.line([(8, y), (20, y)], (190, 190, 195), 4); D.line([(80, y), (92, y)], (190, 190, 195), 4)
+        D.line([(y, 8), (y, 20)], (190, 190, 195), 4); D.line([(y, 80), (y, 92)], (190, 190, 195), 4)
+    D.rect(18, 18, 82, 82, (45, 48, 58), 5)
+    D.rect(32, 32, 68, 68, (230, 180, 50), 3)
+    for i in range(4):
+        D.line([(36, 38 + i * 8), (64, 38 + i * 8)], (160, 110, 20), 2)
+
+
+def _eniac(D, o):
+    """Grand ordinateur à tubes des années 1940 : armoires grises remplies
+    de petits tubes allumés, câbles."""
+    for x0 in (4, 36, 68):
+        D.rect(x0, 14, x0 + 28, 90, (150, 155, 165), 2)
+        for r in range(7):
+            for c in range(3):
+                cx, cy = x0 + 6 + c * 8, 22 + r * 9.5
+                D.ell(cx - 2.6, cy - 2.6, cx + 2.6, cy + 2.6, C["orange"] if (r + c + x0) % 3 else C["jaune"], False)
+    D.line([(18, 90), (30, 96), (52, 90), (74, 96), (86, 90)], N, 2.5)
+
+
+def _radio_poche(D, o):
+    """Petite radio de poche des années 1950 (sans marque) : boîtier coloré,
+    grille de haut-parleur, molette."""
+    D.rect(22, 10, 78, 90, o.get("couleur", C["rouge"]), 8)
+    D.ell(30, 18, 70, 58, (240, 235, 225))
+    for y in range(24, 56, 6):
+        D.line([(34, y), (66, y)], (140, 140, 145), 2)
+    D.ell(52, 64, 70, 82, (230, 190, 60))
+    D.rect(30, 66, 46, 80, W_, 2)
+    for i, (x, y) in enumerate(((84, 22), (90, 34))):
+        D.arc((x - 8 - i * 4, y - 12, x + 4, y + 12), -60, 60, N, 3)
+
+
+def _appareil_auditif(D, o):
+    """Appareil auditif simple posé contre une oreille, avec des ondes."""
+    D.ell(22, 14, 66, 86, C["beige"])
+    D.arc((32, 26, 58, 72), 200, 80, (190, 140, 110), 4)
+    D.rect(52, 30, 74, 66, (90, 140, 220), 8)
+    D.line([(63, 66), (60, 80), (48, 82)], N, 3)
+    for i in range(3):
+        D.arc((70 + i * 5, 34 - i * 5, 84 + i * 7, 62 + i * 5), -60, 60, C["orange"], 3)
+
+
+def _signal(D, o):
+    """Petite onde à gauche, flèche, grande onde à droite : un signal amplifié."""
+    import math as _m
+    D.line([(4 + i, 50 - 6 * _m.sin(i / 5)) for i in range(0, 34)], C["bleu"], 3.5)
+    D.poly([(40, 44), (52, 44), (52, 38), (62, 50), (52, 62), (52, 56), (40, 56)], C["orange"])
+    D.line([(66 + i, 50 - 30 * _m.sin(i / 5)) for i in range(0, 32)], C["rouge"], 4)
+
+
+def _nobel(D, o):
+    """Médaille d'or générique avec un ruban, sans visage ni logo."""
+    D.poly([(32, 6), (46, 6), (56, 40), (44, 44)], C["bleu"])
+    D.poly([(68, 6), (54, 6), (44, 40), (56, 44)], C["rouge"])
+    D.ell(24, 36, 76, 88, (240, 195, 50))
+    D.ell(34, 46, 66, 78, (225, 170, 30))
+    D.text(50, 62, "1956", 10, N)
+
+
+DESSINS.update(tube_vide=_tube_vide, germanium=_germanium, transistor_1947=_transistor_1947, puce=_puce,
+               eniac=_eniac, radio_poche=_radio_poche, appareil_auditif=_appareil_auditif, signal=_signal,
+               nobel=_nobel)
+NOMS = sorted(DESSINS)
