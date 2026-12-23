@@ -56,3 +56,4 @@
 - 2026-12-22 histoire : découverte du cœlacanthe vivant à East London par Marjorie Courtenay-Latimer, poisson cru disparu depuis 65 millions d'années, 1,5 m (22 décembre 1938)
 - 2026-12-22 actu : Haumea, planète naine en ballon de rugby, noyau de roche sous environ 160 km de glace, révélé par 20 ans de Hubble via ses 2 lunes (ApJ Letters, Nasa, 21/12/2026)
 - 2026-12-23 histoire : premier transistor montré aux chefs des laboratoires Bell (New Jersey) par Bardeen et Brattain, signal amplifié jusqu'à 100 fois, Nobel 1956 (23 décembre 1947)
+- 2026-12-23 actu : SpaceX rattrape pour la première fois les deux étages de Starship avec les bras de sa tour au Texas, propulseur 6 min après le décollage, vaisseau environ 22 h plus tard, 24 satellites lâchés (vol 16, 21-22/12/2026)

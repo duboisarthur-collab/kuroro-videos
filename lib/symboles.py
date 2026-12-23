@@ -5194,3 +5194,175 @@ DESSINS.update(tube_vide=_tube_vide, germanium=_germanium, transistor_1947=_tran
                eniac=_eniac, radio_poche=_radio_poche, appareil_auditif=_appareil_auditif, signal=_signal,
                nobel=_nobel)
 NOMS = sorted(DESSINS)
+
+
+# ---------- ajoutés le 2026-12-23 (actu Starship, double capture) ----------
+ACIER = (200, 206, 215)
+ACIER_F = (160, 166, 178)
+
+
+def _flamme(D, x0, x1, y, h):
+    m = (x0 + x1) / 2
+    D.poly([(x0, y), (x1, y), (m + (x1 - x0) * 0.25, y + h * 0.6), (m, y + h), (m - (x1 - x0) * 0.25, y + h * 0.6)],
+           C["orange"])
+    D.poly([(m - (x1 - x0) * 0.25, y), (m + (x1 - x0) * 0.25, y), (m, y + h * 0.65)], C["jaune"], False)
+
+
+def _vaisseau_dessin(D, cx, y0, y1, w, bouclier=True):
+    """Vaisseau inox : nez arrondi, ailerons avant et arrière, bouclier noir."""
+    x0, x1 = cx - w / 2, cx + w / 2
+    nez = y0 + (y1 - y0) * 0.22
+    D.poly([(x0, y1), (x0, nez), (cx - w * 0.3, y0 + (y1 - y0) * 0.06), (cx, y0),
+            (cx + w * 0.3, y0 + (y1 - y0) * 0.06), (x1, nez), (x1, y1)], ACIER)
+    if bouclier:
+        D.poly([(x0, y1), (x0, nez), (cx - w * 0.3, y0 + (y1 - y0) * 0.06), (cx - w * 0.12, y0 + (y1 - y0) * 0.03),
+                (cx - w * 0.12, y1)], (55, 58, 66), False)
+    D.line([(x0, nez + 2), (x1, nez + 2)], ACIER_F, 1.6)
+    # ailerons avant (petits) et arrière (grands)
+    ha = (y1 - y0) * 0.16
+    D.poly([(x0, nez + 1), (x0 - w * 0.32, nez + ha * 0.7), (x0 - w * 0.32, nez + ha), (x0, nez + ha)], (70, 74, 84))
+    D.poly([(x1, nez + 1), (x1 + w * 0.32, nez + ha * 0.7), (x1 + w * 0.32, nez + ha), (x1, nez + ha)], (70, 74, 84))
+    hb = (y1 - y0) * 0.24
+    D.poly([(x0, y1 - hb), (x0 - w * 0.45, y1 - hb * 0.35), (x0 - w * 0.45, y1), (x0, y1)], (70, 74, 84))
+    D.poly([(x1, y1 - hb), (x1 + w * 0.45, y1 - hb * 0.35), (x1 + w * 0.45, y1), (x1, y1)], (70, 74, 84))
+
+
+def _propulseur_dessin(D, cx, y0, y1, w):
+    """Propulseur inox : anneau sombre en haut, grilles, moteurs en bas."""
+    x0, x1 = cx - w / 2, cx + w / 2
+    D.rect(x0, y0, x1, y1, ACIER, 1)
+    D.rect(x0, y0, x1, y0 + (y1 - y0) * 0.06, (70, 74, 84), 1)
+    for k in range(1, 5):
+        yy = y0 + (y1 - y0) * k / 5
+        D.line([(x0 + 1, yy), (x1 - 1, yy)], ACIER_F, 1.3)
+    # grilles (grid fins)
+    gy = y0 + (y1 - y0) * 0.1
+    gh = (y1 - y0) * 0.09
+    for xa, xb in ((x0 - w * 0.38, x0), (x1, x1 + w * 0.38)):
+        D.rect(xa, gy, xb, gy + gh, (90, 94, 104), 1)
+        for i in range(1, 3):
+            D.line([(xa + (xb - xa) * i / 3, gy), (xa + (xb - xa) * i / 3, gy + gh)], (40, 40, 46), 1.2)
+    # cloches de moteurs
+    nb = 4
+    for i in range(nb):
+        a = x0 + w * (i + 0.5) / nb
+        D.poly([(a - w * 0.09, y1), (a + w * 0.09, y1), (a + w * 0.12, y1 + 4), (a - w * 0.12, y1 + 4)], (60, 62, 70))
+
+
+def _starship(D, o):
+    """Grande fusée inox générique en deux parties. partie="les_deux"
+    (vaisseau sur propulseur), "propulseur" ou "vaisseau". feu=True ajoute
+    la flamme sous la fusée."""
+    partie = o.get("partie", "les_deux")
+    feu = o.get("feu", False)
+    bas = 78 if feu else 94
+    if partie == "les_deux":
+        _propulseur_dessin(D, 50, 40, bas - 4, 15)
+        _vaisseau_dessin(D, 50, 4, 40, 15)
+        if feu:
+            _flamme(D, 41, 59, bas, 20)
+    elif partie == "propulseur":
+        _propulseur_dessin(D, 50, 8, bas - 4, 26)
+        if feu:
+            _flamme(D, 38, 62, bas, 20)
+    else:
+        _vaisseau_dessin(D, 50, 6, bas - 2, 24)
+        if feu:
+            _flamme(D, 41, 59, bas - 2, 20)
+
+
+def _treillis(D, x0, y0, x1, y1):
+    D.rect(x0, y0, x1, y1, (110, 115, 128), 1)
+    pas = (x1 - x0)
+    y = y0
+    while y < y1 - 1:
+        yb = min(y1, y + pas)
+        D.line([(x0 + 1, y), (x1 - 1, yb)], (60, 62, 72), 1.4)
+        D.line([(x1 - 1, y), (x0 + 1, yb)], (60, 62, 72), 1.4)
+        y = yb
+
+
+def _tour_bras(D, o):
+    """Tour de lancement en treillis avec deux grands bras (ouverts vers la
+    droite). tient="propulseur" ou "vaisseau" : la pièce est tenue entre les
+    bras, sans flamme."""
+    tient = o.get("tient")
+    D.rect(4, 92, 96, 98, (120, 110, 100), 1)
+    _treillis(D, 10, 6, 30, 92)
+    D.rect(8, 2, 32, 8, (90, 94, 104), 1)
+    # chariot des bras
+    D.rect(28, 30, 40, 44, (80, 84, 94), 2)
+    if tient == "propulseur":
+        _propulseur_dessin(D, 66, 24, 86, 20)
+    elif tient == "vaisseau":
+        _vaisseau_dessin(D, 66, 16, 84, 18)
+    # bras arrière puis avant (le bras avant passe devant la pièce)
+    D.poly([(38, 32), (94, 26), (95, 31), (38, 38)], (95, 100, 112))
+    D.poly([(38, 36), (92, 40), (91, 46), (38, 42)], (130, 136, 150))
+    for xx in (50, 62, 74, 86):
+        D.line([(xx, 39.5 + (xx - 38) * 0.07), (xx, 44.5 + (xx - 38) * 0.08)], (70, 74, 84), 1.2)
+
+
+def _satellite(D, o):
+    """Satellite générique : corps doré, deux panneaux solaires bleus."""
+    D.rect(4, 38, 36, 62, C["bleu"], 2)
+    D.rect(64, 38, 96, 62, C["bleu"], 2)
+    for x in (12, 20, 28, 72, 80, 88):
+        D.line([(x, 39), (x, 61)], (40, 70, 140), 1.5)
+    D.line([(36, 50), (40, 50)], N, 3); D.line([(60, 50), (64, 50)], N, 3)
+    D.rect(40, 34, 60, 66, (235, 190, 70), 3)
+    D.line([(50, 34), (50, 22)], N, 2.5); D.ell(46, 16, 54, 24, W_)
+
+
+def _orbite_terre(D, o):
+    """La Terre avec une orbite en pointillés et un petit vaisseau dessus."""
+    import math as _m
+    D.ell(28, 28, 72, 72, (40, 110, 215))
+    D.poly([(40, 36), (52, 34), (56, 44), (50, 56), (44, 52), (38, 44)], (120, 175, 80), False)
+    D.poly([(56, 58), (64, 56), (62, 66), (56, 64)], (120, 175, 80), False)
+    D.ell(28, 28, 72, 72, None)
+    for i in range(0, 360, 14):
+        a = _m.radians(i)
+        x, y = 50 + 46 * _m.cos(a), 50 + 30 * _m.sin(a)
+        if not (28 < x < 72 and y < 50 and (x - 50) ** 2 / 22 ** 2 + (y - 50) ** 2 / 22 ** 2 < 1):
+            D.ell(x - 1.6, y - 1.6, x + 1.6, y + 1.6, C["orange"], False)
+    # petit vaisseau sur l'orbite, à droite
+    D.poly([(86, 62), (92, 70), (90, 72), (84, 64)], ACIER)
+    D.poly([(92, 70), (96, 74), (90, 72)], (70, 74, 84))
+
+
+def _moteurs33(D, o):
+    """Dessous du propulseur : 33 cloches de moteurs (3 au centre, 10 au
+    milieu, 20 autour)."""
+    import math as _m
+    D.ell(4, 4, 96, 96, ACIER_F)
+    D.ell(9, 9, 91, 91, (90, 94, 104))
+    pts = [(0, 0, 3.4)] * 0 
+    for n, r, s in ((3, 6.5, 4.2), (10, 22, 4.4), (20, 37, 4.0)):
+        for i in range(n):
+            a = _m.radians(360 * i / n + (90 if n == 3 else 0))
+            x, y = 50 + r * _m.cos(a), 50 + r * _m.sin(a)
+            D.ell(x - s, y - s, x + s, y + s, (60, 62, 70), True, max(1, int(1.6 * D.k)))
+            D.ell(x - s * 0.5, y - s * 0.5, x + s * 0.5, y + s * 0.5, C["orange"], False)
+
+
+def _poubelle(D, o):
+    """Poubelle grise avec couvercle entrouvert."""
+    D.poly([(22, 34), (78, 34), (72, 94), (28, 94)], (150, 160, 170))
+    for x in (38, 50, 62):
+        D.line([(x, 42), (x - (x - 50) * 0.1, 86)], (110, 118, 128), 2.5)
+    D.poly([(16, 30), (80, 18), (82, 26), (18, 38)], (120, 130, 140))
+    D.rect(42, 14, 58, 20, (120, 130, 140), 2)
+
+
+def _recycler(D, o):
+    """Deux flèches vertes en cercle : réutiliser."""
+    D.arc((12, 12, 88, 88), 200, 340, C["vert"], 10)
+    D.arc((12, 12, 88, 88), 20, 160, C["vert"], 10)
+    D.poly([(80, 26), (92, 40), (74, 42)], C["vert"])
+    D.poly([(20, 74), (8, 60), (26, 58)], C["vert"])
+
+
+DESSINS.update(starship=_starship, tour_bras=_tour_bras, satellite=_satellite, orbite_terre=_orbite_terre,
+               moteurs33=_moteurs33, poubelle=_poubelle, recycler=_recycler)
+NOMS = sorted(DESSINS)
